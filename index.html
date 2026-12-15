@@ -697,6 +697,119 @@ details.disclose>summary::after,details.m>summary::after{content:"عرض ▾";
   text-decoration:underline;text-underline-offset:3px}
 details.disclose[open]>summary::after,details.m[open]>summary::after{content:"إخفاء ▴"}
 details.disclose>summary:hover::after,details.m>summary:hover::after{text-decoration-thickness:2px}
+
+/* ===== source notes, data-journalism style =====
+   One quiet grey line (source / base / limit) with a plain text toggle;
+   the long explanation stays in a simple text accordion that ends with
+   a link to the methodology section. No colored boxes, no floating pills. */
+details.note.acc{margin-top:14px;border:0;border-top:1px solid var(--line);
+  border-radius:0;background:none;box-shadow:none}
+details.note.acc.warn{background:none;border-top-color:var(--line)}
+details.note.acc>summary{min-height:44px;padding:10px 0 6px;font-size:14px;
+  line-height:1.7;color:var(--muted)}
+details.note.acc>summary:hover{background:none}
+details.note.acc>summary::before{content:none}
+details.note.acc>summary .lead b,
+details.note.acc.warn>summary .lead b{color:#3a362c;font-weight:700}
+details.note.acc>summary::after{content:"الشرح الكامل";color:var(--primary);font-size:13.5px}
+details.note.acc.warn>summary::after{color:var(--primary)}
+details.note.acc[open]>summary::after{content:"إخفاء الشرح"}
+details.note.acc .note-body,
+details.note.acc.warn .note-body{margin:0;padding:2px 0 4px;border:0;
+  font-size:14px;line-height:1.75;color:var(--muted);max-width:72ch}
+details.note.acc .note-body b{color:#3a362c}
+.note-method{margin-top:6px}
+.note-method a{color:var(--primary);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px}
+.note-method a:hover{text-decoration-thickness:2px}
+.core-warn,.cmp-note{margin-top:14px;padding:10px 0 2px;border:0;
+  border-top:1px solid var(--line);border-radius:0;background:none;
+  font-size:14px;line-height:1.7;color:var(--muted)}
+.core-warn b{color:#3a362c}
+.cmp-note{color:var(--amber);font-weight:600}
+.base-note,.delta-note{font-size:14px;line-height:1.7}
+details.disclose>summary{font-size:14.5px;color:var(--muted)}
+details.disclose>summary:hover{color:var(--ink)}
+
+/* ===== balanced spacing and grids =====
+   Section notes span the full width under the title/intro row instead of
+   stacking in one column and leaving the other half empty; cards keep
+   their natural height instead of stretching to the tallest neighbour. */
+section{padding:46px 0 4px}
+.sec-head{padding-top:14px}
+.sec-head details.note.acc{max-width:none}
+.method,.policy,.companies{margin-top:16px;align-items:start}
+.radar,.themes{align-items:start}
+@media(min-width:1024px){
+  .sec-head{row-gap:4px}
+  .sec-head>p:not(.core-warn){grid-column:2}
+  .sec-head>.core-warn,.sec-head>details.note.acc{grid-column:1/-1;max-width:none}
+  .themes{grid-template-columns:repeat(4,1fr)}
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}
+}
+@media(min-width:640px) and (max-width:1023px){
+  .method,.policy,.companies,.radar{grid-template-columns:1fr 1fr}
+  .themes{grid-template-columns:1fr 1fr}
+  .themes .theme:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:720px){section{padding-top:34px}}
+@media(max-width:639px){
+  .wrap{padding:0 16px}
+  .method{grid-template-columns:1fr 1fr;gap:10px}
+  .method .m{padding:14px}
+  .method h3{font-size:20px}
+  details.m>summary{flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:2px;min-height:66px}
+  .method details.m[open]{grid-column:1/-1}
+  .policy{gap:10px}
+  .policy .m{padding:16px}
+  .companies{gap:10px}
+  .company{padding:16px}
+  .radar{grid-template-columns:1fr 1fr;gap:10px}
+  .radar .r{padding:14px}
+  .radar .r .n{font-size:34px}
+  .themes{grid-template-columns:1fr 1fr;gap:10px}
+  .theme{padding:14px}
+  .themes .theme:last-child:nth-child(odd){grid-column:1/-1}
+  .bigstats{grid-template-columns:1fr 1fr;gap:10px}
+}
+
+/* ===== footer: same merged style, friendly and complete ===== */
+footer{margin-top:56px;border-top:3px solid var(--ink);background:var(--surface2);
+  padding:38px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
+footer .wrap{display:block}
+.foot-grid{display:grid;grid-template-columns:1.35fr .8fr 1.15fr 1.15fr;gap:22px 40px}
+.foot-brand .brand{min-height:0}
+.foot-brand p{margin-top:14px;max-width:34ch}
+.foot-col h2{font-size:22px;color:var(--ink);margin-bottom:8px}
+.footlinks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.footlinks a{min-height:44px;padding:8px 0;color:var(--ink);font-weight:600;
+  text-decoration:underline;text-underline-offset:4px}
+.footlinks a:hover{color:var(--primary)}
+.foot-facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-facts b{color:var(--ink)}
+.foot-col p{max-width:38ch}
+.foot-policy-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;
+  color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.foot-policy-link:hover{text-decoration-thickness:2px}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;
+  margin-top:32px;padding-top:16px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  border-top:1px solid var(--line);font-size:14px}
+.foot-bottom a{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;
+  padding:6px 2px;color:var(--ink);font-weight:700;
+  text-decoration:underline;text-underline-offset:4px}
+.foot-bottom a:hover{color:var(--primary)}
+@media(max-width:900px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+  .foot-brand p{max-width:52ch}
+}
+@media(max-width:560px){
+  footer{margin-top:44px;padding-top:30px}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .footlinks{grid-template-columns:1fr 1fr;gap:2px 18px}
+  .foot-bottom a{margin-inline-start:0}
+}
 </style>
 </head>
 <body id="top">
@@ -747,7 +860,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
     <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
     فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
     في عينة التحقق كان اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span>
-    داخل قاموس الشركات، يعني في ذكر مكتشف بيطلع مش ذكر حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p></div></details>
+    داخل قاموس الشركات، يعني في ذكر مكتشف بيطلع مش ذكر حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <div class="chips" id="chips"><span>عندها إشارات دلوقتي:</span></div>
     <div class="compare" id="compare">
       <h2>قارن شركتين جنب بعض</h2>
@@ -758,7 +871,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
         <button type="button" id="compare-go">قارن</button>
       </div>
       <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p></div></details>
+      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
       <div class="compare-result" id="compare-result" aria-live="polite"></div>
     </div>
     <div class="search-status">
@@ -788,7 +901,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
   <div class="note-body"><p>البوست ممكن يكون سؤال، إعلان وظيفة، أو كلام عن منصة توظيف. عشان كده حتى الشركتين اللي عدّوا
   <span class="num">10</span> مرات ذكر لسه من غير اتجاه أو سكور، لحد ما نتأكد إن الذكر ده تجارب حقيقية مستقلة.</p>
   <p>وأي سكور مستقبلي هيتظبط بـ Bayesian shrinkage (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب)
-  عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p></div></details>
+  عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
 </section>
 
 <section id="econ" aria-labelledby="econ-h">
@@ -805,17 +918,17 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
       <span class="of"><span class="num">75</span> بوست اقتصادي من أصل <span class="num">618</span></span></div>
     <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح. وبدقة تصنيف F1 <span class="num">0.53</span> النسبة دي ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p>
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة النسبة:</b> <span class="num">75 ÷ 618</span> بوست متصنف.</span></summary>
-    <div class="note-body"><p>إجمالي اللي اتجمع <span class="num">621</span> بوست، والنسب دي مقامها <span class="num">618</span> بوست متصنف بس.</p></div></details>
+    <div class="note-body"><p>إجمالي اللي اتجمع <span class="num">621</span> بوست، والنسب دي مقامها <span class="num">618</span> بوست متصنف بس.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <details class="warn note acc"><summary><span class="lead"><b>نقطتين مش ترند</b> — فرق <span class="num">+3.9</span> نقطة بين ربعين كافيين مش دليل اتجاه.</span></summary>
     <div class="note-body"><p>ملحوظة بحذر: الربعين الكافيين بس كانوا <span class="num">10.6%</span> في 2025-Q2
       (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3 (<span class="num">21 ÷ 145</span>)،
       فرق <span class="num">+3.9</span> نقطة. أي خط بين ربعين شكله اتجاه وهو مش دليل،
-      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه (F1 <span class="num">0.53</span>)، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p></div></details>
+      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه (F1 <span class="num">0.53</span>)، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
 
     <h3 style="margin-top:26px">نسبة البوستات الاقتصادية من كل بوستات الربع</h3>
     <details class="note plain acc" style="margin-top:10px;margin-bottom:14px"><summary><span class="lead"><b>الترند للأرباع الكافية بس</b> (<span class="num">100</span>+ بوست) — الباقي أرقام رقيقة تتقري بحذر.</span></summary>
     <div class="note-body"><p>الترند بيترسم بس للأرباع اللي فيها <span class="num">100</span> بوست أو أكتر — ودول ربعين بس لحد دلوقتي.
-    باقي الأرباع أرقام خام «رقيقة»، تتقري بحذر ومش دليل على اتجاه. حجم عينة كل ربع مكتوب تحته.</p></div></details>
+    باقي الأرباع أرقام خام «رقيقة»، تتقري بحذر ومش دليل على اتجاه. حجم عينة كل ربع مكتوب تحته.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <div class="qchart" id="qchart" role="img"
       aria-label="نسبة البوستات الاقتصادية بالربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113، 2025-Q3 ‏13.3% من 60، 2025-Q4 ‏7.7% من 26، 2026-Q1 ‏13.4% من 67، 2026-Q2 ‏12.2% من 90، 2026-Q3 ‏14.5% من 145، 2026-Q4 ‏6.7% من 45. الأرباع أقل من 100 بوست رقيقة ومخططة."></div>
     <div class="legend">
@@ -823,7 +936,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
       <span><i class="hatch"></i>ربع رقيق (أقل من 100) — رقم خام بس</span>
     </div>
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة نسبة كل ربع:</b> بوستاته الاقتصادية ÷ كل بوستات الربع نفسه.</span></summary>
-    <div class="note-body"><p>n مكتوب تحت كل عمود، ومجموع بوستات الأرباع <span class="num">618</span> وهو نفس قاعدة نسب البوستات.</p></div></details>
+    <div class="note-body"><p>n مكتوب تحت كل عمود، ومجموع بوستات الأرباع <span class="num">618</span> وهو نفس قاعدة نسب البوستات.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <details class="disclose"><summary>جدول الأرباع بالتفصيل — عدد البوستات وحجم العينة لكل ربع</summary><div class="qtable" id="qtable"></div></details>
   </div>
 
@@ -835,7 +948,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
     والاقتصاد F1 <span class="num">0.53</span> — إن الكلام الاقتصادي أقرب لكلام عن
     <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة، وترتيب المواضيع تحت ممكن يتبدل مع تصنيف أدق.</p>
     <details class="note plain acc" style="margin-top:14px"><summary><span class="lead"><b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">618</span> بوست متصنف.</span></summary>
-    <div class="note-body"><p>عدد البوستات اللي لمست كل موضوع على مدار الفترة كلها، والبوست الواحد ممكن يلمس أكتر من موضوع فالنسب ما بتتجمعش لـ<span class="num">100%</span>.</p></div></details>
+    <div class="note-body"><p>عدد البوستات اللي لمست كل موضوع على مدار الفترة كلها، والبوست الواحد ممكن يلمس أكتر من موضوع فالنسب ما بتتجمعش لـ<span class="num">100%</span>.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <div class="themes">
       <div class="theme"><div class="v"><span class="num">34</span> <small><span class="num">5.5%</span></small></div><div class="l">تسريح وندرة شغل</div>
         <p>الأعلى في التصنيف الحالي، بس الفارق عن اللي بعده مش مضمون بدقة التصنيف دي.</p></div>
@@ -866,7 +979,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
     وإن عدد التجارب السلبية الحقيقي ممكن يكون مختلف تمامًا عن اللي التصنيف رصده.</p>
     <h3 style="margin-top:26px">المواضيع زي ما التصنيف رصدها (F1 <span class="num">0.58</span> — ترتيب تقريبي)</h3>
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">618</span> بوست متصنف.</span></summary>
-    <div class="note-body"><p>مواضيع البوستات، والبوست ممكن يبقى في أكتر من موضوع. ونسبة الأسئلة فوق بنفس القاعدة: <span class="num">243 ÷ 618</span>. دقة تصنيف المواضيع F1 <span class="num">0.58</span>، فالأعداد والترتيب تقريبيين والفروق الصغيرة بين موضوع والتاني مش ذات معنى.</p></div></details>
+    <div class="note-body"><p>مواضيع البوستات، والبوست ممكن يبقى في أكتر من موضوع. ونسبة الأسئلة فوق بنفس القاعدة: <span class="num">243 ÷ 618</span>. دقة تصنيف المواضيع F1 <span class="num">0.58</span>، فالأعداد والترتيب تقريبيين والفروق الصغيرة بين موضوع والتاني مش ذات معنى.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <div class="bars" id="postThemes"></div>
   </div>
 
@@ -879,7 +992,7 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
       <span class="num">35</span> كومنت (<span class="num">1.8%</span>) — ودي أعداد موضوعات بدقة F1 <span class="num">0.58</span>،
       فهي إشارة على الحضور مش عدّ مضبوط.</p>
       <details class="note plain acc" style="margin-top:14px"><summary><span class="lead"><b>قاعدة كل نسبة هنا:</b> العدد ÷ <span class="num">1,967</span> كومنت — غير قاعدة البوستات.</span></summary>
-      <div class="note-body"><p>ذكر مراحل الانترفيو في الكومنتات. ونسبة الانتظار فوق: <span class="num">73 ÷ 618</span> بوست، و<span class="num">35 ÷ 1,967</span> كومنت.</p></div></details>
+      <div class="note-body"><p>ذكر مراحل الانترفيو في الكومنتات. ونسبة الانتظار فوق: <span class="num">73 ÷ 618</span> بوست، و<span class="num">35 ÷ 1,967</span> كومنت.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
       <div class="bars" id="interview"></div>
     </div>
     <div class="card" style="margin-top:22px">
@@ -902,8 +1015,8 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
     (<span class="num">12</span> بوست و<span class="num">13</span> كومنت، وبعضها فيه أكتر من رقم)،
     ومش منسوبة بثقة لشركة أو دور معين، وفوق كده دقة رصد المرتبات في عينة التحقق precision <span class="num">0.47</span> بس، يعني جزء كبير من اللي اترصد كرقم مرتب ممكن ما يكونش رقم مرتب أصلًا، فحتى العدد نفسه تقريبي. عشان كده <b>مفيش median ولا range معروض لأي شركة أو دور</b> —
     الرقم الواحد المضلل أخطر من مفيش رقم. النطاق هيظهر بس لما شريحة (شركة أو دور ومستوى) توصل
-    <span class="num">5</span> أرقام منسوبة على الأقل، وهنعرضه كنطاق مش رقم واحد، مع عدد الأرقام ودرجة تحققها.</p></div></details>
-    <p class="base-note"><b>قاعدة نسب درجات التحقق:</b> العدد ÷ <span class="num">30</span> رقم مرتب رصده التصنيف (precision <span class="num">0.47</span> في عينة التحقق، فالقاعدة نفسها تقريبية).</p>
+    <span class="num">5</span> أرقام منسوبة على الأقل، وهنعرضه كنطاق مش رقم واحد، مع عدد الأرقام ودرجة تحققها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <p class="base-note"><b>قاعدة نسب درجات التحقق:</b> العدد ÷ <span class="num">30</span> رقم مرتب رصده التصنيف (precision <span class="num">0.47</span> في عينة التحقق، فالقاعدة نفسها تقريبية). <a href="#method">المنهجية</a></p>
     <div class="themes">
       <div class="theme"><div class="v"><span class="num">3</span> <small><span class="num">10%</span></small></div><div class="l">درجة A — تجربة أو عرض حقيقي</div>
         <p>رقم من صاحبه أو من offer فعلي.</p></div>
@@ -1024,15 +1137,48 @@ details.disclose>summary:hover::after,details.m>summary:hover::after{text-decora
 
 </main>
 
-<footer><div class="wrap">
-  <span><b style="color:var(--ink)">Egypt Tech Companies Intelligence Platform</b> — رادار كلام السوق من جروب
-  <span dir="ltr">Don't work there (Tech ONLY)</span>.</span>
-  <nav class="footlinks" aria-label="روابط سريعة لأقسام الصفحة">
-    <a href="#company-search">ابحث عن شركة</a><a href="#econ">الاقتصاد</a><a href="#market">سوق الشغل</a><a href="#companies-sec">الشركات</a><a href="#method">المنهجية والنشر</a><a href="#top">ارجع لفوق ↑</a>
-  </nav>
-  <span>نسخة 15 ديسمبر 2026 · عينة <span class="num">621</span> بوست اتجمع (<span class="num">618</span> متصنف هو قاعدة النسب) و<span class="num">1,967</span> كومنت ·
-  أرقام مجمعة ومجهلة، من غير تقييمات أو مرتبات لحد ما البيانات تدعمها.</span>
-</div></footer>
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="رادار كلام السوق — ارجع لأول الصفحة">
+        <span class="brand-name">رادار كلام السوق</span>
+        <span class="brand-sub">شركات التيك في مصر</span>
+      </a>
+      <p>أرقام مجمعة ومجهلة من كلام الناس في جروب
+      <span dir="ltr">Don't work there (Tech ONLY)</span> — رادار كلام سوق، مش حكم على أي شركة.</p>
+    </div>
+    <nav class="foot-col" aria-label="روابط سريعة لأقسام الصفحة">
+      <h2>روابط سريعة</h2>
+      <ul class="footlinks">
+        <li><a href="#company-search">ابحث عن شركة</a></li>
+        <li><a href="#econ">الاقتصاد</a></li>
+        <li><a href="#market">سوق الشغل</a></li>
+        <li><a href="#companies-sec">الشركات</a></li>
+        <li><a href="#method">المنهجية</a></li>
+        <li><a href="#policy">سياسة النشر</a></li>
+      </ul>
+    </nav>
+    <div class="foot-col">
+      <h2>النسخة والعينة</h2>
+      <ul class="foot-facts">
+        <li>آخر تحديث: <b>15 ديسمبر 2026</b></li>
+        <li>فترة البيانات: <b>8 فبراير 2025 – 14 ديسمبر 2026</b></li>
+        <li>العينة: <b class="num">621</b> بوست اتجمع، <b class="num">618</b> متصنف هو قاعدة النسب، و<b class="num">1,967</b> كومنت</li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>سياسة النشر</h2>
+      <p>أرقام مجمعة ومجهلة بس، من غير نصوص حرفية أو أسماء، ومفيش تقييمات أو مرتبات
+      لحد ما البيانات تدعمها. وحق الرد والتصحيح والحذف مكفول قبل أي سكور.</p>
+      <a class="foot-policy-link" href="#policy">اقرأ سياسة النشر كاملة ←</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span dir="ltr">Egypt Tech Companies Intelligence Platform</span>
+    <span>المصدر الوحيد: جروب <span dir="ltr">Don't work there (Tech ONLY)</span></span>
+    <a href="#top">ارجع لفوق ↑</a>
+  </div>
+</footer>
 
 <script>
 var companies = [
@@ -1122,7 +1268,7 @@ function renderNotFound(q){
     '<p>في 41 شركة اتذكرت في أقل من 5 بوستات ومش معروضة، عشان بوست أو اتنين ما يعملوش سمعة.</p>'+
     '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
     '<details class="warn note acc"><summary><span class="lead"><b>الشركة بتظهر من 5 بوستات</b> — أقل من كده بتتخفي.</span></summary>'+
-    '<div class="note-body"><p>العرض من <span class="num">5</span> بوستات، الاتجاه من <span class="num">10</span>، المقارنة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر.</p></div></details>'+
+    '<div class="note-body"><p>العرض من <span class="num">5</span> بوستات، الاتجاه من <span class="num">10</span>، المقارنة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
     recoveryButtons();
   bindRecovery();
 }
@@ -1351,7 +1497,7 @@ function renderCompare(){
     '</tbody></table>'+
     '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة ذكر وكلام، وذكر الشركة مش تجربة شغل.</span></summary>'+
     '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها (إيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>). وأعداد الذكر تقريبية (شركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس). '+
-    'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p></div></details>';
+    'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>';
 }
 cmpGo.addEventListener("click",renderCompare);
 cmpA.addEventListener("change",function(){syncCompareOptions();renderCompare()});
