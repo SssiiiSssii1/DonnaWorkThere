@@ -1004,6 +1004,125 @@ footer .wrap.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 
   .searchbox .compare::before{content:none}
   .footlinks{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== user-review palette: calm off-white, one deep green =====
+   Ground #F7F5F0, cards #FFFEFA, ink #1F2933, secondary #52606D,
+   primary #0B6B4F, card borders #E3DED2, footer #16211C / #E8EDEA.
+   Derivatives stay in the same families: warm neutrals for inset
+   panels and tracks, slate-blue for info, muted amber for warnings,
+   muted brick for errors — always paired with text, never color alone.
+   Computed contrast (WCAG 2.1 AA): ink/bg 13.5, ink/card 14.6,
+   muted/bg 5.9, muted/card 6.4, muted/inset 5.6, primary/bg 6.0,
+   white/primary 6.5, primary/soft-green 5.5, meta 5.5, footer 14.0,
+   info 5.9, warning 6.1, error 5.9, focus/bg 4.6; controls 3.4+,
+   chart bars on their track 3.5+. Hard offset shadows survive only
+   on the two primary buttons (search + compare). */
+:root{
+  --bg:#F7F5F0; --surface:#FFFEFA; --surface2:#F1EEE5; --surface-hover:#FBF9F3;
+  --ink:#1F2933; --ink-soft:#33424F; --muted:#52606D;
+  --line:#E3DED2; --primary:#0B6B4F; --primary-hover:#08573F; --on-primary:#FFFFFF;
+  --teal:#0B6B4F; --teal-soft:#E0EFE8; --navy:#2F5D7C; --amber:#7A4D00;
+  --amber-soft:#F6EBCB; --amber-line:#D8C08A; --red:#9C3327; --red-soft:#F7E4DE;
+  --blue-soft:#E3EBF0; --error-line:#DFB3AA;
+  --shadow:none; --focus:#A85B12; --error:#9C3327;
+  --chart:#0B6B4F; --chart-pos:#1E7A4C; --chart-neg:#B04A3A; --chart-neu:#6B7B88;
+  --track:#EAE5D9; --rule:#1F2933; --control-line:#7C8791;
+  --nav-bg:#FFFEFA; --meta-ink:#E8EDEA; --selection:#CFE6DA;
+  --tape:rgba(216,199,160,.55); --hatch-a:#9A8F74; --hatch-b:#E7E1D3;
+  --footer-bg:#16211C; --footer-ink:#E8EDEA; --footer-head:#FFFEFA;
+  --footer-link:#E8EDEA; --footer-hover:#9FD3BC; --footer-line:rgba(232,237,234,.18);
+}
+body{background-image:none}
+a{color:var(--primary)}
+
+/* nav + meta strip */
+.mainnav{background:var(--nav-bg);border-bottom:1px solid var(--line);
+  box-shadow:0 4px 16px rgba(31,41,51,.06)}
+.meta{background:var(--primary);color:var(--meta-ink);border-bottom:0}
+.meta b{color:#FFFFFF}
+.brand{border-inline-start-color:var(--primary)}
+.navlinks a[aria-current="true"]{background:var(--primary);
+  border-color:var(--primary);color:var(--on-primary);box-shadow:none}
+.navlinks a[aria-current="true"]:hover{background:var(--primary-hover);
+  border-color:var(--primary-hover);color:var(--on-primary)}
+
+/* section rules + chart axis: ink, slimmer than the old heavy black */
+.sec-head{border-top:2px solid var(--ink)}
+.qchart{border-bottom:2px solid var(--ink-soft)}
+.sec-head h2::before{color:var(--primary)}
+.squiggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7' viewBox='0 0 22 7'%3E%3Cpath d='M1 5 Q 6 1 11 4 T 21 3' fill='none' stroke='%230B6B4F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* cards: warm-white on the off-white ground, quiet border, no shadow */
+.searchbox,.report,.card{border:1px solid var(--line);border-top:1px solid var(--line);
+  box-shadow:none}
+.radar .r,.theme,.company,.method .m,.policy .m,.bigstat,.summary3,.qrow{
+  border:1px solid var(--line);box-shadow:none}
+.bigstat.primary{border-color:var(--primary);background:var(--teal-soft);box-shadow:none}
+.company{transition:border-color .15s,background .15s}
+.company:hover{transform:none;border-color:var(--primary);
+  background:var(--surface-hover);box-shadow:none}
+.company[aria-pressed="true"]{border-color:var(--primary);background:var(--teal-soft);
+  box-shadow:inset 0 0 0 1px var(--primary)}
+.searchbox::before,.report::before{border-inline:1px dashed rgba(82,96,109,.35)}
+.cmp-table{border:1px solid var(--line);box-shadow:none}
+details.note{border:1px solid var(--line);box-shadow:none}
+details.warn.note{border-color:var(--amber-line)}
+.skip{border:1px solid var(--control-line);box-shadow:none}
+
+/* primary buttons keep the one hard shadow; everything else is flat */
+.searchrow button,.compare-row button{background:var(--primary);color:var(--on-primary);
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.searchrow button:hover,.compare-row button:hover{background:var(--primary-hover);
+  transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.searchrow button:active,.compare-row button:active{transform:translate(2px,2px);
+  box-shadow:1px 1px 0 var(--ink)}
+.searchrow button[disabled]{transform:none;box-shadow:1px 1px 0 var(--ink)}
+.chip,.clearbtn{border:1px solid var(--control-line);background:var(--surface);
+  color:var(--ink);box-shadow:none}
+.chip:hover,.clearbtn:hover{transform:none;border-color:var(--primary);
+  color:var(--primary);background:var(--teal-soft);box-shadow:none}
+.chip:active,.clearbtn:active{transform:none;box-shadow:none}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--primary);
+  color:var(--primary);box-shadow:none}
+.searchrow input,.compare-row select{border:1.5px solid var(--control-line);
+  background:var(--surface);color:var(--ink)}
+.searchrow input:focus{border-color:var(--primary);
+  box-shadow:inset 0 0 0 1px var(--primary)}
+.suggest{border:1px solid var(--control-line);
+  box-shadow:0 12px 32px rgba(31,41,51,.14)}
+.suggest [role="option"]:hover,.suggest [role="option"].active{background:var(--surface2)}
+.suggest [role="option"][aria-selected="true"]{box-shadow:inset 3px 0 0 var(--primary)}
+
+/* badges + tags: soft semantic fills, matching soft edges, explicit text */
+.badge,.tag,.nchip,.delta{border:1px solid var(--line);box-shadow:none}
+.badge.med{background:var(--blue-soft);color:var(--navy);border-color:#B9CBD8}
+.badge.weak,.tag.thin{background:var(--amber-soft);color:var(--amber);
+  border-color:var(--amber-line)}
+.badge.none{background:var(--red-soft);color:var(--red);border-color:var(--error-line)}
+.tag.ok,.delta{background:var(--teal-soft);color:var(--primary);border-color:#A9CDBD}
+.nchip{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+details.note>summary::after,details.disclose>summary::after,details.m>summary::after{
+  border-color:var(--control-line)}
+
+/* charts on the warm track, primary green leading */
+.bar-row .track{background:var(--track);border:1px solid var(--line)}
+.bar-row .fill{background:var(--chart)}
+.bar-row .fill.pos{background:var(--chart-pos)}
+.bar-row .fill.neg{background:var(--chart-neg)}
+.bar-row .fill.neu{background:var(--chart-neu)}
+.threshold .track{background:var(--track);border:1px solid var(--line)}
+.threshold .fill{background:var(--primary)}
+.qcol .bar{background:var(--chart)}
+.qcol.thin .bar{background:repeating-linear-gradient(45deg,var(--hatch-a) 0 5px,var(--hatch-b) 5px 10px)}
+.legend .solid{background:var(--chart)}
+.legend .hatch{background:repeating-linear-gradient(45deg,var(--hatch-a) 0 4px,var(--hatch-b) 4px 8px)}
+.legend i{border:1px solid var(--line)}
+.radar .r .n{border-bottom-color:var(--chart)}
+.spinner{border-color:var(--line);border-top-color:var(--primary)}
+
+/* footer: deep green-black, calm light text */
+footer{background:var(--footer-bg);color:var(--footer-ink);
+  border-top:4px solid var(--primary)}
 </style>
 </head>
 <body id="top">
