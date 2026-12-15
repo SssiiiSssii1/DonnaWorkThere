@@ -493,10 +493,71 @@ footer{border-top:3px double var(--rule)}
   .bigstats{grid-template-columns:repeat(4,1fr)}
   .qtable{grid-template-columns:1fr 1fr}
 }
+
+/* ===== friendly sticky nav: clear brand, few Egyptian labels, active state ===== */
+.skip{z-index:70}
+.mainnav{position:sticky;top:0;z-index:60;background:var(--bg);
+  border-bottom:3px double var(--rule);box-shadow:0 6px 18px rgba(18,18,18,.06)}
+.mainnav .wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+  gap:16px 28px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:52px;flex:0 0 auto;
+  border-inline-start:5px solid var(--teal);padding-inline-start:14px;
+  color:var(--ink);text-decoration:none}
+.brand-name{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:31px;
+  font-weight:700;line-height:1.15}
+.brand-sub{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+.brand:hover .brand-name{color:var(--teal)}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+  padding:10px 17px;border:1px solid transparent;border-radius:3px;
+  color:var(--ink);font-size:16.5px;font-weight:600;line-height:1.4;text-decoration:none;
+  transition:background .15s,color .15s,border-color .15s}
+.navlinks a.nav-search{background:var(--surface);border-color:#9a9a92;font-weight:700}
+.navlinks a:hover{background:var(--teal-soft);color:var(--teal);
+  text-decoration:underline;text-underline-offset:5px}
+.navlinks a[aria-current="true"]{background:var(--ink);border-color:var(--ink);
+  color:#fff;font-weight:700;text-decoration:none}
+.navlinks a[aria-current="true"]:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.lbl-short{display:none}
+section,#company-search,#report{scroll-margin-top:104px}
+
+@media(max-width:760px){
+  .mainnav .wrap{flex-direction:column;align-items:stretch;gap:7px;
+    padding-top:8px;padding-bottom:9px}
+  .brand{flex-direction:row;align-items:baseline;gap:10px;min-height:36px;
+    border-inline-start-width:4px;padding-inline-start:10px}
+  .brand-name{font-size:26px}
+  .brand-sub{font-size:13px}
+  .navlinks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .navlinks li{display:flex}
+  .navlinks a{flex:1;min-height:52px;padding:8px 2px;background:var(--surface);
+    border-color:var(--line);font-size:15px;text-align:center}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+  section,#company-search,#report{scroll-margin-top:132px}
+}
+@media(max-width:380px){
+  .brand-sub{display:none}
+  .navlinks a{font-size:14.5px}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#company-search">تخطي لبحث الشركة</a>
+
+<nav class="mainnav" aria-label="أقسام الصفحة"><div class="wrap">
+  <a class="brand" href="#top" aria-label="رادار كلام السوق — ارجع لأول الصفحة">
+    <span class="brand-name">رادار كلام السوق</span>
+    <span class="brand-sub">شركات التيك في مصر</span>
+  </a>
+  <ul class="navlinks">
+    <li><a class="nav-search" href="#company-search" data-nav="company-search"><span class="lbl-full">ابحث عن شركة</span><span class="lbl-short">ابحث</span></a></li>
+    <li><a href="#econ" data-nav="econ">الاقتصاد</a></li>
+    <li><a href="#market" data-nav="market"><span class="lbl-full">سوق الشغل</span><span class="lbl-short">السوق</span></a></li>
+    <li><a href="#companies-sec" data-nav="companies-sec">الشركات</a></li>
+    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية والنشر</span><span class="lbl-short">المنهجية</span></a></li>
+  </ul>
+</div></nav>
 
 <div class="meta"><div class="wrap">
   <span>آخر تحديث: <b>15 ديسمبر 2026</b></span>
@@ -505,15 +566,6 @@ footer{border-top:3px double var(--rule)}
   <span>قاعدة نسب البوستات: <b class="num">618</b> بوست متصنف — النسب محسوبة على دول بس، مش على كل الـ<span class="num">621</span> اللي اتجمعوا</span>
   <span>المصدر الوحيد: جروب <b dir="ltr">Don't work there (Tech ONLY)</b></span>
 </div></div>
-
-<nav class="mainnav" aria-label="أقسام الصفحة"><div class="wrap">
-  <a href="#company-search">ابحث</a>
-  <a href="#econ">الاقتصاد</a>
-  <a href="#market">السوق</a>
-  <a href="#companies-sec">الشركات</a>
-  <a href="#method">المنهجية</a>
-  <a href="#policy">سياسة النشر</a>
-</div></nav>
 
 <header class="hero"><div class="wrap">
   <h1>الشركة دي… الناس بتقول عليها إيه؟</h1>
@@ -1169,6 +1221,48 @@ fillBars("roles",[
  ["Data / AI",77],["Junior",66],["Backend",56],["Senior",48],["Frontend",44],
  ["Mobile",35],["Full-stack",29],["QA",18],["DevOps / Cloud",18],["Product / Design",16]
 ],618);
+
+/* nav scrollspy: highlight the section being read (policy counts as methodology) */
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".navlinks a[data-nav]"));
+  var nav=document.querySelector(".mainnav");
+  var targets=[
+    {id:"company-search",key:"company-search"},
+    {id:"econ",key:"econ"},
+    {id:"market",key:"market"},
+    {id:"companies-sec",key:"companies-sec"},
+    {id:"method",key:"method"},
+    {id:"policy",key:"method"}
+  ].map(function(t){t.el=document.getElementById(t.id);return t}).filter(function(t){return t.el});
+  if(!links.length||!targets.length)return;
+  function setActive(key){
+    links.forEach(function(a){
+      if(a.getAttribute("data-nav")===key)a.setAttribute("aria-current","true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function update(){
+    var probe=window.scrollY+(nav?nav.offsetHeight:0)+48;
+    var current=targets[0].key;
+    targets.forEach(function(t){
+      if(t.el.getBoundingClientRect().top+window.scrollY<=probe)current=t.key;
+    });
+    setActive(current);
+  }
+  var ticking=false;
+  function requestUpdate(){
+    if(ticking)return;
+    ticking=true;
+    window.requestAnimationFrame(function(){ticking=false;update()});
+  }
+  links.forEach(function(a){
+    a.addEventListener("click",function(){setActive(a.getAttribute("data-nav"))});
+  });
+  window.addEventListener("scroll",requestUpdate,{passive:true});
+  window.addEventListener("resize",requestUpdate);
+  window.addEventListener("hashchange",requestUpdate);
+  update();
+})();
 </script>
 </body>
 </html>
