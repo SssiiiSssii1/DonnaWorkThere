@@ -441,6 +441,58 @@ footer{border-top:3px double var(--rule)}
   .report-head h2{font-size:32px}
   .searchbox,.report,.card{border-top-width:3px}
 }
+
+/* ===== wide desktop: content fills the page, no empty side column ===== */
+.searchbox{max-width:none}
+@media(min-width:1024px){
+  .wrap{max-width:1440px;padding:0 40px}
+  .meta .wrap{justify-content:space-between}
+
+  /* hero headline and lead side by side, search + report full width below */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    column-gap:64px;align-items:end}
+  .hero h1{grid-column:1;max-width:none}
+  .hero .lead{grid-column:2;max-width:none;margin-top:0;padding-bottom:10px}
+  .hero .searchbox,.hero .report{grid-column:1/-1}
+
+  /* search on one side, compare on the other, hairline between */
+  .searchbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:88px;align-content:start;
+    grid-template-areas:"label compare" "hint compare" "warn compare"
+      "error compare" "search compare" "chips compare" "status compare"}
+  .searchbox>label{grid-area:label}
+  .searchbox .hintline{grid-area:hint}
+  .searchbox>details.note{grid-area:warn}
+  .searchbox .field-error{grid-area:error}
+  .searchbox .searchwrap{grid-area:search;margin-top:16px}
+  .searchbox .chips{grid-area:chips}
+  .searchbox .search-status{grid-area:status}
+  .searchbox .compare{grid-area:compare;margin-top:0;padding-top:0;
+    border-top:0;position:relative;align-self:start}
+  .searchbox .compare::before{content:"";position:absolute;top:0;bottom:0;
+    inset-inline-start:-44px;border-inline-start:1px solid var(--line)}
+
+  /* section title and its explanation share the row */
+  .sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    column-gap:64px;align-items:start}
+  .sec-head h2{grid-column:1}
+  .sec-head h2:only-child{grid-column:1/-1}
+  .sec-head p{grid-column:2;max-width:none;margin-top:6px}
+  .sec-head details.note.acc{grid-column:2;max-width:none}
+
+  /* wider reading measure inside full-width cards */
+  .interpret{max-width:62em}
+  .method-alert,.delta-note{max-width:none}
+  .bars .bar-row{grid-template-columns:220px 1fr 92px}
+
+  /* grids spread across the full width in balanced rows */
+  .radar{grid-template-columns:repeat(4,1fr)}
+  .themes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .companies{grid-template-columns:repeat(3,1fr)}
+  .method,.policy{grid-template-columns:repeat(3,1fr)}
+  .bigstats{grid-template-columns:repeat(4,1fr)}
+  .qtable{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -883,7 +935,7 @@ function renderReport(c){
     '<p class="cap">شريط التقدم فاضي لأن التجارب المؤكدة لسه مش محسوبة — مش لأنها صفر.</p></div>'+
    '<details class="disclose"><summary>تفاصيل إضافية: الأبعاد وحداثة الذكر — وليه المشاعر مش معروضة</summary>'+
    '<p class="empty-note" style="margin-top:10px"><b>مشاعر الشركة مش معروضة:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت دقة مشاعر <span class="num">66.5%</span> وإيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>، فمشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
-   '<div style="margin-top:18px;max-width:560px"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
+   '<div style="margin-top:18px"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
    '<p class="empty-note" style="margin-top:8px">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع F1 <span class="num">0.58</span> فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div></div>'+
    '<p style="margin-top:18px;color:var(--muted)">حداثة الذكر: <span class="num">'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
    '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
