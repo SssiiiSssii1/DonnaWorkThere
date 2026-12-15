@@ -1123,6 +1123,99 @@ details.note>summary::after,details.disclose>summary::after,details.m>summary::a
 /* footer: deep green-black, calm light text */
 footer{background:var(--footer-bg);color:var(--footer-ink);
   border-top:4px solid var(--primary)}
+
+/* ===== footer redesigned: calm, light, simple =====
+   One wide brand block beside ordered quick links, a single soft-green
+   strip for update / period / sample, then the publishing policy and a
+   quiet bottom line. No narrow columns: two areas on desktop, one
+   full-width stack on mobile. Colors are the current palette only:
+   warm-white surface, ink, muted slate, deep green primary. */
+footer.site-footer{margin-top:64px;padding:0;background:var(--surface);
+  color:var(--ink);border-top:2px solid var(--ink);font-size:16px;line-height:1.75}
+footer.site-footer .wrap.foot-wrap{display:block;padding-top:44px;
+  padding-bottom:max(26px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.foot-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:36px 72px;align-items:start}
+.foot-id,.foot-nav{min-width:0}
+footer.site-footer .brand{border-inline-start:6px solid var(--primary);
+  color:var(--ink);min-height:0}
+footer.site-footer .brand-name{color:var(--ink);font-size:44px;line-height:1.2}
+footer.site-footer .brand-sub{color:var(--muted);font-size:15px}
+footer.site-footer .brand:hover .brand-name{color:var(--primary)}
+.foot-id p{margin-top:16px;color:var(--ink-soft);font-size:17px;max-width:34em}
+.foot-label{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:15.5px;font-weight:700;color:var(--primary);margin-bottom:14px}
+.foot-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.foot-nav li{min-width:0}
+.foot-nav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;
+  border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  color:var(--ink);font-weight:600;text-decoration:none;
+  transition:border-color .15s,color .15s,background .15s}
+.foot-nav a:hover{border-color:var(--primary);color:var(--primary);background:var(--teal-soft)}
+
+.foot-facts2{list-style:none;margin:40px 0 0;padding:22px 26px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr);
+  gap:18px 40px;background:var(--teal-soft);border:1px solid #A9CDBD;border-radius:4px}
+.foot-facts2 li{min-width:0;overflow-wrap:break-word}
+.foot-facts2 li+li{border-inline-start:1px solid #A9CDBD;padding-inline-start:40px}
+.foot-facts2 .fl{display:block;color:var(--primary);font-size:14.5px;font-weight:700}
+.foot-facts2 .fv{display:block;color:var(--ink);font-size:17.5px;font-weight:700;margin-top:2px}
+.foot-facts2 .fv.normal{font-weight:400;color:var(--ink-soft)}
+.foot-facts2 .fv.normal b{color:var(--ink)}
+
+.foot-policy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:10px 36px;align-items:center;margin-top:36px}
+.foot-policy .foot-label{margin:0;white-space:nowrap}
+.foot-policy p{color:var(--muted);max-width:62em}
+.foot-policy p b{color:var(--ink-soft)}
+.foot-policy a{display:inline-flex;align-items:center;min-height:48px;padding:10px 4px;
+  color:var(--primary);font-weight:700;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px}
+.foot-policy a:hover{text-decoration-thickness:2px}
+
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;
+  margin-top:32px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:14.5px}
+.foot-end .en{font-weight:600;color:var(--ink-soft)}
+.foot-end a{margin-inline-start:auto;display:inline-flex;align-items:center;
+  min-height:44px;padding:8px 2px;color:var(--primary);font-weight:700;
+  text-decoration:underline;text-underline-offset:4px}
+.foot-end a:hover{text-decoration-thickness:2px}
+
+/* tablet + desktop-mode-on-mobile (~980): brand and links stay side by
+   side, facts keep three balanced areas */
+@media(min-width:761px) and (max-width:1023px){
+  .foot-main{gap:32px 48px}
+  .foot-facts2{gap:16px 28px;padding:20px 22px}
+  .foot-facts2 li+li{padding-inline-start:28px}
+  .foot-policy{grid-template-columns:auto minmax(0,1fr);gap:8px 28px}
+  .foot-policy a{grid-column:2;justify-self:start;padding-top:2px}
+}
+
+/* mobile: one full-width stack, links in two comfortable columns,
+   facts as separated rows, nothing squeezed */
+@media(max-width:760px){
+  footer.site-footer{margin-top:48px}
+  footer.site-footer .wrap.foot-wrap{padding-top:34px}
+  .foot-main{grid-template-columns:minmax(0,1fr);gap:30px}
+  footer.site-footer .brand{flex-direction:column;align-items:flex-start;gap:0}
+  footer.site-footer .brand-name{font-size:38px}
+  footer.site-footer .brand-sub{display:block}
+  .foot-id p{max-width:none}
+  .foot-nav ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .foot-nav a{display:flex;justify-content:center;width:100%;padding:10px 8px;text-align:center}
+  .foot-facts2{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px;padding:8px 20px}
+  .foot-facts2 li{padding:14px 0}
+  .foot-facts2 li+li{border-inline-start:0;border-top:1px solid #A9CDBD;padding-inline-start:0}
+  .foot-policy{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:28px}
+  .foot-policy a{justify-self:start}
+  .foot-end{flex-direction:column;align-items:flex-start;gap:2px;margin-top:24px}
+  .foot-end a{margin-inline-start:0}
+}
+@media(max-width:380px){
+  .foot-nav a{font-size:15px;padding:10px 4px}
+  .foot-facts2{padding:6px 16px}
+}
 </style>
 </head>
 <body id="top">
@@ -1450,46 +1543,52 @@ footer{background:var(--footer-bg);color:var(--footer-ink);
 
 </main>
 
-<footer>
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="سوء العمل — ارجع لأول الصفحة">
-        <span class="brand-name">سوء العمل</span>
-        <span class="brand-sub">شركات التيك في مصر</span>
-      </a>
-      <p>أرقام مجمعة ومجهلة من كلام الناس في جروب
-      <span dir="ltr">Don't work there (Tech ONLY)</span> — رادار كلام سوق، مش حكم على أي شركة.</p>
+<footer class="site-footer">
+  <div class="wrap foot-wrap">
+    <div class="foot-main">
+      <div class="foot-id">
+        <a class="brand" href="#top" aria-label="سوء العمل — ارجع لأول الصفحة">
+          <span class="brand-name">سوء العمل</span>
+          <span class="brand-sub">شركات التيك في مصر</span>
+        </a>
+        <p>أرقام مجمعة ومجهلة من كلام الناس في جروب
+        <span dir="ltr">Don't work there (Tech ONLY)</span> — رادار كلام سوق، مش حكم على أي شركة.</p>
+      </div>
+      <nav class="foot-nav" aria-label="روابط سريعة لأقسام الصفحة">
+        <h2 class="foot-label">روابط سريعة</h2>
+        <ul>
+          <li><a href="#company-search">ابحث عن شركة</a></li>
+          <li><a href="#econ">الاقتصاد</a></li>
+          <li><a href="#market">سوق الشغل</a></li>
+          <li><a href="#companies-sec">الشركات</a></li>
+          <li><a href="#method">المنهجية</a></li>
+          <li><a href="#policy">سياسة النشر</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="foot-col" aria-label="روابط سريعة لأقسام الصفحة">
-      <h2>روابط سريعة</h2>
-      <ul class="footlinks">
-        <li><a href="#company-search">ابحث عن شركة</a></li>
-        <li><a href="#econ">الاقتصاد</a></li>
-        <li><a href="#market">سوق الشغل</a></li>
-        <li><a href="#companies-sec">الشركات</a></li>
-        <li><a href="#method">المنهجية</a></li>
-        <li><a href="#policy">سياسة النشر</a></li>
-      </ul>
-    </nav>
-    <div class="foot-col">
-      <h2>النسخة والعينة</h2>
-      <ul class="foot-facts">
-        <li>آخر تحديث: <b>15 ديسمبر 2026</b></li>
-        <li>فترة البيانات: <b>8 فبراير 2025 – 14 ديسمبر 2026</b></li>
-        <li>العينة: <b class="num">621</b> بوست اتجمع، <b class="num">618</b> متصنف هو قاعدة النسب، و<b class="num">1,967</b> كومنت</li>
-      </ul>
-    </div>
-    <div class="foot-col">
-      <h2>سياسة النشر</h2>
+
+    <h2 class="sr-only">النسخة والعينة</h2>
+    <ul class="foot-facts2">
+      <li><span class="fl">آخر تحديث</span>
+        <span class="fv">15 ديسمبر 2026</span></li>
+      <li><span class="fl">فترة البيانات</span>
+        <span class="fv">8 فبراير 2025 – 14 ديسمبر 2026</span></li>
+      <li><span class="fl">حجم العينة</span>
+        <span class="fv normal"><b class="num">621</b> بوست اتجمع، <b class="num">618</b> متصنف هو قاعدة النسب، و<b class="num">1,967</b> كومنت</span></li>
+    </ul>
+
+    <div class="foot-policy">
+      <h2 class="foot-label">سياسة النشر</h2>
       <p>أرقام مجمعة ومجهلة بس، من غير نصوص حرفية أو أسماء، ومفيش تقييمات أو مرتبات
       لحد ما البيانات تدعمها. وحق الرد والتصحيح والحذف مكفول قبل أي سكور.</p>
-      <a class="foot-policy-link" href="#policy">اقرأ سياسة النشر كاملة ←</a>
+      <a href="#policy">اقرأ سياسة النشر كاملة ←</a>
     </div>
-  </div>
-  <div class="wrap foot-bottom">
-    <span dir="ltr">Egypt Tech Companies Intelligence Platform</span>
-    <span>المصدر الوحيد: جروب <span dir="ltr">Don't work there (Tech ONLY)</span></span>
-    <a href="#top">ارجع لفوق ↑</a>
+
+    <div class="foot-end">
+      <span class="en" dir="ltr">Egypt Tech Companies Intelligence Platform</span>
+      <span>المصدر الوحيد: جروب <span dir="ltr">Don't work there (Tech ONLY)</span></span>
+      <a href="#top">ارجع لفوق ↑</a>
+    </div>
   </div>
 </footer>
 
