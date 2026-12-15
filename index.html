@@ -456,8 +456,8 @@ footer{border-top:3px double var(--rule)}
   /* search on one side, compare on the other, hairline between */
   .searchbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     column-gap:88px;align-content:start;
-    grid-template-areas:"label compare" "hint compare" "warn compare"
-      "error compare" "search compare" "chips compare" "status compare"}
+    grid-template-areas:"label compare" "hint compare" "error compare"
+      "search compare" "warn compare" "chips compare" "status compare"}
   .searchbox>label{grid-area:label}
   .searchbox .hintline{grid-area:hint}
   .searchbox>details.note{grid-area:warn}
@@ -634,6 +634,69 @@ details.warn.note>summary .lead::before{content:"⚠ ";color:var(--amber);font-w
   .company:hover,.searchrow button:hover,.compare-row button:hover,
   .chip:hover,.clearbtn:hover{transform:none}
 }
+
+/* ===== quiet notes: one small visible line, the rest in an accordion =====
+   A footnote, not a banner: soft semantic tint, hairline edge, no hard
+   shadow, and the toggle sits inline after the lead text so nothing
+   floats opposite it or leaves an orphan word. Amber = warning,
+   blue/grey = plain explanation; every text pair here is >= 6.3:1. */
+details.note.acc{margin-top:10px;border:1px solid var(--line);border-radius:4px;
+  box-shadow:none;background:var(--surface2)}
+details.note.acc.warn{background:var(--amber-soft);border-color:var(--amber-line)}
+details.note.acc>summary{display:block;min-height:0;padding:8px 12px;cursor:pointer;
+  border-radius:3px;font-size:14.5px;font-weight:400;line-height:1.65;
+  color:var(--muted);list-style:none;-webkit-user-select:none;user-select:none}
+details.note.acc.warn>summary{color:var(--ink)}
+details.note.acc>summary:hover{background:rgba(28,26,21,.04)}
+details.note.acc>summary:focus-visible{outline-offset:2px}
+details.note.acc>summary::before{content:"i";display:inline-flex;align-items:center;
+  justify-content:center;width:17px;height:17px;margin-inline-end:7px;
+  border:1.5px solid var(--navy);border-radius:3px;color:var(--navy);
+  font-size:11px;font-weight:700;line-height:1;vertical-align:-3px}
+details.note.acc.warn>summary::before{content:"!";border-color:var(--amber);color:var(--amber)}
+details.note.acc.warn>summary .lead::before{content:none}
+details.note.acc>summary .lead b{color:var(--ink)}
+details.note.acc.warn>summary .lead b{color:var(--amber)}
+details.note.acc>summary::after{content:"باقي الشرح ▾";display:inline;
+  margin-inline-start:8px;padding:0;border:0;background:none;border-radius:0;
+  white-space:nowrap;font-size:13px;font-weight:700;color:var(--primary);
+  text-decoration:underline;text-underline-offset:3px}
+details.note.acc.warn>summary::after{color:var(--amber)}
+details.note.acc[open]>summary::after{content:"إخفاء الشرح ▴"}
+details.note.acc>summary:hover::after{text-decoration-thickness:2px}
+details.note.acc .note-body{margin:0 12px;padding:8px 0 10px;
+  border-top:1px dashed var(--line);font-size:14.5px;line-height:1.7;color:var(--muted)}
+details.note.acc.warn .note-body{border-top-color:var(--amber-line);color:var(--ink)}
+.compare details.note.acc{margin:10px 0 0}
+.compare-row{margin-top:12px}
+.searchbox .searchwrap{margin-top:2px}
+/* keep the search column stacked at the top: the tall compare column
+   must not stretch the search rows and bury the input */
+@media(min-width:1024px){
+  .searchbox{grid-template-rows:auto auto auto auto auto auto 1fr}
+  .searchbox>*{align-self:start}
+}
+.compare-result{margin-top:12px}
+.compare-result:empty{margin-top:0}
+
+/* static warning/error lines speak the same quiet language */
+.core-warn,.method-alert,.cmp-note{margin-top:10px;padding:8px 12px;
+  border:1px solid var(--amber-line);border-radius:4px;background:var(--amber-soft);
+  font-size:14.5px;line-height:1.65;color:var(--ink)}
+.core-warn b,.method-alert b{color:var(--amber)}
+.field-error{padding:8px 12px;border:1px solid #e5b8b3;border-radius:4px;
+  font-size:14.5px;line-height:1.6}
+
+/* the other accordions get the same inline toggle, no floating pill */
+details.disclose>summary,details.m>summary{min-height:44px;padding:6px 2px;
+  font-size:15.5px;font-weight:600}
+details.m>summary{padding:0}
+details.disclose>summary::after,details.m>summary::after{content:"عرض ▾";
+  padding:0;border:0;background:none;border-radius:0;white-space:nowrap;
+  font-size:13px;font-weight:700;color:var(--primary);
+  text-decoration:underline;text-underline-offset:3px}
+details.disclose[open]>summary::after,details.m[open]>summary::after{content:"إخفاء ▴"}
+details.disclose>summary:hover::after,details.m>summary:hover::after{text-decoration-thickness:2px}
 </style>
 </head>
 <body id="top">
@@ -671,11 +734,6 @@ details.warn.note>summary .lead::before{content:"⚠ ";color:var(--amber);font-w
     <label for="search">ابحث عن شركة</label>
     <p class="hintline" id="search-hint">اكتب الاسم ويطلعلك تقريرها على طول — ولو البيانات قليلة، هنقولك بصراحة.
     تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
-    <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — عدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
-    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
-    فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
-    في عينة التحقق كان اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span>
-    داخل قاموس الشركات، يعني في ذكر مكتشف بيطلع مش ذكر حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p></div></details>
     <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
     <div class="searchwrap"><div class="searchrow">
       <input id="search" type="search" autocomplete="off" enterkeyhint="search"
@@ -685,17 +743,22 @@ details.warn.note>summary .lead::before{content:"⚠ ";color:var(--amber);font-w
       <button id="go" type="submit">شوف التقرير</button>
     </div>
     <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
+    <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — عدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
+    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
+    فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
+    في عينة التحقق كان اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span>
+    داخل قاموس الشركات، يعني في ذكر مكتشف بيطلع مش ذكر حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p></div></details>
     <div class="chips" id="chips"><span>عندها إشارات دلوقتي:</span></div>
     <div class="compare" id="compare">
       <h2>قارن شركتين جنب بعض</h2>
-      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p></div></details>
       <div class="compare-row">
         <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
         <span class="vs" aria-hidden="true">مقابل</span>
         <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
         <button type="button" id="compare-go">قارن</button>
       </div>
+      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
+      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p></div></details>
       <div class="compare-result" id="compare-result" aria-live="polite"></div>
     </div>
     <div class="search-status">
