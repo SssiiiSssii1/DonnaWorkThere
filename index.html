@@ -774,41 +774,94 @@ section{padding:46px 0 4px}
   .bigstats{grid-template-columns:1fr 1fr;gap:10px}
 }
 
-/* ===== footer: same merged style, friendly and complete ===== */
+/* ===== footer: balanced columns on desktop, one full-width column on mobile =====
+   Selectors carry the .wrap class so they outrank the older
+   `footer .wrap{display:block}` rule, which silently disabled this grid
+   and left every footer area stacked in a narrow measure. */
 footer{margin-top:56px;border-top:3px solid var(--ink);background:var(--surface2);
-  padding:38px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
-footer .wrap{display:block}
-.foot-grid{display:grid;grid-template-columns:1.35fr .8fr 1.15fr 1.15fr;gap:22px 40px}
+  padding:40px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
+footer .wrap.foot-grid{display:grid;align-items:start;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,1.05fr) minmax(0,1.05fr);
+  gap:28px 44px}
+@media(min-width:1024px){
+  /* six links in two columns, so this column ends level with its neighbours
+     instead of towering over them and leaving empty space underneath */
+  .footlinks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 22px}
+}
+.foot-brand,.foot-col{min-width:0}
 .foot-brand .brand{min-height:0}
-.foot-brand p{margin-top:14px;max-width:34ch}
-.foot-col h2{font-size:22px;color:var(--ink);margin-bottom:8px}
+.foot-brand p{margin-top:14px}
+.foot-col h2{font-size:22px;color:var(--ink);margin-bottom:10px}
 .footlinks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.footlinks a{min-height:44px;padding:8px 0;color:var(--ink);font-weight:600;
-  text-decoration:underline;text-underline-offset:4px}
+.footlinks li{min-width:0}
+.footlinks a{display:flex;align-items:center;width:100%;min-height:44px;padding:8px 0;
+  color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .footlinks a:hover{color:var(--primary)}
-.foot-facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-facts li{overflow-wrap:break-word}
 .foot-facts b{color:var(--ink)}
-.foot-col p{max-width:38ch}
-.foot-policy-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;
+.foot-policy-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;
   color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .foot-policy-link:hover{text-decoration-thickness:2px}
-.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;
-  margin-top:32px;padding-top:16px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+footer .wrap.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;
+  margin-top:34px;padding-top:14px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   border-top:1px solid var(--line);font-size:14px}
 .foot-bottom a{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;
   padding:6px 2px;color:var(--ink);font-weight:700;
   text-decoration:underline;text-underline-offset:4px}
 .foot-bottom a:hover{color:var(--primary)}
-@media(max-width:900px){
-  .foot-grid{grid-template-columns:1fr 1fr}
+
+/* tablet: brand row, links + facts side by side, policy full width —
+   no lone half-row left empty */
+@media(min-width:641px) and (max-width:1023px){
+  footer .wrap.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 40px}
   .foot-brand{grid-column:1/-1}
-  .foot-brand p{max-width:52ch}
+  .foot-brand p{max-width:62ch}
+  .foot-col:last-child{grid-column:1/-1}
+  .foot-col:last-child p{max-width:72ch}
+  .footlinks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 24px}
 }
-@media(max-width:560px){
+
+/* mobile: a single column at the full page width; each area separated by a
+   hairline, quick links in two comfortable columns of full-cell rows */
+@media(max-width:640px){
   footer{margin-top:44px;padding-top:30px}
-  .foot-grid{grid-template-columns:1fr;gap:26px}
-  .footlinks{grid-template-columns:1fr 1fr;gap:2px 18px}
+  footer .wrap.foot-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .foot-brand{padding-bottom:22px}
+  .foot-brand .brand{flex-direction:column;align-items:flex-start;gap:0;min-height:0}
+  .foot-brand .brand-sub{display:block}
+  .foot-brand p{max-width:none}
+  .foot-col{padding:20px 0 22px;border-top:1px solid var(--line)}
+  .foot-col p{max-width:none}
+  .footlinks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px}
+  .footlinks a{min-height:48px;padding:10px 2px;border-bottom:1px solid var(--line)}
+  footer .wrap.foot-bottom{flex-direction:column;align-items:flex-start;gap:2px;margin-top:0}
   .foot-bottom a{margin-inline-start:0}
+}
+
+/* ===== grid review: no orphan rows, no track forced wider than the page =====
+   Report stats: 4 across on desktop, 2x2 below it (auto-fit left a 3+1 row
+   at tablet widths). Every other grid already lands on whole rows at both
+   widths — radar 4/2, themes 5-or-4/2, companies/method/policy 3/2-or-1,
+   quarter table 2/1 — and minmax(0,…) keeps long words from stretching a
+   track past the viewport. */
+@media(max-width:1023px){
+  .bigstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.compare-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto}
+@media(max-width:640px){
+  .compare-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+}
+.navlinks{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:1024px){
+  .radar{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .companies,.method,.policy{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bigstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .qtable{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 </style>
 </head>
