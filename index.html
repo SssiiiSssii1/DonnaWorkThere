@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Egypt Tech Companies Intelligence Platform — رادار كلام السوق</title>
+<title>Egypt Tech Companies Intelligence Platform — سوء العمل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -882,14 +882,136 @@ footer .wrap.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 
   .bigstats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .qtable{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* ===== responsive pass 320–1920 + deeper sandy beige =====
+   The old breakpoints jumped from "stretched mobile" (641–1023: two very
+   wide columns, stacked hero, full-width search) straight to desktop at
+   1024, so desktop-mode-on-mobile (~980) looked broken, the nav wrapped
+   an orphan link at 761–940, and at 1024–1279 the search/compare halves
+   were too narrow (126px selects). Now: desktop structure from 900,
+   three-column card grids from 800, radar four-across from 761, the
+   search/compare split only from 1280 where each half is wide enough,
+   and the compare controls stack on small phones instead of squeezing.
+   Palette: deeper sandy beige ground, cards stay warm-white so they lift
+   off it; every text pair >= 5.0:1, controls/charts >= 3.2:1 (AA):
+   ink/bg 11.0, ink-soft/bg 7.8, muted/bg 5.6, muted/surface2 5.1,
+   primary/bg 5.9, amber/bg 5.7, focus/bg 4.2, control/bg 3.9,
+   chart/track 3.9, neutral-bar/track 3.3. */
+:root{
+  --bg:#e9dcbd; --surface2:#e3d2ab; --surface-hover:#fbf3df;
+  --muted:#47584e; --line:#c8b384; --nav-bg:#f2e8cf;
+  --track:#dfcfa9; --hatch-a:#ab9668; --hatch-b:#d9c69c;
+  --tape:rgba(224,186,96,.7); --selection:#ecc97e;
+}
+
+/* long words never stretch a card or a grid track past the page */
+.card,.report,.searchbox,.company,.theme,.method .m,.policy .m,
+.radar .r,.bigstat,.qrow,.foot-col{overflow-wrap:break-word}
+.company .name{flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+/* compare labels live inside .searchbox but are not its headline label */
+.searchbox .compare-row label{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:15px;font-weight:600}
+.compare-row select{font-size:17px}
+
+/* compare table: fixed columns, capped measure so value cells do not
+   stretch empty across a full-width card */
+.cmp-table{table-layout:fixed;max-width:780px}
+.cmp-table th:first-child{width:34%}
+.cmp-table th,.cmp-table td{overflow-wrap:break-word}
+
+/* small phones: compare controls stack full-width, table tightens */
+@media(max-width:560px){
+  .compare-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .compare-row .vs{padding-top:0;text-align:center}
+  .compare-row button{width:100%}
+  .cmp-table{font-size:14px}
+  .cmp-table th,.cmp-table td{padding:8px 7px}
+  .cmp-table thead th{font-size:19px}
+}
+
+/* readable measure while hero/sections are still stacked */
+@media(max-width:899px){
+  .hero .lead{max-width:36em}
+  .sec-head p{max-width:40em}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* nav: one row at every width — compact labels 761–899, tighter
+   padding 900–1150, full size above that */
+@media(min-width:761px) and (max-width:899px){
+  .mainnav .wrap{gap:14px}
+  .brand-name{font-size:26px}
+  .brand-sub{font-size:12.5px}
+  .navlinks{gap:4px}
+  .navlinks a{min-height:46px;padding:9px 11px;font-size:15px}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+}
+@media(min-width:900px) and (max-width:1150px){
+  .navlinks a{padding:10px 12px;font-size:16px}
+}
+
+/* card grids step up as soon as the columns are honestly wide enough */
+@media(min-width:761px){
+  .radar{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:800px){
+  .companies,.method,.policy{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bigstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes .theme:last-child:nth-child(odd){grid-column:auto}
+}
+/* five themes: 3-over-2 balanced spans until five-across fits */
+@media(min-width:800px) and (max-width:1099px){
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .themes:has(>.theme:nth-child(5):last-child)>.theme{grid-column:span 2}
+  .themes:has(>.theme:nth-child(5):last-child)>.theme:nth-child(4),
+  .themes:has(>.theme:nth-child(5):last-child)>.theme:nth-child(5){grid-column:span 3}
+}
+@media(min-width:1100px){
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .themes:has(>.theme:nth-child(5):last-child)>.theme{grid-column:auto}
+}
+
+/* desktop structure from 900 (covers desktop-mode-on-mobile ~980):
+   hero and section heads share the row, quarter table pairs up */
+@media(min-width:900px) and (max-width:1023px){
+  .wrap{padding:0 28px}
+  .meta .wrap{justify-content:space-between}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    column-gap:56px;align-items:end}
+  .hero h1{grid-column:1;max-width:none}
+  .hero .lead{grid-column:2;max-width:none;margin-top:0;padding-bottom:10px}
+  .hero .searchbox,.hero .report{grid-column:1/-1}
+  .sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    column-gap:56px;row-gap:4px;align-items:start}
+  .sec-head h2{grid-column:1}
+  .sec-head h2:only-child{grid-column:1/-1}
+  .sec-head>p:not(.core-warn){grid-column:2;max-width:none;margin-top:6px}
+  .sec-head>.core-warn,.sec-head>details.note.acc{grid-column:1/-1;max-width:none}
+  .qtable{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .interpret{max-width:58em}
+  .bars .bar-row{grid-template-columns:200px minmax(0,1fr) 92px}
+}
+
+/* 1024–1279: search and compare stack full-width (the side-by-side
+   split returns at 1280, where each half is ~530px); footer quick
+   links stay one column until their column can hold two */
+@media(min-width:1024px) and (max-width:1279px){
+  .searchbox{display:block}
+  .searchbox .compare{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .searchbox .compare::before{content:none}
+  .footlinks{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#search">تخطي لبحث الشركة</a>
 
 <nav class="mainnav" aria-label="أقسام الصفحة"><div class="wrap">
-  <a class="brand" href="#top" aria-label="رادار كلام السوق — ارجع لأول الصفحة">
-    <span class="brand-name">رادار كلام السوق</span>
+  <a class="brand" href="#top" aria-label="سوء العمل — ارجع لأول الصفحة">
+    <span class="brand-name">سوء العمل</span>
     <span class="brand-sub">شركات التيك في مصر</span>
   </a>
   <ul class="navlinks">
@@ -911,7 +1033,7 @@ footer .wrap.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 
 
 <header class="hero"><div class="wrap">
   <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
-  <p class="lead">ده <b>رادار كلام السوق</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات،
+  <p class="lead">ده <b>سوء العمل</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات،
   الانترفيو، الانتظار، المرتبات، والاقتصاد — ونعرضه أرقام مجمعة ومجهلة.
   مش حكم «اشتغل هنا ولا لأ»، ومفيش تقييم لأي شركة لحد ما البيانات تستاهل.</p>
 
@@ -1212,8 +1334,8 @@ footer .wrap.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 
 <footer>
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="رادار كلام السوق — ارجع لأول الصفحة">
-        <span class="brand-name">رادار كلام السوق</span>
+      <a class="brand" href="#top" aria-label="سوء العمل — ارجع لأول الصفحة">
+        <span class="brand-name">سوء العمل</span>
         <span class="brand-sub">شركات التيك في مصر</span>
       </a>
       <p>أرقام مجمعة ومجهلة من كلام الناس في جروب
