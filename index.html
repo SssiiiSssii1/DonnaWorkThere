@@ -1488,6 +1488,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 .anxiety-periods span{text-align:center;color:var(--muted);font-size:14.5px;
   line-height:1.55;padding:0 4px;direction:rtl}
 #indicators{padding-top:26px}
+.hero-search{padding-top:0}
 @media(max-width:720px){#indicators{padding-top:20px}}
 .anxiety-def{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
   color:var(--ink-soft);font-size:15.5px}
@@ -1586,6 +1587,13 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 </script>
 
 <main>
+<header class="hero"><div class="wrap">
+  <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
+  <p class="lead">ده <b>سوء العمل</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات،
+  الانترفيو، الانتظار، المرتبات، والاقتصاد — ونعرضه أرقام مجمعة ومجهلة.
+  مش حكم «اشتغل هنا ولا لأ»، ومفيش تقييم لأي شركة لحد ما البيانات تستاهل.</p>
+</div></header>
+
 <div class="wrap">
 
 <section id="indicators" aria-labelledby="indicators-h">
@@ -1735,12 +1743,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 
 </div>
 
-<header class="hero"><div class="wrap">
-  <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
-  <p class="lead">ده <b>سوء العمل</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات،
-  الانترفيو، الانتظار، المرتبات، والاقتصاد — ونعرضه أرقام مجمعة ومجهلة.
-  مش حكم «اشتغل هنا ولا لأ»، ومفيش تقييم لأي شركة لحد ما البيانات تستاهل.</p>
-
+<div class="hero hero-search"><div class="wrap">
   <form class="searchbox" id="company-search" role="search" novalidate>
     <label for="search">ابحث عن شركة</label>
     <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول</p>
@@ -1779,7 +1782,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   <p class="threshold-line"><b>مفيش تقييم لأي شركة لحد دلوقتي</b> — الأرقام اللي هنا عدد مرات ذكر بس، والتفاصيل في <a href="#method">المنهجية</a>.</p>
 
   <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
-</div></header>
+</div></div>
 
 <div class="wrap">
 
