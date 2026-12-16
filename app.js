@@ -17,7 +17,6 @@
   'use strict';
 
   var DATA = window.APP_DATA;
-  var CONTACT_EMAIL = ""; // TODO: set the real contact email after the owner supplies it.
   var companies = DATA.companies;
   var arabicNames = DATA.arabicNames;
   var searchAliases = DATA.searchAliases;
@@ -370,27 +369,6 @@ clearBtn.addEventListener("click",function(){
   setStatus("اتمسح البحث — اختار شركة جديدة لما تكون جاهز.");
   clearBtn.hidden=true;suppressSuggest=true;input.focus();
 });
-var contactForm=document.getElementById("policy-contact-form"),
-    contactStatus=document.getElementById("contact-status");
-contactForm.addEventListener("submit",function(e){
-  e.preventDefault();
-  if(!CONTACT_EMAIL.trim()){
-    contactStatus.textContent="لسه محتاجة عنوان تواصل حقيقي عشان الطلب يتبعت. ابعتلي العنوان عشان أفعّله.";
-    return;
-  }
-  var requestType=contactForm.elements["request-type"].value;
-  var requestNames={reply:"طلب حق الرد",correction:"طلب تصحيح رقم أو تصنيف",deletion:"طلب حذف رقم"};
-  var subject="سوء العمل — "+requestNames[requestType];
-  var body=[
-    "نوع الطلب: "+requestNames[requestType],
-    "الاسم أو الصفة: "+contactForm.elements["name"].value.trim(),
-    "إيميل للرد: "+contactForm.elements["reply-email"].value.trim(),
-    "التفاصيل:",contactForm.elements.message.value.trim()
-  ].join("\n");
-  window.location.href="mailto:"+CONTACT_EMAIL.trim()+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  contactStatus.textContent="اتفتحت مسودة الطلب في برنامج البريد.";
-});
-
   /* ---------- company chips and cards ---------- */
 
 /* chips (most-mentioned) + company cards: all 89, weak ones compact */
