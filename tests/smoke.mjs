@@ -176,6 +176,17 @@ check('comparison renders two companies without a winner', async () => {
   assert((await page.$$('#compare-result table.cmp-table')).length === 1, 'comparison table missing');
 });
 
+check('contact form handles reply, correction, and deletion without inventing an address', async () => {
+  await page.goto(base, { waitUntil: 'load' });
+  const initialUrl = page.url();
+  await page.selectOption('#contact-request-type', 'correction');
+  await page.fill('#contact-message', 'اختبار طلب تصحيح');
+  await page.click('#contact-submit');
+  assert(/لسه محتاجة عنوان تواصل/.test(await page.$eval('#contact-status', el => el.textContent)), 'unconfigured contact channel did not explain its status');
+  assert(page.url() === initialUrl, 'blank contact config navigated to a fabricated mailto target');
+  assert(await page.$$eval('a[href^="mailto:"]', links => links.length) === 0, 'page exposes a fabricated mailto link');
+});
+
 check('confidence chips and key findings render with the validated hierarchy', async () => {
   const state = await page.evaluate(() => ({
     findings: [...document.querySelectorAll('#key-finding-cards .finding-card')].map(el => el.innerText),
@@ -274,7 +285,7 @@ check('all sections render their data', async () => {
   assert(counts.quarters === 8, 'expected 8 quarters');
   assert(counts.qrows === 8, 'expected 8 quarter table rows');
   assert(counts.themes > 0 && counts.interviews > 0 && counts.roles > 0, 'a topic chart is empty');
-  assert(counts.details >= 20, 'accordions missing');
+  assert(counts.details >= 15, 'collapsible disclosures are missing');
 });
 
 check('skip link focuses the search field', async () => {

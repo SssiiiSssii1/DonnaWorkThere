@@ -97,6 +97,14 @@ check('weak-data directory is collapsed, labelled, and filterable without repeat
   assert.ok(app.includes('data-search'), 'company names are not searchable');
 });
 
+check('policy contact is configurable without a fabricated destination', () => {
+  assert.ok(app.includes('CONTACT_EMAIL = ""'), 'single empty contact configuration is missing');
+  assert.ok(app.includes('TODO: set the real contact email'), 'contact configuration TODO is missing');
+  assert.ok(html.includes('id="policy-contact-form"'), 'contact request form is missing');
+  for (const kind of ['رد', 'تصحيح', 'حذف']) assert.ok(html.includes(kind), `contact request type ${kind} is missing`);
+  assert.ok(html.includes('id="contact-status" role="status" aria-live="polite"'), 'contact status is not announced');
+});
+
 check('search combobox has a stable live result announcer and complete state hooks', () => {
   assert.ok(html.includes('role="combobox"'), 'company search is not a combobox');
   assert.ok(html.includes('aria-expanded="false"') && html.includes('aria-controls="suggest"'), 'combobox state/controls are missing');

@@ -4524,3 +4524,48 @@ details.note.acc.note-spaced{
     padding-inline: 12px;
   }
 }
+
+.policy-contact{
+  display: grid;
+  gap: 8px;
+  max-width: 60ch;
+  margin-block: 14px 18px;
+}
+
+.policy-contact label{
+  font-weight: 700;
+}
+
+.policy-contact label span{
+  color: var(--muted);
+  font-size: .9em;
+  font-weight: 400;
+}
+
+.policy-contact input,
+.policy-contact select,
+.policy-contact textarea{
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--surface2);
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+}
+
+.policy-contact textarea{
+  min-height: 112px;
+  resize: vertical;
+}
+
+.policy-contact button{
+  justify-self: start;
+  min-height: 46px;
+  padding-inline: 16px;
+}
+
+#contact-status{
+  color: var(--muted);
+  font-size: 14px;
+}
