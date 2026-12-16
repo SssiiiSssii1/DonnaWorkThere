@@ -1159,15 +1159,6 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   transition:border-color .15s,color .15s,background .15s}
 .foot-nav a:hover{border-color:var(--primary);color:var(--primary);background:var(--teal-soft)}
 
-.foot-facts2{list-style:none;margin:40px 0 0;padding:22px 26px;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr);
-  gap:18px 40px;background:var(--teal-soft);border:1px solid #A9CDBD;border-radius:4px}
-.foot-facts2 li{min-width:0;overflow-wrap:break-word}
-.foot-facts2 li+li{border-inline-start:1px solid #A9CDBD;padding-inline-start:40px}
-.foot-facts2 .fl{display:block;color:var(--primary);font-size:14.5px;font-weight:700}
-.foot-facts2 .fv{display:block;color:var(--ink);font-size:17.5px;font-weight:700;margin-top:2px}
-.foot-facts2 .fv.normal{font-weight:400;color:var(--ink-soft)}
-.foot-facts2 .fv.normal b{color:var(--ink)}
 
 .foot-policy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   gap:10px 36px;align-items:center;margin-top:36px}
@@ -1192,9 +1183,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
    side, facts keep three balanced areas */
 @media(min-width:761px) and (max-width:1023px){
   .foot-main{gap:32px 48px}
-  .foot-facts2{gap:16px 28px;padding:20px 22px}
-  .foot-facts2 li+li{padding-inline-start:28px}
-  .foot-policy{grid-template-columns:auto minmax(0,1fr);gap:8px 28px}
+      .foot-policy{grid-template-columns:auto minmax(0,1fr);gap:8px 28px}
   .foot-policy a{grid-column:2;justify-self:start;padding-top:2px}
 }
 
@@ -1210,18 +1199,14 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .foot-id p{max-width:none}
   .foot-nav ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .foot-nav a{display:flex;justify-content:center;width:100%;padding:10px 8px;text-align:center}
-  .foot-facts2{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px;padding:8px 20px}
-  .foot-facts2 li{padding:14px 0}
-  .foot-facts2 li+li{border-inline-start:0;border-top:1px solid #A9CDBD;padding-inline-start:0}
-  .foot-policy{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:28px}
+        .foot-policy{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:28px}
   .foot-policy a{justify-self:start}
   .foot-end{flex-direction:column;align-items:flex-start;gap:2px;margin-top:24px}
   .foot-end a{margin-inline-start:0}
 }
 @media(max-width:380px){
   .foot-nav a{font-size:15px;padding:10px 4px}
-  .foot-facts2{padding:6px 16px}
-}
+  }
 
 /* all 89 companies: suggestions scroll, weak-data companies in a compact grid */
 .suggest{max-height:min(360px,62vh);overflow-y:auto;overscroll-behavior:contain}
@@ -1397,7 +1382,6 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 .chip{display:inline-flex;align-items:center;justify-content:center}
 .empty-actions{align-items:stretch}
 .searchrow{align-items:stretch}
-.foot-facts2{align-items:stretch}
 </style>
 </head>
 <body id="top">
@@ -1822,16 +1806,6 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         </ul>
       </nav>
     </div>
-
-    <h2 class="sr-only">النسخة والعينة</h2>
-    <ul class="foot-facts2">
-      <li><span class="fl">آخر تحديث</span>
-        <span class="fv">16 ديسمبر 2026 — نهائية</span></li>
-      <li><span class="fl">فترة البيانات</span>
-        <span class="fv">8 فبراير 2025 – 15 ديسمبر 2026</span></li>
-      <li><span class="fl">حجم العينة</span>
-        <span class="fv normal"><b class="num">621</b> بوست متصنف هو قاعدة النسب، و<b class="num">1,967</b> كومنت</span></li>
-    </ul>
 
     <div class="foot-policy">
       <h2 class="foot-label">سياسة النشر</h2>
