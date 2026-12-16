@@ -44,8 +44,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;font-size:17px;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
-.np{white-space:nowrap}
+.num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 a{color:var(--teal)}
 h1,h2,h3{line-height:1.35;margin:0}
@@ -1509,29 +1508,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .anxiety-pct{font-size:16px}
   .anxiety-periods span{font-size:12.5px;padding:0 2px}
 }
-/* shared 0-35% y-axis on every indicator chart; gridlines at 0/10/20/30 */
-.anxiety-plot{margin-inline-start:44px}
-.anxiety-periods{margin-inline-start:44px}
-.ygrid{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--line)}
-.ytick{position:absolute;left:0;transform:translate(calc(-100% - 8px),-50%);font-size:13px;line-height:1;
-  color:var(--muted);font-variant-numeric:tabular-nums;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:ltr}
-@media(max-width:560px){
-  .anxiety-plot{margin-inline:38px 8px}
-  .anxiety-periods{margin-inline:38px 8px}
-  .ytick{font-size:12px}
-}
-.axis-note{color:var(--muted);font-size:13.5px;margin:8px 0 0}
-/* hero: one short line, long explanation in place */
-.hero .lead-block{max-width:44em}
-@media(min-width:900px){.hero .lead-block{grid-column:2;max-width:none;padding-bottom:10px}}
-.hero .lead-block .lead{margin-top:12px}
-@media(min-width:900px){.hero .lead-block .lead{margin-top:0}}
-.hero details.hero-more{margin-top:8px;border-top:0;padding-top:0}
-.hero details.hero-more>summary{justify-content:flex-start;gap:10px;color:var(--ink-soft);font-weight:600;font-size:16px}
-.hero .hero-more-body{color:var(--ink-soft);font-size:17px;line-height:1.85;padding:6px 4px 10px}
-.compare details.compare-details{margin-top:0;border-top:0;padding-top:0}
-.compare details.compare-details>summary{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:24px}
-.scale-note{margin-top:8px;color:var(--muted);font-size:14.5px}</style>
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#search">تخطي لبحث الشركة</a>
@@ -1622,71 +1599,22 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 <main>
 <header class="hero"><div class="wrap">
   <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
-  <div class="lead-block">
-    <p class="lead">ده <b>سوء العمل</b>: كلام الناس في الجروب عن الشركات، أرقام مجمعة ومجهلة.</p>
-    <details class="disclose hero-more"><summary>إيه اللي بنعرضه بالظبط؟</summary>
-    <p class="hero-more-body">ده <b>سوء العمل</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات، الانترفيو، الانتظار، المرتبات، والاقتصاد — ونعرضه أرقام مجمعة ومجهلة. مش حكم «اشتغل هنا ولا لأ»، ومفيش تقييم لأي شركة لحد ما البيانات تستاهل.</p></details>
-  </div>
+  <p class="lead">ده <b>سوء العمل</b>: أرقام مجمعة ومجهلة من كلام الناس في الجروب عن الشركات والانترفيو والمرتبات والاقتصاد.</p>
 </div></header>
-
-<div class="hero hero-search"><div class="wrap">
-  <form class="searchbox" id="company-search" role="search" novalidate>
-    <label for="search">ابحث عن شركة</label>
-    <p class="hintline" id="search-hint"><span class="num">89</span> شركة اتذكرت في العينة — <span class="num">7</span> بس بياناتهم كفاية لتقرير، والباقي عدد ذكر بس</p>
-    <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
-    <div class="searchwrap"><div class="searchrow">
-      <input id="search" type="search" autocomplete="off" enterkeyhint="search"
-        role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
-        aria-describedby="search-hint search-error" aria-invalid="false"
-        placeholder="مثال: فودافون أو Vodafone أو طلبات">
-      <button id="go" type="submit">شوف التقرير</button>
-    </div>
-    <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
-    <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — عدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
-    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
-    فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
-    في ذكر مكتشف ممكن يطلع مش ذكر حقيقي، وشركات بره قاموس الشركات ممكن تفوتنا أصلاً.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-    <div class="chips" id="chips"><span>الأكتر ذكراً دلوقتي:</span></div>
-    <div class="compare" id="compare">
-      <details class="disclose compare-details" id="compare-details"><summary>قارن شركتين جنب بعض</summary>
-      <div class="compare-row">
-        <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
-        <span class="vs" aria-hidden="true">مقابل</span>
-        <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
-        <button type="button" id="compare-go">قارن</button>
-      </div>
-      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-      <div class="note-body"><p>مشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-      <div class="compare-result" id="compare-result" aria-live="polite"></div>
-      </details>
-    </div>
-    <div class="search-status">
-      <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
-      <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
-    </div>
-  </form>
-
-  <p class="threshold-line"><b>مفيش تقييم لأي شركة لحد دلوقتي</b> — الأرقام اللي هنا عدد مرات ذكر بس، والتفاصيل في <a href="#method">المنهجية</a>.</p>
-
-  <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
-</div></div>
 
 <div class="wrap">
 
 <section id="indicators" aria-labelledby="indicators-h">
   <div class="sec-head">
     <h2 id="indicators-h">مؤشرات كلام السوق</h2>
-    <p>خمسة مؤشرات من كلام الجروب عبر الوقت — كل مؤشر نسبة البوستات اللي لمست موضوعه،
-    من عينة <span class="num">621</span> بوست، وعلى نفس المقياس عشان يبقوا قابلين للمقارنة.</p>
   </div>
 
   <div class="indicators">
   <div class="card indicator-wide">
-    <h3>مؤشر القلق المهني <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر القلق المهني <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="anxiety-chart" role="img"
       aria-label="مؤشر القلق المهني من 621 بوست: فبراير–يونيو 2025 ‏23.2%، يوليو–ديسمبر 2025 ‏29.1%، يناير–يونيو 2026 ‏26.1%، يوليو–منتصف ديسمبر 2026 ‏24.4%.">
       <div class="anxiety-plot" aria-hidden="true">
-        <span class="ygrid" style="top:14.29%"></span><span class="ytick num" style="top:14.29%">30%</span><span class="ygrid" style="top:42.86%"></span><span class="ytick num" style="top:42.86%">20%</span><span class="ygrid" style="top:71.43%"></span><span class="ytick num" style="top:71.43%">10%</span><span class="ygrid" style="top:100%"></span><span class="ytick num" style="top:100%">0%</span>
         <svg viewBox="0 0 1000 270" preserveAspectRatio="none" focusable="false">
           <polyline points="125,91 375,45 625,69 875,82"></polyline>
         </svg>
@@ -1706,16 +1634,14 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         <span>يوليو–منتصف ديسمبر<br><span class="num">2026</span></span>
       </div>
     </div>
-    <p class="axis-note">كل المؤشرات على نفس المقياس: من 0 لـ<bdi dir="ltr">35%</bdi> من البوستات.</p>
     <p class="anxiety-def">نسبة البوستات اللي لمست تسريح وندرة شغل أو إدارة وبيئة شغل أو انترفيو وانتظار أو غلاء ودولار.</p>
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر ضغط الأجر <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر ضغط الأجر <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="anxiety-chart tone-wage" role="img"
       aria-label="مؤشر ضغط الأجر من 621 بوست: فبراير–يونيو 2025 ‏18.9%، يوليو–ديسمبر 2025 ‏30.2%، يناير–يونيو 2026 ‏10.8%، يوليو–منتصف ديسمبر 2026 ‏15%.">
       <div class="anxiety-plot" aria-hidden="true">
-        <span class="ygrid" style="top:14.29%"></span><span class="ytick num" style="top:14.29%">30%</span><span class="ygrid" style="top:42.86%"></span><span class="ytick num" style="top:42.86%">20%</span><span class="ygrid" style="top:71.43%"></span><span class="ytick num" style="top:71.43%">10%</span><span class="ygrid" style="top:100%"></span><span class="ytick num" style="top:100%">0%</span>
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,110 375,33 625,166 875,137"></polyline>
         </svg>
@@ -1739,11 +1665,10 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر صعوبة التوظيف <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر صعوبة التوظيف <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="anxiety-chart tone-hiring" role="img"
       aria-label="مؤشر صعوبة التوظيف من 621 بوست: فبراير–يونيو 2025 ‏10.8%، يوليو–ديسمبر 2025 ‏16.3%، يناير–يونيو 2026 ‏10.2%، يوليو–منتصف ديسمبر 2026 ‏12.4%.">
       <div class="anxiety-plot" aria-hidden="true">
-        <span class="ygrid" style="top:14.29%"></span><span class="ytick num" style="top:14.29%">30%</span><span class="ygrid" style="top:42.86%"></span><span class="ytick num" style="top:42.86%">20%</span><span class="ygrid" style="top:71.43%"></span><span class="ytick num" style="top:71.43%">10%</span><span class="ygrid" style="top:100%"></span><span class="ytick num" style="top:100%">0%</span>
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,166 375,128 625,170 875,155"></polyline>
         </svg>
@@ -1767,11 +1692,10 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر التطوير المهني <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر التطوير المهني <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="anxiety-chart tone-dev" role="img"
       aria-label="مؤشر التطوير المهني من 621 بوست: فبراير–يونيو 2025 ‏19.5%، يوليو–ديسمبر 2025 ‏23.3%، يناير–يونيو 2026 ‏21.7%، يوليو–منتصف ديسمبر 2026 ‏16.1%.">
       <div class="anxiety-plot" aria-hidden="true">
-        <span class="ygrid" style="top:14.29%"></span><span class="ytick num" style="top:14.29%">30%</span><span class="ygrid" style="top:42.86%"></span><span class="ytick num" style="top:42.86%">20%</span><span class="ygrid" style="top:71.43%"></span><span class="ytick num" style="top:71.43%">10%</span><span class="ygrid" style="top:100%"></span><span class="ytick num" style="top:100%">0%</span>
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,106 375,80 625,91 875,130"></polyline>
         </svg>
@@ -1795,11 +1719,10 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر دخول سوق العمل <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر دخول سوق العمل <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="anxiety-chart tone-entry" role="img"
       aria-label="مؤشر دخول سوق العمل من 621 بوست: فبراير–يونيو 2025 ‏25.9%، يوليو–ديسمبر 2025 ‏20.9%، يناير–يونيو 2026 ‏16.6%، يوليو–منتصف ديسمبر 2026 ‏18.7%.">
       <div class="anxiety-plot" aria-hidden="true">
-        <span class="ygrid" style="top:14.29%"></span><span class="ytick num" style="top:14.29%">30%</span><span class="ygrid" style="top:42.86%"></span><span class="ytick num" style="top:42.86%">20%</span><span class="ygrid" style="top:71.43%"></span><span class="ytick num" style="top:71.43%">10%</span><span class="ygrid" style="top:100%"></span><span class="ytick num" style="top:100%">0%</span>
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,62 375,97 625,126 875,112"></polyline>
         </svg>
@@ -1826,24 +1749,50 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 
 </div>
 
+<div class="hero hero-search"><div class="wrap">
+  <form class="searchbox" id="company-search" role="search" novalidate>
+    <label for="search">ابحث عن شركة</label>
+    <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
+    <div class="searchwrap"><div class="searchrow">
+      <input id="search" type="search" autocomplete="off" enterkeyhint="search"
+        role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
+        aria-describedby="search-error" aria-invalid="false"
+        placeholder="مثال: فودافون أو Vodafone أو طلبات">
+      <button id="go" type="submit">شوف التقرير</button>
+    </div>
+    <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
+    <div class="chips" id="chips"><span>الأكتر ذكراً دلوقتي:</span></div>
+    <div class="compare" id="compare">
+      <h2>قارن شركتين جنب بعض</h2>
+      <div class="compare-row">
+        <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
+        <span class="vs" aria-hidden="true">مقابل</span>
+        <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
+        <button type="button" id="compare-go">قارن</button>
+      </div>
+      <div class="compare-result" id="compare-result" aria-live="polite"></div>
+    </div>
+    <div class="search-status">
+      <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
+      <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
+    </div>
+  </form>
+
+
+  <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
+</div></div>
 
 <div class="wrap">
 
 <section id="econ" aria-labelledby="econ-h">
   <div class="sec-head">
     <h2 id="econ-h">الناس بتتكلم عن الاقتصاد قد إيه؟</h2>
-    <p>قلب الصفحة هو الإحصائيات: كلام من الأرض عن الغلاء والدولار والتسريح والهجرة والريموت بالدولار،
-    كل <span class="num">3</span> شهور على مدار سنتين تقريباً — بس دي تقديرات تصنيف بالكلمات ودقته محدودة،
-    فالأرقام دي إشارة تقريبية مش قياس مضبوط.</p>
   </div>
 
   <div class="card">
-    <h3>التصنيف بالكلمات بيقدّر إن بوست من كل 8 تقريباً بيلمس الاقتصاد <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست متصنف</span></h3>
+    <h3>بوست من كل 8 تقريباً بيلمس الاقتصاد <span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
     <div class="bignum"><span class="v num">12.1%</span>
       <span class="of"><span class="num">75</span> بوست اقتصادي من أصل <span class="num">621</span></span></div>
-    <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح. وبدقة التصنيف المحدودة النسبة دي ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p>
-    <details class="note plain acc"><summary><span class="lead"><b>قاعدة النسبة:</b> <span class="num">75 ÷ 621</span> بوست متصنف.</span></summary>
-    <div class="note-body"><p>كل البوستات اللي اتجمعت <bdi dir="ltr" class="np">(<span class="num">621</span>)</bdi> متصنفة، وهي مقام النسبة.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <h3 style="margin-top:26px">نسبة البوستات الاقتصادية كل 3 شهور</h3>
     <div class="qchart" id="qchart" role="img"
       aria-label="نسبة البوستات الاقتصادية كل 3 شهور، وعدد بوستات كل فترة: يناير–مارس 2025 ‏12.5% من 72 بوست، أبريل–يونيو 2025 ‏10.6% من 113 بوست، يوليو–سبتمبر 2025 ‏13.3% من 60 بوست، أكتوبر–ديسمبر 2025 ‏7.7% من 26 بوست، يناير–مارس 2026 ‏13.4% من 67 بوست، أبريل–يونيو 2026 ‏12.2% من 90 بوست، يوليو–سبتمبر 2026 ‏14.5% من 145 بوست، أكتوبر–ديسمبر 2026 ‏6.2% من 48 بوست."></div>
@@ -1851,17 +1800,13 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
 
   <div class="card">
-    <h3>إيه اللي ظهر أكتر في تصنيف الكلمات الاقتصادي؟ <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>إيه اللي ظهر أكتر في الكلام الاقتصادي؟ <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="bignum"><span class="v num">34</span>
-      <span class="of">بوست عن التسريح وندرة الشغل <bdi dir="rtl" class="np">(<span class="num">5.5%</span> من كل البوستات)</bdi></span></div>
-    <p class="interpret">اللي التصنيف بيقترحه — من غير جزم، لأن دقة تصنيف المواضيع والاقتصاد محدودة —
-    إن الكلام الاقتصادي أقرب لكلام عن
-    <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة، وترتيب المواضيع تحت ممكن يتبدل مع تصنيف أدق.</p>
-    <details class="note plain acc" style="margin-top:14px"><summary><span class="lead"><b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">621</span> بوست متصنف.</span></summary>
-    <div class="note-body"><p>عدد البوستات اللي لمست كل موضوع على مدار الفترة كلها، والبوست الواحد ممكن يلمس أكتر من موضوع فالنسب ما بتتجمعش لـ<span class="num">100%</span>.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+      <span class="of">بوست عن التسريح وندرة الشغل (<span class="num">5.5%</span> من كل البوستات)</span></div>
+    <p class="interpret">الكلام الاقتصادي أقرب لكلام عن <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة.</p>
     <div class="themes">
       <div class="theme"><div class="v"><span class="num">34</span> <small><span class="num">5.5%</span></small></div><div class="l">تسريح وندرة شغل</div>
-        <p>الأعلى في التصنيف الحالي، بس الفارق عن اللي بعده مش مضمون بدقة التصنيف دي.</p></div>
+        <p>الأعلى بين المواضيع الاقتصادية.</p></div>
       <div class="theme"><div class="v"><span class="num">23</span> <small><span class="num">3.7%</span></small></div><div class="l">هجرة وسفر وريموت بالدولار</div>
         <p>الكلام عن الشغل بره أو بالدولار من جوه مصر.</p></div>
       <div class="theme"><div class="v"><span class="num">13</span> <small><span class="num">2.1%</span></small></div><div class="l">فريلانس كمهرب</div>
@@ -1869,7 +1814,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       <div class="theme"><div class="v"><span class="num">10</span> <small><span class="num">1.6%</span></small></div><div class="l">دولار وجنيه وتعويم</div>
         <p>سعر الصرف وقيمة الجنيه وتأثيرهم على المرتب.</p></div>
       <div class="theme"><div class="v"><span class="num">1</span> <small><span class="num">0.2%</span></small></div><div class="l">غلاء ومعيشة صريحة</div>
-        <p>ذكر صريح للغلاء وتكلفة المعيشة — قليل كتصنيف مباشر، وده حد من حدود التصنيف بالكلمات.</p></div>
+        <p>ذكر صريح للغلاء وتكلفة المعيشة.</p></div>
     </div>
   </div>
 </section>
@@ -1880,38 +1825,27 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
 
   <div class="card">
-    <h3>التصنيف بيقول إن الأسئلة هي الأكبر — بس دقته ضعيفة <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست متصنف</span></h3>
+    <h3>الأسئلة هي الأكبر <span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
     <div class="bignum"><span class="v num">39.5%</span>
       <span class="of"><span class="num">245</span> بوست اتصنف سؤال عن معلومة من أصل <span class="num">621</span></span></div>
-    <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة <span class="num">5</span> بس <bdi dir="ltr" class="np">(<span class="num">0.8%</span>)</bdi>.
-    بس خد بالك: دقة تصنيف نوع البوست ضعيفة،
-    فالنسب دي والترتيب ده <b>مش موثوقين كقياس</b> — أقصى ما يقولوه إن الأسئلة حاضرة بقوة على الأرجح،
-    وإن عدد التجارب السلبية الحقيقي ممكن يكون مختلف تماماً عن اللي التصنيف رصده.</p>
-    <h3 style="margin-top:26px">المواضيع زي ما التصنيف رصدها (ترتيب تقريبي)</h3>
-    <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">621</span> بوست متصنف.</span></summary>
-    <div class="note-body"><p>مواضيع البوستات، والبوست ممكن يبقى في أكتر من موضوع. ونسبة الأسئلة فوق بنفس القاعدة: <span class="num">245 ÷ 621</span>. والأعداد والترتيب تقريبيين والفروق الصغيرة بين موضوع والتاني مش ذات معنى.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة <span class="num">5</span> بس (<span class="num">0.8%</span>).</p>
+    <h3 style="margin-top:26px">المواضيع</h3>
     <div class="bars" id="postThemes"></div>
   </div>
 
   <div class="grid2" style="margin-top:0">
     <div class="card" style="margin-top:22px">
-      <h3>الانترفيو والانتظار <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">1,967</span> كومنت</span></h3>
+      <h3>الانترفيو والانتظار <span class="nchip">n = <span class="num">1,967</span> كومنت</span></h3>
       <div class="bignum"><span class="v num">74</span>
-        <span class="of">بوست اتصنف عن الـ <bdi dir="ltr" class="np">ghosting</bdi> والانتظار <bdi dir="rtl" class="np">(<span class="num">11.9%</span> من البوستات)</bdi></span></div>
-      <p class="interpret">الانتظار بعد الانترفيو بيظهر كتير في التصنيف، واتصنف كمان في
-      <span class="num">35</span> كومنت <bdi dir="ltr" class="np">(<span class="num">1.8%</span>)</bdi> — ودي أعداد موضوعات بدقة محدودة،
-      فهي إشارة على الحضور مش عدّ مضبوط.</p>
-      <details class="note plain acc" style="margin-top:14px"><summary><span class="lead"><b>قاعدة كل نسبة هنا:</b> العدد ÷ <span class="num">1,967</span> كومنت — غير قاعدة البوستات.</span></summary>
-      <div class="note-body"><p>ذكر مراحل الانترفيو في الكومنتات. ونسبة الانتظار فوق: <span class="num">74 ÷ 621</span> بوست، و<span class="num">35 ÷ 1,967</span> كومنت.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+        <span class="of">بوست اتصنف عن الـ ghosting والانتظار (<span class="num">11.9%</span> من البوستات)</span></div>
+      <p class="interpret">وظهر الانتظار كمان في <span class="num">35</span> كومنت (<span class="num">1.8%</span>).</p>
       <div class="bars" id="interview"></div>
     </div>
     <div class="card" style="margin-top:22px">
-      <h3>الأدوار اللي الكلام عليها أكتر <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+      <h3>الأدوار اللي الكلام عليها أكتر <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
       <div class="bignum"><span class="v num">79</span>
-        <span class="of">بوست ذكر <bdi dir="ltr" class="np">Data / AI</bdi> <bdi dir="ltr" class="np">(<span class="num">12.7%</span>)</bdi> — الأعلى بين الأدوار</span></div>
-      <p class="interpret">بعده <bdi dir="ltr">Junior</bdi> وبعدين <bdi dir="ltr">Backend</bdi>. تصنيف الأدوار هو الأقوى في عينة التحقق،
-      فده أمتن قسم تصنيفي في الصفحة — وبرضه بيعكس مين بيتكلم في الجروب أكتر ما بيعكس السوق كله.</p>
-      <p class="sub" style="margin-top:14px">ذكر الدور في البوستات. <b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">621</span> بوست متصنف.</p>
+        <span class="of">بوست ذكر Data / AI (<span class="num">12.7%</span>) — الأعلى بين الأدوار</span></div>
+      <p class="interpret">بعده Junior وبعدين Backend.</p>
       <div class="bars" id="roles"></div>
     </div>
   </div>
@@ -1921,18 +1855,13 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 <section id="companies-sec" class="companies-collapsed" aria-labelledby="companies-h">
   <div class="sec-head">
     <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">89</span> شركة</h2>
-    <p>دول كل اللي اترصد ذكرهم في العينة — بما فيهم الذكر بالعربي والشركات الصغيرة والمحلية — مرتبين بعدد مرات الذكر،
-    وعدد الذكر تقريبي وشركات بره القاموس ممكن تكون فايتة. اللي اتذكرت أقل من <span class="num">5</span> مرات
-    عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، ومفيش سكور ولا اتجاه لأي شركة لحد دلوقتي.
-    دوس على أي شركة تشوف تقريرها، أو ابحث عنها وقارنها من فوق.</p>
+    <p>مرتبين بعدد مرات الذكر. دوس على أي شركة تشوف تقريرها.</p>
   </div>
   <div class="companies" id="companies"></div>
   <button type="button" class="companies-toggle" id="companies-toggle"
     aria-expanded="false" aria-controls="companies companies-rest">اعرض باقي الشركات — <span class="num">86</span> شركة، منهم <span class="num">82</span> بيانات ضعيفة <span class="chev" aria-hidden="true">▾</span></button>
   <div id="companies-rest">
-    <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر <bdi dir="rtl" class="np">(<span class="num">82</span> شركة)</bdi></h3>
-    <p class="weak-sub">عدد مرات الذكر بس هو اللي معروض هنا، من غير سكور ولا اتجاه ولا مقارنة جودة —
-    بوست أو اتنين ما يعملوش سمعة لشركة، فخد الرقم على إنه «اتذكرت» مش «اتقيّمت».</p>
+    <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر (<span class="num">82</span> شركة)</h3>
     <div class="companies-weak" id="companies-weak"></div>
     <button type="button" class="companies-toggle" id="companies-toggle-bottom"
       aria-expanded="false" aria-controls="companies companies-rest">اخفي باقي الشركات <span class="chev" aria-hidden="true">▴</span></button>
@@ -1942,28 +1871,19 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 <section id="method" aria-labelledby="method-h">
   <div class="sec-head">
     <h2 id="method-h">المنهجية، بصراحة كاملة</h2>
-    <div class="method-lead">
-      <p>دي عينة من جروب واحد، مش السوق كله — فالأرقام بتعكس كلام اللي بيكتبوا في الجروب، مش كل شركات التيك في مصر.</p>
-      <p>والتصنيف بالكلمات تقريبي، فالنسب والترتيب إشارات مش قياسات مضبوطة.</p>
-      <p>ومفيش أرقام مرتبات كفاية للنشر، فمش معروض أي نطاق مرتبات لأي شركة أو دور.</p>
-    </div>
     <details class="warn note acc"><summary><span class="lead"><b>نتائج عينة التحقق كاملة</b> — إيه اللي يتصدق وإيه اللي لأ.</span></summary>
     <div class="note-body">
     <p>قارنا تصنيف الكلمات بتصنيف يدوي أعمى لـ<span class="num">200</span> بوست، ودي النتيجة بصراحة:</p>
     <p><b>نوع البوست:</b> دقة <span class="num">49.5%</span> — ضعيفة، فنسب الأنواع (أسئلة، تجارب) مش قياس موثوق.</p>
-    <p><b>المشاعر:</b> دقة <span class="num">66.5%</span>، بس الإيجابي <bdi dir="ltr">precision</bdi> <span class="num">0.07</span>
-    والسلبي <bdi dir="ltr">recall</bdi> <span class="num">0.15</span> — يعني أغلب اللي بيتصنف إيجابي مش إيجابي فعلاً،
+    <p><b>المشاعر:</b> دقة <span class="num">66.5%</span>، بس الإيجابي precision <span class="num">0.07</span>
+    والسلبي recall <span class="num">0.15</span> — يعني أغلب اللي بيتصنف إيجابي مش إيجابي فعلاً،
     وأغلب السلبي الحقيقي بيفوت التصنيف. عشان كده <b>مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها</b> وشلناها من تقارير الشركات والمقارنة.</p>
-    <p><b>المواضيع:</b> <bdi dir="ltr">F1</bdi> <span class="num">0.58</span>، و<b>الاقتصاد:</b> <bdi dir="ltr">F1</bdi> <span class="num">0.53</span> — إشارات تقريبية، والترتيب والفروق الصغيرة مش مضمونة.</p>
-    <p><b>الأدوار:</b> <bdi dir="ltr">F1</bdi> <span class="num">0.82</span> — الأقوى في التحقق، فهو أمتن تصنيف في الصفحة.</p>
-    <p><b>الشركات:</b> <bdi dir="ltr">precision</bdi> <span class="num">0.67</span> و<bdi dir="ltr">recall</bdi> <span class="num">0.94</span> داخل قاموس الشركات —
+    <p><b>المواضيع:</b> F1 <span class="num">0.58</span>، و<b>الاقتصاد:</b> F1 <span class="num">0.53</span> — إشارات تقريبية، والترتيب والفروق الصغيرة مش مضمونة.</p>
+    <p><b>الأدوار:</b> F1 <span class="num">0.82</span> — الأقوى في التحقق، فهو أمتن تصنيف في الصفحة.</p>
+    <p><b>الشركات:</b> precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل قاموس الشركات —
     أعداد الذكر تقريبية، وشركات بره القاموس ممكن تفوتنا.</p>
-    <p><b>المرتبات:</b> <bdi dir="ltr">precision</bdi> <span class="num">0.47</span> — رصد أرقام المرتبات ضعيف، فحتى عدد الأرقام المرصودة تقريبي.</p>
+    <p><b>المرتبات:</b> precision <span class="num">0.47</span> — رصد أرقام المرتبات ضعيف، فحتى عدد الأرقام المرصودة تقريبي.</p>
     </div></details>
-    <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة مكتوبة جنبها</b> بعددها ومقامها في مكانها.</span></summary>
-    <div class="note-body"><p>نسب البوستات مقامها <span class="num">621</span> بوست متصنف
-    (كل اللي اتجمع متصنف)، ونسب الكومنتات مقامها <span class="num">1,967</span> كومنت،
-    ونسبة كل فترة <span class="num">3</span> شهور مقامها بوستات الفترة نفسها.</p></div></details>
   </div>
   <div class="method">
     <details class="m"><summary><h3>المصدر والعينة</h3></summary>
@@ -1973,7 +1893,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       من 8 فبراير 2025 لـ15 ديسمبر 2026. الجروب هو مصدر الحقيقة الوحيد، ومفيش أي إدخال من بره.</p></details>
     <details class="m"><summary><h3>عينة غير احتمالية</h3></summary>
       <p>الناس بتكتب بمزاجها، فالعينة <b>مش ممثلة</b> لكل اللي شغالين في التك في مصر.
-      اسم الجروب نفسه بيجذب الكلام السلبي، وأغلب البوستات أسئلة. عشان كده مفيش <bdi dir="ltr">margin of error</bdi> —
+      اسم الجروب نفسه بيجذب الكلام السلبي، وأغلب البوستات أسئلة. عشان كده مفيش margin of error —
       بيبقى كذب إحصائي في عينة زي دي — وبداله شارات ثقة حسب حجم العينة.</p></details>
     <details class="m"><summary><h3>شارات الثقة وعتبات النشر</h3></summary>
       <p>الشارة بتتحسب من التجارب المستقلة المؤكدة: <b>ضعيفة</b> أقل من 10، <b>متوسطة</b> من 10 لـ29، <b>قوية</b> من 30 وطالع. ولأن المؤكد لسه مش محسوب، مفيش اتجاه أو سكور لأي شركة دلوقتي مهما كان عدد مرات ذكرها، واللي ذكرها أقل من <span class="num">5</span> مرات بتاخد بادج «بيانات ضعيفة — مش كفاية لحكم» على عدد الذكر بس — وده مش سكور ولا تقييم.
@@ -1982,7 +1902,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       <span class="num">10</span> تجارب، <b>مقارنة عادلة</b> من <span class="num">30</span> لكل شركة،
       <b>ترتيب أو سكور</b> من <span class="num">50</span> بس. ذكر الشركة مش تجربة شغل — البوست ممكن يكون
       سؤال أو إعلان وظيفة أو كلام عن منصة توظيف — فحتى اللي عدّوا <span class="num">10</span> مرات ذكر
-      لسه من غير اتجاه أو سكور. وأي سكور مستقبلي هيتظبط بـ <bdi dir="ltr">Bayesian shrinkage</bdi>
+      لسه من غير اتجاه أو سكور. وأي سكور مستقبلي هيتظبط بـ Bayesian shrinkage
       (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب) عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p></details>
     <details class="m"><summary><h3>التصنيف وحدوده</h3></summary>
       <p>المواضيع والمشاعر متصنفة بقواعد كلمات عربي وإنجليزي، ودقة كل تصنيف اتقاست بتصنيف يدوي
@@ -1993,8 +1913,8 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       ومجموع بوستات الفترات كلها <span class="num">621</span>. الفترات اللي بوستاتها أقل من <span class="num">100</span>
       أرقامها أضعف وتتقري بحذر ومش دليل على اتجاه، والفترتين اللي عدوا
       <span class="num">100</span> بوست — <span class="num">10.6%</span> في أبريل–يونيو <span class="num">2025</span>
-      <bdi dir="ltr" class="np">(<span class="num">12 ÷ 113</span>)</bdi> و<span class="num">14.5%</span> في يوليو–سبتمبر <span class="num">2026</span>
-      <bdi dir="ltr" class="np">(<span class="num">21 ÷ 145</span>)</bdi> — الفرق بينهم <span class="num">+3.9</span> نقطة،
+      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في يوليو–سبتمبر <span class="num">2026</span>
+      (<span class="num">21 ÷ 145</span>) — الفرق بينهم <span class="num">+3.9</span> نقطة،
       وهو في حجم تذبذب عينة بالحجم ده وفوقه خطأ تصنيف الاقتصاد نفسه، فمش دليل اتجاه لوحده
       ومش هنبني عليه حكم لحد ما يبقى عندنا فترات بوستاتها أكتر وتصنيف أدق.</p></details>
     <details class="m"><summary><h3>الاستقلالية والتغطية</h3></summary>
@@ -2021,7 +1941,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
           <span class="brand-sub">شركات التيك في مصر</span>
         </a>
         <p>أرقام مجمعة ومجهلة من كلام الناس في جروب
-        <span dir="ltr">Don't work there (Tech ONLY)</span> — رادار كلام سوق، مش حكم على أي شركة.</p>
+        <span dir="ltr">Don't work there (Tech ONLY)</span>.</p>
       </div>
       <nav class="foot-nav" aria-label="روابط سريعة لأقسام الصفحة">
         <h2 class="foot-label">روابط سريعة</h2>
@@ -2048,19 +1968,19 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 <script>
 var companies = [
  {name:"Wuzzuf", posts:13, comments:76, conf:"weak",
-  note:"دي منصة توظيف، فأغلب الذكر عن استخدام المنصة مش تجربة شغل جواها.",
+  note:"دي منصة توظيف، فأغلب الذكر عن استخدام المنصة.",
   dims:{compensation:6,workLifeBalance:4,growth:4,environment:1,management:1},
   recency:{last6m:4,"6to12m":6,older:3}},
  {name:"Google", posts:12, comments:26, conf:"weak",
-  note:"الذكر أغلبه أسئلة وكلام عام على الأرجح، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
+  note:"الذكر أغلبه أسئلة وكلام عام.",
   dims:{management:1,growth:1},
   recency:{last6m:6,"6to12m":4,older:1}},
  {name:"VOIS", posts:9, comments:35, conf:"weak",
-  note:"من أكتر الشركات ذكراً في العينة حسب التصنيف، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
+  note:"من أكتر الشركات ذكراً في العينة.",
   dims:{compensation:2,workLifeBalance:1},
   recency:{last6m:2,"6to12m":5,older:2}},
  {name:"Talabat", posts:7, comments:8, conf:"weak",
-  note:"كومنتات قليلة جداً، فالصورة ناقصة مهما بدت واضحة.",
+  note:"كومنتاتها قليلة.",
   dims:{growth:1},
   recency:{last6m:3,"6to12m":3,older:1}},
  {name:"Vodafone", posts:6, comments:20, conf:"weak",
@@ -2068,7 +1988,7 @@ var companies = [
   dims:{},
   recency:{last6m:1,"6to12m":2,older:3}},
  {name:"Etisalat", posts:6, conf:"weak",
-  note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات») — وتفصيلة الكومنتات والأبعاد مش متاحة هنا."},
+  note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات»)."},
  {name:"Noon", posts:5, comments:22, conf:"weak",
   note:"5 مرات ذكر بس في العينة.",
   dims:{compensation:2,workLifeBalance:1},
@@ -2248,20 +2168,13 @@ companies.forEach(function(c){
 var dimLabels={growth:"نمو وتعلم",compensation:"مرتب ومقابل",workLifeBalance:"توازن شغل وحياة",
   environment:"بيئة وثقافة",management:"إدارة"};
 
-/* keep Latin and percent runs in their own LTR isolate so slashes,
-   brackets and % never reorder inside Arabic text */
-function ltr(s){
-  return String(s).replace(/[A-Za-z][A-Za-z0-9]*(?:[ \/+-]+[A-Za-z0-9][A-Za-z0-9]*)*|[0-9][0-9.,]*%/g,function(m){
-    return '<bdi dir="ltr">'+m+'</bdi>';
-  });
-}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pctOf(count,base){return base?(count/base*100).toFixed(1)+"%":""}
 function barRow(label,count,max,cls,base){
-  var w=max?Math.min(100,Math.max(count?3:0,Math.round(count/max*100))):0;
-  var c=base?'<bdi dir="ltr"><b class="num">'+count+'</b> · <span class="num">'+pctOf(count,base)+'</span></bdi>'
+  var w=max?Math.max(3,Math.round(count/max*100)):0;
+  var c=base?'<b class="num">'+count+'</b> · <span class="num">'+pctOf(count,base)+'</span>'
             :'<span class="num">'+count+'</span>';
-  return '<div class="bar-row"><span>'+ltr(label)+'</span><span class="track" aria-hidden="true"><span class="fill '+(cls||"")+
+  return '<div class="bar-row"><span>'+label+'</span><span class="track" aria-hidden="true"><span class="fill '+(cls||"")+
     '" style="display:block;width:'+w+'%"></span></span><span class="c">'+c+'</span></div>';
 }
 
@@ -2269,7 +2182,7 @@ var input=document.getElementById("search"), suggest=document.getElementById("su
     reportEl=document.getElementById("report"), statusEl=document.getElementById("search-status"),
     errorEl=document.getElementById("search-error"), clearBtn=document.getElementById("clear"),
     goBtn=document.getElementById("go"), form=document.getElementById("company-search");
-var urlCompany=null, activeIndex=-1, currentMatches=[], selectedName="", loadTimer=null, suppressSuggest=false;
+var activeIndex=-1, currentMatches=[], selectedName="", loadTimer=null, suppressSuggest=false;
 
 function setStatus(html){statusEl.innerHTML=html}
 function setError(msg){
@@ -2300,8 +2213,7 @@ function renderEmptyInitial(){
   selectedName="";markSelected();
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">تقرير الشركة هيظهر هنا</h2>'+
     '<span class="badge med">لسه ما اخترتش</span></div>'+
-    '<div class="summary3"><p>اكتب اسم الشركة فوق بالعربي أو بالإنجليزي — البحث بيغطي الـ89 شركة، بس 7 منهم بس ليهم تقرير بأرقام والباقي عدد ذكر — أو اختار واحدة من الأكتر ذكراً.</p>'+
-    '<p>التقرير هيقولك اتذكرت كام مرة، وعدد الكومنتات على بوستاتها، والأبعاد اللي ظهرت في الكومنتات دي.</p></div>'+
+    '<div class="summary3"><p>اكتب اسم الشركة فوق بالعربي أو بالإنجليزي — البحث بيغطي 89 شركة، أو اختار واحدة من الأكثر ذكراً.</p></div>'+
     recoveryButtons();
   bindRecovery();
 }
@@ -2309,11 +2221,7 @@ function renderNotFound(q){
   selectedName="";markSelected();
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">مش لقينا «'+esc(q)+'» في العينة</h2>'+
     '<span class="badge none">مش في العينة</span></div>'+
-    '<div class="summary3"><p>البحث بيغطي الـ89 شركة اللي اترصد ذكرهم في العينة، والاسم ده مش منهم.</p>'+
-    '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلاً.</p>'+
-    '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
-    '<details class="warn note acc"><summary><span class="lead"><b>كل الـ89 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
-    '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم» في قائمة الشركات.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
+    '<div class="summary3"><p>البحث بيغطي الـ89 شركة اللي اترصد ذكرهم في العينة، والاسم ده مش منهم.</p></div>'+
     recoveryButtons();
   bindRecovery();
 }
@@ -2321,12 +2229,11 @@ function renderReport(c){
   selectedName=c.name;markSelected();
   var weak=isWeak(c);
   var dimKeys=Object.keys(dimLabels);
-  var dimMax=5; /* fixed scale: full bar = 5 mentions or more */
+  var dimMax=Math.max.apply(null,dimKeys.map(function(k){return c.dims[k]||0}).concat([1]));
   var dimHtml=dimKeys.map(function(k){return barRow(dimLabels[k],c.dims[k]||0,dimMax)}).join("");
   var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
     (c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
-    ' في العينة — وعدد الذكر تقريبي.'+
-    (c.comments===null?' المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر.':'');
+    ' في العينة.';
   var commentsStat=c.comments===null
     ? '<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">مش متاحة</div><div class="l">تفصيلة الكومنتات — للشركات قليلة الذكر بنعرض عدد مرات الذكر بس</div></div>'
     : '<div class="bigstat"><div class="v num">'+c.comments+'</div><div class="l">كومنت على البوستات دي</div></div>';
@@ -2352,17 +2259,12 @@ function renderReport(c){
   }
   var detailsHtml=c.recency
     ? '<div class="report-details"><h3>الأبعاد وحداثة الذكر</h3>'+
-      '<p class="empty-note"><b>مشاعر الشركة مش معروضة:</b> عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
       '<div style="margin-top:18px"><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
-      '<p class="empty-note" style="margin-top:8px">الأشرطة على مقياس ثابت: الشريط الكامل = 5 مرات أو أكتر، فمرة واحدة مش شريط كامل. كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع محدودة فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div>'+
+      '</div>'+
       '<p style="margin-top:18px;color:var(--muted)">حداثة الذكر: <span class="num">'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
       '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
-      'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></div>'
-    : '<div class="report-details"><h3>ليه مفيش تفاصيل أكتر من عدد الذكر؟</h3>'+
-      (weak
-        ? '<p class="empty-note">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر بس، من غير سكور.</p>'
-        : '<p class="empty-note">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل.</p>')+
-      '<p class="empty-note" style="margin-top:8px"><b>ومشاعر الشركة مش معروضة أصلاً:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></div>';
+      '</p></div>'
+    : '';
   reportEl.innerHTML=
    '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2></div>'+
    '<div class="summary3"><p>'+mentionLine+'</p>'+
@@ -2385,36 +2287,19 @@ function finishLoading(){
   reportEl.setAttribute("aria-busy","false");
   goBtn.disabled=false;goBtn.textContent="شوف التقرير";
 }
-function slugOf(c){return c.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
-companies.forEach(function(c){c.slug=slugOf(c)});
-function bySlug(s){
-  s=String(s||"").toLowerCase().trim();
-  for(var i=0;i<companies.length;i++) if(companies[i].slug===s) return companies[i];
-  return null;
-}
-function syncUrl(){
-  var open=!!(window.cmpDetails&&cmpDetails.open), u=new URL(location.href), p=u.searchParams;
-  var a=open?findCompany(cmpA.value):null, b=open?findCompany(cmpB.value):null;
-  var comp=open&&a?a.slug:urlCompany;
-  if(comp)p.set("company",comp);else p.delete("company");
-  if(open&&b)p.set("compare",b.slug);else p.delete("compare");
-  var qs=p.toString();
-  try{history.replaceState(history.state,"",u.pathname+(qs?"?"+qs:"")+u.hash)}catch(e){}
-}
-function runSearch(c, moveFocus, instant){
+function runSearch(c, moveFocus){
   var q=input.value.trim();
   closeSuggest();setError("");
   if(loadTimer)clearTimeout(loadTimer);
-  function done(){
+  renderLoading(c?displayName(c):q);
+  loadTimer=setTimeout(function(){
     finishLoading();
     if(c){
       renderReport(c);
-      urlCompany=c.slug;syncUrl();
       setStatus('✓ ده تقرير <b>'+displayNameHtml(c)+'</b> — اتذكرت في <span class="num">'+c.posts+
         '</span> بوست'+(c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+'.');
     }else{
       renderNotFound(q);
-      urlCompany=null;syncUrl();
       setStatus('مفيش تقرير لـ<b>'+esc(q)+'</b> في العينة الحالية — جرّب اسم من الاقتراحات اللي تحت التقرير.');
     }
     clearBtn.hidden=false;
@@ -2422,12 +2307,9 @@ function runSearch(c, moveFocus, instant){
       var t=document.getElementById("report-title");
       if(t)t.focus({preventScroll:true});
       var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      reportEl.scrollIntoView({behavior:(reduced||instant)?"auto":"smooth",block:"start"});
+      reportEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
     }
-  }
-  if(instant){done();return}
-  renderLoading(c?displayName(c):q);
-  loadTimer=setTimeout(done,320);
+  },320);
 }
 function findCompany(q){
   q=normalizeSearch(q); if(!q) return null;
@@ -2488,8 +2370,6 @@ function showSuggest(){
 }
 input.addEventListener("input",function(){
   setError("");
-  setStatus("");
-  if(!input.value.trim()){urlCompany=null;syncUrl()}
   clearBtn.hidden=!input.value.trim()&&!selectedName;
   if(selectedName){
     var sel=selectedCompany(), nq=normalizeSearch(input.value);
@@ -2544,7 +2424,6 @@ clearBtn.addEventListener("click",function(){
   if(loadTimer)clearTimeout(loadTimer);
   finishLoading();closeSuggest();setError("");
   input.value="";renderEmptyInitial();
-  urlCompany=null;if(cmpDetails.open)cmpDetails.open=false;syncUrl();
   setStatus("اتمسح البحث — اختار شركة جديدة لما تكون جاهز.");
   clearBtn.hidden=true;suppressSuggest=true;input.focus();
 });
@@ -2609,7 +2488,7 @@ companiesToggleBottom.addEventListener("click",function(){
 });
 
 /* compare two companies */
-var cmpDetails=window.cmpDetails=document.getElementById("compare-details"), cmpA=document.getElementById("compare-a"), cmpB=document.getElementById("compare-b"),
+var cmpA=document.getElementById("compare-a"), cmpB=document.getElementById("compare-b"),
     cmpGo=document.getElementById("compare-go"), cmpResult=document.getElementById("compare-result");
 companies.forEach(function(c){
   [cmpA,cmpB].forEach(function(sel){
@@ -2639,55 +2518,20 @@ function renderCompare(){
       a.comments===null?"مش متاحة":'<span class="num">'+(a.dims[k]||0)+'</span>',
       b.comments===null?"مش متاحة":'<span class="num">'+(b.dims[k]||0)+'</span>']);
   });
-  cmpResult.innerHTML='<p class="cmp-status" style="margin-bottom:12px">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b> — ذكر وكومنتات بس، ومفيش فائز.'+
-    ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي عدد ذكر بس ومش كفاية لحكم.':'')+'</p>'+
+  cmpResult.innerHTML='<p class="cmp-status" style="margin-bottom:12px">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b>.</p>'+
     '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(displayName(a))+' و'+esc(displayName(b))+': عدد مرات الذكر والكومنتات وحداثتها</caption>'+
     '<thead><tr><th scope="col">وجه المقارنة</th><th scope="col">'+displayNameHtml(a)+'</th>'+
     '<th scope="col">'+displayNameHtml(b)+'</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
-    '</tbody></table>'+
-    '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة ذكر وكلام، وذكر الشركة مش تجربة شغل.</span></summary>'+
-    '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها. وأعداد الذكر تقريبية.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>';
+    '</tbody></table>';
 }
-cmpGo.addEventListener("click",function(){renderCompare();syncUrl()});
-cmpA.addEventListener("change",function(){syncCompareOptions();renderCompare();syncUrl()});
-cmpB.addEventListener("change",function(){syncCompareOptions();renderCompare();syncUrl()});
-cmpDetails.addEventListener("toggle",function(){
-  if(cmpDetails.open&&selectedName){
-    var sel=selectedCompany();
-    if(sel&&cmpA.value!==sel.name){
-      if(cmpB.value===sel.name)cmpB.value=cmpA.value;
-      cmpA.value=sel.name;syncCompareOptions();renderCompare();
-    }
-  }
-  syncUrl();
-});
+cmpGo.addEventListener("click",renderCompare);
+cmpA.addEventListener("change",function(){syncCompareOptions();renderCompare()});
+cmpB.addEventListener("change",function(){syncCompareOptions();renderCompare()});
 syncCompareOptions();
 renderCompare();
 
 renderEmptyInitial();
-
-/* open a report (or comparison) straight from ?company=&compare= */
-(function(){
-  var p=new URLSearchParams(location.search), slug=p.get("company"), slug2=p.get("compare");
-  if(!slug&&!slug2)return;
-  var c=slug?bySlug(slug):null, c2=slug2?bySlug(slug2):null;
-  var target=reportEl;
-  if(c&&c2&&c.name!==c2.name){
-    cmpA.value=c.name;cmpB.value=c2.name;syncCompareOptions();renderCompare();
-    cmpDetails.open=true;target=document.getElementById("compare");
-  }
-  if(c){input.value=c.name;runSearch(c,false,true)}
-  else if(slug){input.value=slug;runSearch(null,false,true)}
-  function go(){
-    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({behavior:"auto",block:"start"});
-    if(target===reportEl){var h=document.getElementById("report-title");if(h)h.focus({preventScroll:true})}
-  }
-  go();
-  window.addEventListener("load",function(){setTimeout(go,50)},{once:true});
-  syncUrl();
-})();
 
 /* economic posts every 3 months */
 var quarters=[
@@ -2710,8 +2554,8 @@ document.getElementById("qchart").innerHTML=quarters.map(function(x){
 }).join("");
 document.getElementById("qtable").innerHTML=quarters.map(function(x){
   return '<div class="qrow"><span class="q">'+x.m1+'–'+x.m2+' <span class="num">'+x.year+'</span></span>'+
-    '<span class="d"><b class="num">'+x.posts+'</b> بوست\u00a0· <span class="num">'+x.comments+'</span> كومنت\u00a0· '+
-    '<b class="num">'+x.econ+'</b> بوست اقتصادي <bdi dir="ltr" class="np">(<span class="num">'+x.pct+'%</span>)</bdi> — '+ltr(x.detail.replace(/ · /g,'\u00a0· '))+'</span></div>';
+    '<span class="d"><b class="num">'+x.posts+'</b> بوست · <span class="num">'+x.comments+'</span> كومنت · '+
+    '<b class="num">'+x.econ+'</b> بوست اقتصادي (<span class="num">'+x.pct+'%</span>) — '+x.detail+'</span></div>';
 }).join("");
 
 /* bars: count + % of base n */
