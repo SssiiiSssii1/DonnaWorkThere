@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+const data = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
+const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
 function check(name, fn) {
   try {
@@ -27,6 +29,37 @@ check('mention-is-not-experience caveat appears only near search and methodology
   assert.equal(matches.length, 2, `expected 2 canonical caveats, found ${matches.length}`);
   assert.match(html.slice(html.indexOf('id="search"'), html.indexOf('<main')), /ذكر الشركة مش تجربة شغل/);
   assert.match(html.slice(html.indexOf('id="method"'), html.indexOf('id="policy"')), /ذكر الشركة مش تجربة شغل/);
+});
+
+check('classifier confidence uses the requested shared levels', () => {
+  assert.match(app, /confidenceLevels\s*=\s*Object\.freeze\(/, 'shared confidenceLevels constant is missing');
+  const mapping = app.slice(app.indexOf('confidenceLevels'), app.indexOf('};', app.indexOf('confidenceLevels')));
+  for (const [key, level] of [
+    ['postType', 'ضعيفة'], ['economy', 'ضعيفة'], ['salaryDetection', 'ضعيفة'],
+    ['topics', 'متوسطة'], ['companyDetection', 'متوسطة'], ['roles', 'الأقوى بين التصنيفات']
+  ]) {
+    assert.match(mapping, new RegExp(`${key}\\s*:\\s*["']${level}["']`), `${key} does not map to ${level}`);
+  }
+  assert.doesNotMatch(html + app, /عالية/);
+  assert.ok(css.includes('.low-confidence-number'), 'low confidence numbers are not styled');
+});
+
+check('technical classifier metrics are confined to methodology/disclosures', () => {
+  const publicHtml = html
+    .replace(/<section id="method"[\s\S]*?<\/section>/, '')
+    .replace(/<details[^>]*>[\s\S]*?<\/details>/g, '');
+  assert.doesNotMatch(publicHtml, /\b(?:precision|recall|F1)\b/i, 'metric label remains in visible main content');
+  const mentionLine = app.slice(app.indexOf('var mentionLine='), app.indexOf('var commentsStat='));
+  assert.doesNotMatch(mentionLine, /\b(?:precision|recall|F1)\b/i, 'company report exposes technical metrics');
+});
+
+check('key findings strip uses only the existing high-validation groups', () => {
+  assert.ok(html.includes('id="key-findings"'), 'key-findings section is missing');
+  assert.ok(html.includes('id="key-finding-cards"'), 'key-finding-cards target is missing');
+  assert.ok(data.includes('["Data / AI",79]'), 'existing role count is missing');
+  assert.ok(data.includes('["تعلم ونمو",121]'), 'existing topic count is missing');
+  assert.ok(data.includes('name:"Wuzzuf", posts:13'), 'existing company mention count is missing');
+  assert.ok(app.includes('confidenceChip('), 'finding confidence chips are missing');
 });
 
 check('percentage bases are captions, not repeated disclosure headings', () => {

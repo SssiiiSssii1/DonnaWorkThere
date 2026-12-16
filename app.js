@@ -22,6 +22,14 @@
   var searchAliases = DATA.searchAliases;
   var dimLabels = DATA.dimLabels;
   var quarters = DATA.quarters;
+  var confidenceLevels = Object.freeze({
+    postType: "ضعيفة",
+    economy: "ضعيفة",
+    salaryDetection: "ضعيفة",
+    topics: "متوسطة",
+    companyDetection: "متوسطة",
+    roles: "الأقوى بين التصنيفات"
+  });
 
   /* ---------- dataset preparation ---------- */
   /* every company carries its name in Arabic and English, so search works
@@ -68,7 +76,17 @@ function displayNameHtml(c){
 function mentionText(n){return n===1?"مرة واحدة":n===2?"مرتين":n+" مرات"}
 function isWeak(c){return c.posts<5}
 function badgeLabel(c){return isWeak(c)?"بيانات ضعيفة — مش كفاية لحكم":(c.confLabel||"غير كافية للاتجاه")}
+function confidenceChip(classifier){
+  var level=confidenceLevels[classifier],tone=level==="ضعيفة"?"weak":level==="متوسطة"?"medium":"strong";
+  return '<span class="confidence-chip confidence-'+tone+'" aria-label="ثقة التصنيف: '+level+'">'+level+'</span>';
+}
+function renderConfidenceSlots(){
+  Array.prototype.forEach.call(document.querySelectorAll(".confidence-slot"),function(slot){
+    slot.innerHTML=confidenceChip(slot.getAttribute("data-confidence"));
+  });
+}
 companies.forEach(function(c){
+
   if(!c.conf)c.conf="weak";
   if(c.comments===undefined)c.comments=null;
   if(!c.dims)c.dims={};
@@ -80,10 +98,12 @@ companies.forEach(function(c){
 
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pctOf(count,base){return base?(count/base*100).toFixed(1)+"%":""}
-function barRow(label,count,max,cls,base){
+function barRow(label,count,max,cls,base,confidence){
   var w=max?Math.max(3,Math.round(count/max*100)):0;
-  var c=base?'<b class="num">'+count+'</b> · <span class="num">'+pctOf(count,base)+'</span>'
-            :'<span class="num">'+count+'</span>';
+  var approximate=confidence!=="roles",low=confidence==="weak",prefix=approximate?"~":"";
+  var numClass=low?' class="num low-confidence-number"':' class="num"';
+  var c=base?'<b'+numClass+'>'+prefix+count+'</b> · <span'+numClass+'>'+prefix+pctOf(count,base)+'</span>'
+            :'<span'+numClass+'>'+prefix+count+'</span>';
   return '<div class="bar-row"><span>'+label+'</span><span class="track" aria-hidden="true"><span class="fill '+(cls||"")+
     '" style="width:'+w+'%"></span></span><span class="c">'+c+'</span></div>';
 }
@@ -135,7 +155,7 @@ function renderNotFound(q){
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">مش لقينا «'+esc(q)+'» في العينة</h2>'+
     '<span class="badge none">مش في العينة</span></div>'+
     '<div class="summary3"><p>البحث بيغطي الـ89 شركة اللي اترصد ذكرهم في العينة، والاسم ده مش منهم.</p>'+
-    '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلًا — اكتشاف الشركات recall <span class="num">0.94</span> داخل القاموس بس.</p>'+
+    '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلًا — والاكتشاف ممكن يفوّت أسماء بره القاموس.</p>'+
     '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
     '<details class="warn note acc"><summary><span class="lead"><b>كل الـ89 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
     '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم». الاتجاه من <span class="num">10</span>، المقارنة العادلة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر، ومفيش سكور لأي شركة لحد دلوقتي.</p></div></details>'+
@@ -147,24 +167,24 @@ function renderReport(c){
   var weak=isWeak(c);
   var dimKeys=Object.keys(dimLabels);
   var dimMax=Math.max.apply(null,dimKeys.map(function(k){return c.dims[k]||0}).concat([1]));
-  var dimHtml=dimKeys.map(function(k){return barRow(dimLabels[k],c.dims[k]||0,dimMax)}).join("");
+  var dimHtml=dimKeys.map(function(k){return barRow(dimLabels[k],c.dims[k]||0,dimMax,"",null,"medium")}).join("");
   var verdict=weak
     ? "مفيش اتجاه ولا مقارنة جودة ولا ترتيب ولا سكور على الرقم ده — هو بيقول «اتذكرت» بس."
     : "لسه من غير اتجاه ولا مقارنة ولا ترتيب: عدد التجارب المستقلة المؤكدة مش محسوب بعد.";
-  var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
-    (c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
-    ' في العينة — وعدد الذكر تقريبي (precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس).'+
+  var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">~'+c.posts+'</span> بوست مختلف'+
+    (c.comments===null?'':' و<span class="num">~'+c.comments+'</span> كومنت')+
+    ' في العينة — وعدد الذكر تقريبي.'+
     (c.comments===null?' المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر.':'');
   var commentsStat=c.comments===null
     ? '<div class="bigstat"><div class="v is-text">مش متاحة</div><div class="l">تفصيلة الكومنتات — للشركات قليلة الذكر بنعرض عدد مرات الذكر بس</div></div>'
-    : '<div class="bigstat"><div class="v num">'+c.comments+'</div><div class="l">كومنت على البوستات دي — رقم ثانوي</div></div>';
+    : '<div class="bigstat"><div class="v num medium-confidence-number">~'+c.comments+'</div><div class="l">كومنت على البوستات دي — رقم ثانوي</div></div>';
   var detailsHtml=c.recency
     ? '<details class="disclose"><summary>ليه الرقم ده تقريبي؟ تفاصيل الأبعاد وحداثة الذكر — وليه المشاعر مش معروضة</summary>'+
-      '<p class="empty-note empty-note-tight"><b>مشاعر الشركة مش معروضة:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت دقة مشاعر <span class="num">66.5%</span> وإيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>، فمشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
-      '<div class="dimension-block"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
-      '<p class="empty-note empty-note-snug">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع F1 <span class="num">0.58</span> فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div></div>'+
-      '<p class="muted-block">حداثة الذكر: <span class="num">'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
-      '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
+      '<p class="empty-note empty-note-tight"><b>مشاعر الشركة مش معروضة:</b> عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
+      '<div class="dimension-block"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات '+confidenceChip("topics")+'</h3>'+dimHtml+
+      '<p class="empty-note empty-note-snug">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، والأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div></div>'+
+      '<p class="muted-block">حداثة الذكر: <span class="num">~'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
+      '<span class="num">~'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">~'+c.recency.older+'</span> أقدم من سنة. '+
       'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></details>'
     : '<details class="disclose"><summary>ليه الرقم ده تقريبي؟ وليه مفيش تفاصيل أكتر من عدد الذكر؟</summary>'+
       (weak
@@ -173,11 +193,11 @@ function renderReport(c){
       '<p class="empty-note empty-note-snug"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></details>';
   reportEl.innerHTML=
    '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
-   '<div class="summary3"><p>'+mentionLine+'</p>'+
+   '<div class="summary3"><p>'+mentionLine+' '+confidenceChip("companyDetection")+'</p>'+
    '<p>'+esc(c.note)+'</p><p>'+verdict+'</p></div>'+
    '<div class="bigstats">'+
      '<div class="bigstat primary"><div class="v is-text">لسه مش محسوبة</div><div class="l">تجارب مستقلة مؤكدة — الرقم الأساسي، والعتبات بتتحسب منه</div></div>'+
-     '<div class="bigstat"><div class="v num">'+c.posts+'</div><div class="l">بوست مختلف ذكرها — رقم ثانوي</div></div>'+
+     '<div class="bigstat"><div class="v num medium-confidence-number">~'+c.posts+'</div><div class="l">بوست مختلف ذكرها — رقم ثانوي</div></div>'+
      commentsStat+
      (weak
        ? '<div class="bigstat"><div class="v is-text">بيانات ضعيفة</div><div class="l">أقل من 5 مرات ذكر — مش كفاية لحكم ولا اتجاه ولا سكور</div></div>'
@@ -209,8 +229,8 @@ function runSearch(c, moveFocus){
     finishLoading();
     if(c){
       renderReport(c);
-      setStatus('✓ ده تقرير <b>'+displayNameHtml(c)+'</b> — اتذكرت في <span class="num">'+c.posts+
-        '</span> بوست'+(c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
+      setStatus('✓ ده تقرير <b>'+displayNameHtml(c)+'</b> — اتذكرت في <span class="num">~'+c.posts+
+        '</span> بوست'+(c.comments===null?'':' و<span class="num">~'+c.comments+'</span> كومنت')+
         '، و'+badgeLabel(c)+'.');
     }else{
       renderNotFound(q);
@@ -273,7 +293,7 @@ function showSuggest(){
   suggest.innerHTML=currentMatches.map(function(c,i){
     return '<div role="option" aria-selected="false" id="suggest-'+i+'" data-name="'+esc(c.name)+'">'+
       displayNameHtml(c)+
-      '<span class="hint"><span class="num">'+c.posts+'</span> بوست · '+badgeLabel(c)+'</span></div>';
+      '<span class="hint"><span class="num">~'+c.posts+'</span> بوست · '+badgeLabel(c)+'</span></div>';
   }).join("");
   suggest.className="suggest open";input.setAttribute("aria-expanded","true");
   Array.prototype.forEach.call(suggest.children,function(el){
@@ -368,10 +388,10 @@ companies.forEach(function(c){
   card.innerHTML='<span class="name">'+displayNameHtml(c)+
     '<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></span>'+
     (isWeak(c)
-      ? '<span class="nums"><b class="num">'+c.posts+'</b> '+
+      ? '<span class="nums"><b class="num">~'+c.posts+'</b> '+
         (c.posts<=2?'مرة ذكر':'مرات ذكر')+' في العينة</span>'
-      : '<span class="nums"><b class="num">'+c.posts+'</b> بوست مختلف'+
-        (c.comments===null?'':' · <span class="num">'+c.comments+'</span> كومنت')+
+      : '<span class="nums"><b class="num">~'+c.posts+'</b> بوست مختلف'+
+        (c.comments===null?'':' · <span class="num">~'+c.comments+'</span> كومنت')+
         '<br>'+esc(c.note)+'</span>');
   card.addEventListener("click",function(){input.value=c.name;runSearch(c,true)});
   (isWeak(c)?weakEl:compEl).appendChild(card);
@@ -401,9 +421,9 @@ function renderCompare(scrollToResult){
     cmpResult.innerHTML='<p class="cmp-note">اخترت نفس الشركة مرتين — اختار شركتين مختلفتين عشان المقارنة تبقى لها معنى.</p>';
     return;
   }
-  function numOrNA(v,suffix){return v===null||v===undefined?"مش متاحة":'<span class="num">'+v+'</span>'+(suffix||"")}
+  function numOrNA(v,suffix){return v===null||v===undefined?"مش متاحة":'<span class="num">~'+v+'</span>'+(suffix||"")}
   var rows=[
-    ["بوست مختلف ذكرها",'<span class="num">'+a.posts+'</span>','<span class="num">'+b.posts+'</span>'],
+    ["بوست مختلف ذكرها",'<span class="num">~'+a.posts+'</span>','<span class="num">~'+b.posts+'</span>'],
     ["كومنت على بوستاتها",numOrNA(a.comments),numOrNA(b.comments)],
     ["تجارب مستقلة مؤكدة","لسه مش محسوبة","لسه مش محسوبة"],
     ["شارة البيانات",badgeLabel(a),badgeLabel(b)],
@@ -415,14 +435,14 @@ function renderCompare(scrollToResult){
       b.comments===null?"مش متاحة":'<span class="num">'+(b.dims[k]||0)+'</span>']);
   });
   cmpResult.innerHTML='<p class="cmp-status">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b> — ذكر وكومنتات بس، ومفيش فائز.'+
-    ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي عدد ذكر بس ومش كفاية لحكم.':'')+'</p>'+
+    ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي عدد ذكر بس ومش كفاية لحكم.':'')+' '+confidenceChip("companyDetection")+'</p>'+
     '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(displayName(a))+' و'+esc(displayName(b))+': عدد مرات الذكر والكومنتات وحداثتها</caption>'+
     '<thead><tr><th scope="col">وجه المقارنة</th><th scope="col">'+displayNameHtml(a)+'</th>'+
     '<th scope="col">'+displayNameHtml(b)+'</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
     '</tbody></table>'+
     '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة وصفية للذكر والكومنتات، من غير حكم جودة.</span></summary>'+
-    '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها (إيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>). وأعداد الذكر تقريبية (شركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس). '+
+    '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها. وأعداد الذكر تقريبية. '+
     'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p></div></details>';
   if(scrollToResult){
     var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -442,25 +462,38 @@ renderEmptyInitial();
 
 var maxPct=15;
 document.getElementById("qchart").innerHTML=quarters.map(function(x){
-  return '<div class="qcol'+(x.thin?" thin":"")+'"><span class="pct num">'+x.pct+'%</span>'+
+  return '<div class="qcol low-confidence'+(x.thin?" thin":"")+'"><span class="pct num low-confidence-number">~'+x.pct+'%</span>'+
     '<div class="bar" style="height:'+Math.round(x.pct/maxPct*150)+'px"></div>'+
     '<span class="ql num">'+x.q+'</span><span class="qn num">n='+x.posts+'</span></div>';
 }).join("");
 document.getElementById("qtable").innerHTML=quarters.map(function(x){
   return '<div class="qrow"><span class="q num">'+x.q+'</span>'+
     '<span class="d"><b class="num">'+x.posts+'</b> بوست (n) · <span class="num">'+x.comments+'</span> كومنت · '+
-    '<b class="num">'+x.econ+'</b> بوست اقتصادي (<span class="num">'+x.pct+'%</span>) — '+x.detail+'</span>'+
+    '<b class="num low-confidence-number">~'+x.econ+'</b> بوست اقتصادي (~<span class="num low-confidence-number">'+x.pct+'%</span>) — '+x.detail+'</span>'+
     '<span class="tag '+(x.thin?"thin":"ok")+'">'+(x.thin?"رقيق":"كافي للترند")+'</span></div>';
 }).join("");
 
 /* bars: count + % of base n */
-function fillBars(id,rows,base){
+function fillBars(id,rows,base,confidence){
   var max=Math.max.apply(null,rows.map(function(r){return r[1]}));
-  document.getElementById(id).innerHTML=rows.map(function(r){return barRow(r[0],r[1],max,"",base)}).join("");
+  document.getElementById(id).innerHTML=rows.map(function(r){return barRow(r[0],r[1],max,"",base,confidence)}).join("");
 }
-fillBars("postThemes",DATA.postThemes,621);
-fillBars("interview",DATA.interview,1967);
-fillBars("roles",DATA.roles,621);
+fillBars("postThemes",DATA.postThemes,621,"weak");
+fillBars("interview",DATA.interview,1967,"medium");
+fillBars("roles",DATA.roles,621,"roles");
+renderConfidenceSlots();
+function renderKeyFindings(){
+  var role=DATA.roles.find(function(row){return row[0]==="Data / AI";});
+  var topic=DATA.postThemes.find(function(row){return row[0]==="تعلم ونمو";});
+  var company=companies.find(function(item){return item.name==="Wuzzuf";});
+  var target=document.getElementById("key-finding-cards");
+  if(!role||!topic||!company||!target)return;
+  target.innerHTML=
+    '<article class="finding-card finding-strong"><div class="finding-value strong-confidence-number num">'+role[1]+'</div><p>بوست ذكر <bdi dir="ltr">Data / AI</bdi></p>'+confidenceChip("roles")+'</article>'+
+    '<article class="finding-card"><div class="finding-value medium-confidence-number num">~'+topic[1]+'</div><p>بوست عن تعلم ونمو</p>'+confidenceChip("topics")+'</article>'+
+    '<article class="finding-card"><div class="finding-value medium-confidence-number num">~'+company.posts+'</div><p>بوست مختلف ذكر <bdi dir="ltr">Wuzzuf</bdi></p>'+confidenceChip("companyDetection")+'</article>';
+}
+renderKeyFindings();
 
   /* ---------- section scrollspy ---------- */
 

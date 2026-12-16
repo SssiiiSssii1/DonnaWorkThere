@@ -149,6 +149,20 @@ check('comparison renders two companies without a winner', async () => {
   assert((await page.$$('#compare-result table.cmp-table')).length === 1, 'comparison table missing');
 });
 
+check('confidence chips and key findings render with the validated hierarchy', async () => {
+  const state = await page.evaluate(() => ({
+    findings: [...document.querySelectorAll('#key-finding-cards .finding-card')].map(el => el.innerText),
+    chips: [...document.querySelectorAll('.confidence-chip')].map(el => el.innerText),
+    lowSize: parseFloat(getComputedStyle(document.querySelector('.low-confidence .v')).fontSize),
+    strongSize: parseFloat(getComputedStyle(document.querySelector('.finding-strong .finding-value')).fontSize)
+  }));
+  assert(state.findings.length === 3, `expected 3 findings, got ${state.findings.length}`);
+  assert(/79/.test(state.findings[0]) && /Data \/ AI/.test(state.findings[0]), 'roles finding is missing its existing value');
+  assert(/~121/.test(state.findings[1]) && /~13/.test(state.findings[2]), 'medium-confidence findings are not marked approximate');
+  assert(state.chips.includes('ضعيفة') && state.chips.includes('متوسطة') && state.chips.includes('الأقوى بين التصنيفات'), 'confidence levels are missing');
+  assert(state.strongSize > state.lowSize, 'strong figure is not visually stronger than low-confidence numbers');
+});
+
 check('all sections render their data', async () => {
   const counts = await page.evaluate(() => ({
     cards: document.querySelectorAll('#companies .company').length,

@@ -57,8 +57,7 @@
     <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — اكتب الاسم بالعربي أو بالإنجليزي، زي «فودافون» أو <span dir="ltr">Vodafone</span>، والهمزات والتاء المربوطة مش هتفرق. واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
     تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
     <details class="warn note acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> ذكر الشركة مش تجربة شغل، وعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
-    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف. في عينة التحقق كان اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span>
-    داخل قاموس الشركات، يعني في ذكر مكتشف بيطلع مش ذكر حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p></div></details>
+    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف. اكتشاف الأسماء ممكن يلقط ذكر مش حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p></div></details>
     <div class="search-status">
       <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
       <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
@@ -70,6 +69,11 @@
 </div></header>
 
 <main class="wrap">
+
+<section id="key-findings" class="key-findings" aria-labelledby="key-findings-h">
+  <h2 id="key-findings-h">أرقام من العينة</h2>
+  <div class="finding-grid" id="key-finding-cards"></div>
+</section>
 
 <section id="compare" class="compare-section" aria-labelledby="compare-h">
   <div class="compare-head">
@@ -111,29 +115,28 @@
 <section id="econ" aria-labelledby="econ-h">
   <div class="sec-head">
     <h2 id="econ-h">الناس بتتكلم عن الاقتصاد قد إيه؟</h2>
-    <p>قلب الصفحة هو الإحصائيات: كلام من الأرض عن الغلاء والدولار والتسريح والهجرة والريموت بالدولار،
-    ربع بربع على مدار سنتين تقريبًا — بس دي تقديرات تصنيف بالكلمات، ودقة تصنيف الاقتصاد في عينة التحقق
-    F1 <span class="num">0.53</span> بس، فالأرقام دي إشارة تقريبية مش قياس مضبوط.</p>
+    <p>قلب الصفحة هو الإحصائيات: كلام من الأرض عن الغلاء والدولار والتسريح والهجرة والريموت بالدولار، ربع بربع على مدار سنتين تقريبًا. أرقام التصنيف إشارات تقريبية، مش قياس مضبوط.</p>
   </div>
 
   <div class="card">
-    <h3>التصنيف بالكلمات بيقدّر إن بوست من كل 8 تقريبًا بيلمس الاقتصاد <span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
-    <div class="bignum"><span class="v num">12.1%</span>
-      <span class="of"><span class="num">75</span> بوست اقتصادي من أصل <span class="num">621</span></span></div>
-    <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح. وبدقة تصنيف F1 <span class="num">0.53</span> النسبة دي ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p>
-    <p class="base-note">القاعدة: <bdi dir="ltr">75 ÷ 621</bdi>.</p>
+    <h3>التصنيف بالكلمات بيقدّر إن بوست من كل 8 تقريبًا بيلمس الاقتصاد <span class="confidence-slot" data-confidence="economy"></span><span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
+    <div class="bignum low-confidence"><span class="v num low-confidence-number">~12.1%</span>
+      <span class="of">تقريبًا <span class="num">75</span> بوست اقتصادي من أصل <span class="num">621</span></span></div>
+    <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح.</p>
+    <details class="note plain acc"><summary>ليه الرقم ده تقريبي؟</summary><div class="note-body"><p>دقة التصنيف موضحة في قسم المنهجية؛ النسبة ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p></div></details>
+    <p class="base-note">القاعدة: <bdi dir="ltr">~75 ÷ 621</bdi>.</p>
     <details class="warn note acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> فرق <span class="num">+3.9</span> نقطة بين ربعين كافيين مش دليل اتجاه.</span></summary>
     <div class="note-body"><p>ملحوظة بحذر: الربعين الكافيين بس كانوا <span class="num">10.6%</span> في 2025-Q2
       (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3 (<span class="num">21 ÷ 145</span>)،
       فرق <span class="num">+3.9</span> نقطة. أي خط بين ربعين شكله اتجاه وهو مش دليل،
-      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه (F1 <span class="num">0.53</span>)، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p></div></details>
+      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p></div></details>
 
     <h3 class="card-subhead">نسبة البوستات الاقتصادية من كل بوستات الربع</h3>
     <details class="note plain acc note-tight"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> الأرباع الأقل من <span class="num">100</span> بوست أرقام رقيقة.</span></summary>
     <div class="note-body"><p>الترند بيترسم بس للأرباع اللي فيها <span class="num">100</span> بوست أو أكتر — ودول ربعين بس لحد دلوقتي.
     باقي الأرباع أرقام خام «رقيقة»، تتقري بحذر ومش دليل على اتجاه. حجم عينة كل ربع مكتوب تحته.</p></div></details>
     <div class="qchart" id="qchart" role="img"
-      aria-label="نسبة البوستات الاقتصادية بالربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113، 2025-Q3 ‏13.3% من 60، 2025-Q4 ‏7.7% من 26، 2026-Q1 ‏13.4% من 67، 2026-Q2 ‏12.2% من 90، 2026-Q3 ‏14.5% من 145، 2026-Q4 ‏6.2% من 48. الأرباع أقل من 100 بوست رقيقة ومخططة."></div>
+      aria-label="نسب تقريبية للبوستات الاقتصادية بالربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113، 2025-Q3 ‏13.3% من 60، 2025-Q4 ‏7.7% من 26، 2026-Q1 ‏13.4% من 67، 2026-Q2 ‏12.2% من 90، 2026-Q3 ‏14.5% من 145، 2026-Q4 ‏6.2% من 48. الأرباع أقل من 100 بوست رقيقة ومخططة."></div>
     <div class="legend">
       <span><i class="solid"></i>ربع كافي للترند (100+ بوست)</span>
       <span><i class="hatch"></i>ربع رقيق (أقل من 100) — رقم خام بس</span>
@@ -143,25 +146,23 @@
   </div>
 
   <div class="card">
-    <h3>إيه اللي ظهر أكتر في تصنيف الكلمات الاقتصادي؟ <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
-    <div class="bignum"><span class="v num">34</span>
-      <span class="of">بوست عن التسريح وندرة الشغل (<span class="num">5.5%</span> من كل البوستات)</span></div>
-    <p class="interpret">اللي التصنيف بيقترحه — من غير جزم، لأن دقة المواضيع F1 <span class="num">0.58</span>
-    والاقتصاد F1 <span class="num">0.53</span> — إن الكلام الاقتصادي أقرب لكلام عن
-    <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة، وترتيب المواضيع تحت ممكن يتبدل مع تصنيف أدق.</p>
+    <h3>إيه اللي ظهر أكتر في تصنيف الكلمات الاقتصادي؟ <span class="confidence-slot" data-confidence="economy"></span><span class="confidence-slot" data-confidence="topics"></span><span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="bignum low-confidence"><span class="v num low-confidence-number">~34</span>
+      <span class="of">تقريبًا بوست عن التسريح وندرة الشغل (<span class="num">5.5%</span> من كل البوستات)</span></div>
+    <p class="interpret">اللي التصنيف بيقترحه — من غير جزم — إن الكلام الاقتصادي أقرب لكلام عن <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة، وترتيب المواضيع والفروق الصغيرة ممكن يتبدلوا مع تصنيف أدق.</p>
     <p class="base-note">القاعدة: العدد ÷ <span class="num">621</span>.</p>
     <details class="note plain acc note-spaced"><summary>ليه الرقم ده تقريبي؟</summary>
       <div class="note-body"><p>البوست الواحد ممكن يلمس أكتر من موضوع، فالنسب ما بتتجمعش لـ<span class="num">100%</span>.</p></div></details>
     <div class="themes">
-      <div class="theme"><div class="v"><span class="num">34</span> <small><span class="num">5.5%</span></small></div><div class="l">تسريح وندرة شغل</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">34</span> <small>~<span class="num">5.5%</span></small></div><div class="l">تسريح وندرة شغل</div>
         <p>الأعلى في التصنيف الحالي، بس الفارق عن اللي بعده مش مضمون بدقة التصنيف دي.</p></div>
-      <div class="theme"><div class="v"><span class="num">23</span> <small><span class="num">3.7%</span></small></div><div class="l">هجرة وسفر وريموت بالدولار</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">23</span> <small>~<span class="num">3.7%</span></small></div><div class="l">هجرة وسفر وريموت بالدولار</div>
         <p>الكلام عن الشغل بره أو بالدولار من جوه مصر.</p></div>
-      <div class="theme"><div class="v"><span class="num">13</span> <small><span class="num">2.1%</span></small></div><div class="l">فريلانس كمهرب</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">13</span> <small>~<span class="num">2.1%</span></small></div><div class="l">فريلانس كمهرب</div>
         <p>الفريلانس كبديل أو دخل إضافي جنب الوظيفة.</p></div>
-      <div class="theme"><div class="v"><span class="num">10</span> <small><span class="num">1.6%</span></small></div><div class="l">دولار وجنيه وتعويم</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">10</span> <small>~<span class="num">1.6%</span></small></div><div class="l">دولار وجنيه وتعويم</div>
         <p>سعر الصرف وقيمة الجنيه وتأثيرهم على المرتب.</p></div>
-      <div class="theme"><div class="v"><span class="num">1</span> <small><span class="num">0.2%</span></small></div><div class="l">غلاء ومعيشة صريحة</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">1</span> <small>~<span class="num">0.2%</span></small></div><div class="l">غلاء ومعيشة صريحة</div>
         <p>ذكر صريح للغلاء وتكلفة المعيشة — قليل كتصنيف مباشر، وده حد من حدود التصنيف بالكلمات.</p></div>
     </div>
   </div>
@@ -173,14 +174,12 @@
   </div>
 
   <div class="card">
-    <h3>التصنيف بيقول إن الأسئلة هي الأكبر — بس دقته ضعيفة <span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
-    <div class="bignum"><span class="v num">39.5%</span>
-      <span class="of"><span class="num">245</span> بوست اتصنف سؤال عن معلومة من أصل <span class="num">621</span></span></div>
-    <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة <span class="num">5</span> بس (<span class="num">0.8%</span>).
-    بس خد بالك: دقة تصنيف نوع البوست في عينة التحقق <span class="num">49.5%</span> بس،
-    فالنسب دي والترتيب ده <b>مش موثوقين كقياس</b> — أقصى ما يقولوه إن الأسئلة حاضرة بقوة على الأرجح،
-    وإن عدد التجارب السلبية الحقيقي ممكن يكون مختلف تمامًا عن اللي التصنيف رصده.</p>
-    <h3 class="card-subhead">المواضيع زي ما التصنيف رصدها (F1 <span class="num">0.58</span> — ترتيب تقريبي)</h3>
+    <h3>التصنيف بيقول إن الأسئلة هي الأكبر <span class="confidence-slot" data-confidence="postType"></span><span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
+    <div class="bignum low-confidence"><span class="v num low-confidence-number">~39.5%</span>
+      <span class="of">تقريبًا <span class="num">245</span> بوست اتصنف سؤال عن معلومة من أصل <span class="num">621</span></span></div>
+    <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة تقريبًا <span class="num">5</span> بس (<span class="num">0.8%</span>). الأسئلة حاضرة بقوة على الأرجح، لكن النسب دي مش قياس موثوق.</p>
+    <details class="note plain acc"><summary>ليه الرقم ده تقريبي؟</summary><div class="note-body"><p>دقة نوع البوست موضحة في قسم المنهجية، وعدد التجارب السلبية الحقيقي ممكن يكون مختلف تمامًا عن اللي التصنيف رصده.</p></div></details>
+    <h3 class="card-subhead">المواضيع زي ما التصنيف رصدها <span class="confidence-slot" data-confidence="topics"></span></h3>
     <p class="base-note">القاعدة: العدد ÷ <span class="num">621</span> للبوستات، و<span class="num">245 ÷ 621</span> للأسئلة.</p>
     <details class="note plain acc"><summary>ليه الرقم ده تقريبي؟</summary>
       <div class="note-body"><p>البوست الواحد ممكن يبقى في أكتر من موضوع، والفروق الصغيرة في التصنيف مش مضمونة.</p></div></details>
@@ -189,43 +188,40 @@
 
   <div class="grid2 grid2-flush">
     <div class="card">
-      <h3>الانترفيو والانتظار <span class="nchip">n = <span class="num">1,967</span> كومنت</span></h3>
-      <div class="bignum"><span class="v num">74</span>
-        <span class="of">بوست اتصنف عن الـ ghosting والانتظار (<span class="num">11.9%</span> من البوستات)</span></div>
-      <p class="interpret">الانتظار بعد الانترفيو بيظهر كتير في التصنيف، واتصنف كمان في
-      <span class="num">35</span> كومنت (<span class="num">1.8%</span>) — ودي أعداد موضوعات بدقة F1 <span class="num">0.58</span>،
-      فهي إشارة على الحضور مش عدّ مضبوط.</p>
-      <p class="base-note">القاعدة: <span class="num">74 ÷ 621</span> للبوستات · <span class="num">35 ÷ 1,967</span> للكومنتات.</p>
+      <h3>الانترفيو والانتظار <span class="confidence-slot" data-confidence="topics"></span><span class="nchip">n = <span class="num">1,967</span> كومنت</span></h3>
+      <div class="bignum medium-confidence"><span class="v num medium-confidence-number">~74</span>
+        <span class="of">تقريبًا بوست اتصنف عن الـ ghosting والانتظار (<span class="num">11.9%</span> من البوستات)</span></div>
+      <p class="interpret">الانتظار بعد الانترفيو ظاهر في التصنيف، ودي إشارة للحضور مش عدّ مضبوط.</p>
+      <p class="base-note">القاعدة: <span class="num">~74 ÷ 621</span> للبوستات · <span class="num">~35 ÷ 1,967</span> للكومنتات.</p>
       <div class="bars" id="interview"></div>
     </div>
     <div class="card">
-      <h3>الأدوار اللي الكلام عليها أكتر <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
-      <div class="bignum"><span class="v num">79</span>
+      <h3>الأدوار اللي الكلام عليها أكتر <span class="confidence-slot" data-confidence="roles"></span><span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+      <div class="bignum"><span class="v num strong-confidence-number">79</span>
         <span class="of">بوست ذكر Data / AI (<span class="num">12.7%</span>) — الأعلى بين الأدوار</span></div>
-      <p class="interpret">بعده Junior وبعدين Backend. تصنيف الأدوار هو الأقوى في عينة التحقق
-      (F1 <span class="num">0.82</span>)، فده أمتن قسم تصنيفي في الصفحة — وبرضه بيعكس مين بيتكلم في الجروب أكتر ما بيعكس السوق كله.</p>
+      <p class="interpret">تصنيف الأدوار هو الأقوى بين التصنيفات في عينة التحقق — وبرضه بيعكس مين بيتكلم في الجروب أكتر ما بيعكس السوق كله.</p>
       <p class="base-note">ذكر الدور في البوستات. القاعدة: العدد ÷ <span class="num">621</span>.</p>
       <div class="bars" id="roles"></div>
     </div>
   </div>
 
   <div class="card">
-    <h3>المرتبات: أرقام مرصودة بدقة ضعيفة، ومش كفاية للحكم <span class="nchip">n = <span class="num">30</span> رقم مرتب</span></h3>
+    <h3>المرتبات: أرقام مرصودة بدقة ضعيفة، ومش كفاية للحكم <span class="confidence-slot" data-confidence="salaryDetection"></span><span class="nchip">n ≈ <span class="num">30</span> رقم مرتب</span></h3>
     <div class="bignum"><span class="v num">0</span>
       <span class="of">نطاقات مرتبات منشورة لحد دلوقتي</span></div>
     <details class="note plain acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> الأرقام لسه مش منسوبة بثقة لشركة أو دور.</span></summary>
-    <div class="note-body"><p>التصنيف رصد <span class="num">30</span> رقم مرتب في العينة كلها
-    (<span class="num">12</span> بوست و<span class="num">13</span> كومنت، وبعضها فيه أكتر من رقم)،
-    ومش منسوبة بثقة لشركة أو دور معين، وفوق كده دقة رصد المرتبات في عينة التحقق precision <span class="num">0.47</span> بس، يعني جزء كبير من اللي اترصد كرقم مرتب ممكن ما يكونش رقم مرتب أصلًا، فحتى العدد نفسه تقريبي. عشان كده <b>مفيش median ولا range معروض لأي شركة أو دور</b> —
+    <div class="note-body"><p>التصنيف رصد تقريبًا <span class="num">30</span> رقم مرتب في العينة كلها
+    (حوالي <span class="num">12</span> بوست و<span class="num">13</span> كومنت، وبعضها فيه أكتر من رقم)،
+    ومش منسوبة بثقة لشركة أو دور معين، ودقة رصد المرتبات ضعيفة؛ جزء من اللي اترصد كرقم مرتب ممكن ما يكونش رقم مرتب أصلًا، فحتى العدد نفسه تقريبي. عشان كده <b>مفيش median ولا range معروض لأي شركة أو دور</b> —
     الرقم الواحد المضلل أخطر من مفيش رقم. النطاق هيظهر بس لما شريحة (شركة أو دور ومستوى) توصل
     <span class="num">5</span> أرقام منسوبة على الأقل، وهنعرضه كنطاق مش رقم واحد، مع عدد الأرقام ودرجة تحققها.</p></div></details>
     <p class="base-note">القاعدة: العدد ÷ <span class="num">30</span> رقم مرتب.</p>
     <div class="themes">
-      <div class="theme"><div class="v"><span class="num">3</span> <small><span class="num">10%</span></small></div><div class="l">درجة A — تجربة أو عرض حقيقي</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">3</span> <small>~<span class="num">10%</span></small></div><div class="l">درجة A — تجربة أو عرض حقيقي</div>
         <p>رقم من صاحبه أو من offer فعلي.</p></div>
-      <div class="theme"><div class="v"><span class="num">11</span> <small><span class="num">36.7%</span></small></div><div class="l">درجة B — اتكرر في أكتر من بوست</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">11</span> <small>~<span class="num">36.7%</span></small></div><div class="l">درجة B — اتكرر في أكتر من بوست</div>
         <p>نفس الرقم ظهر في بوستين مختلفين على الأقل.</p></div>
-      <div class="theme"><div class="v"><span class="num">11</span> <small><span class="num">36.7%</span></small></div><div class="l">درجة C — سؤال أو سمع</div>
+      <div class="theme low-confidence"><div class="v">~<span class="num">11</span> <small>~<span class="num">36.7%</span></small></div><div class="l">درجة C — سؤال أو سمع</div>
         <p>رقم في سؤال أو كلام منقول، مش متأكد منه.</p></div>
       <div class="theme"><div class="v"><span class="num">0</span></div><div class="l">نطاقات مرتبات منشورة</div>
         <p>مفيش شريحة وصلت 5 أرقام منسوبة لسه.</p></div>
@@ -235,10 +231,8 @@
 
 <section id="companies-sec" aria-labelledby="companies-h">
   <div class="sec-head">
-    <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">89</span> شركة</h2>
-    <p>دول كل اللي اترصد ذكرهم في العينة — بما فيهم الذكر بالعربي والشركات الصغيرة والمحلية — مرتبين بعدد مرات الذكر، وعدد الذكر تقريبي
-    (اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس،
-    وشركات بره القاموس ممكن تكون فايتة). اللي اتذكرت أقل من <span class="num">5</span> مرات
+    <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">89</span> شركة <span class="confidence-slot" data-confidence="companyDetection"></span></h2>
+    <p>دول كل اللي اترصد ذكرهم في العينة — بما فيهم الذكر بالعربي والشركات الصغيرة والمحلية — مرتبين بعدد مرات الذكر. الرقم تقريبي، واكتشاف الأسماء ممكن يلقط ذكر مش حقيقي ويفوّت أسماء بره القاموس. اللي اتذكرت أقل من <span class="num">5</span> مرات
     عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، ومفيش سكور ولا اتجاه لأي شركة لحد دلوقتي.
     دوس على أي شركة تشوف تقريرها، أو ابحث عنها وقارنها من فوق.</p>
   </div>
