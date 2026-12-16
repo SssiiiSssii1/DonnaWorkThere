@@ -1530,7 +1530,28 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 .hero .hero-more-body{color:var(--ink-soft);font-size:17px;line-height:1.85;padding:6px 4px 10px}
 .compare details.compare-details{margin-top:0;border-top:0;padding-top:0}
 .compare details.compare-details>summary{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:24px}
-.scale-note{margin-top:8px;color:var(--muted);font-size:14.5px}</style>
+.scale-note{margin-top:8px;color:var(--muted);font-size:14.5px}
+
+/* ===== search and report are one section, one card =====
+   The company report opens inside the same card as the search box, right
+   under it, so there is no second "the report will appear here" block and
+   the chips appear once. */
+.searchcard{position:relative;margin-top:28px;background:var(--surface);
+  border:1px solid var(--line);border-radius:3px;padding:22px}
+@media(max-width:720px){.searchcard{padding:18px}}
+.searchcard::before{content:"";position:absolute;top:-14px;inset-inline-end:40px;
+  width:112px;height:26px;background:var(--tape);z-index:2;pointer-events:none;
+  border-inline:1px dashed rgba(82,96,109,.35);transform:rotate(2.5deg)}
+.searchcard>.searchbox{position:static;margin:0;max-width:none;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none}
+.searchcard>.searchbox::before{content:none}
+.searchcard>.report{margin:22px 0 0;padding:22px 0 0;background:none;border:0;
+  border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.searchcard>.report::before{content:none}
+.searchcard>.report:empty{display:none}
+@media(max-width:720px){.searchcard>.report{margin-top:18px;padding-top:18px}}
+.hero .searchcard{grid-column:1/-1}
+</style>
 <style>
 /* methodology: full section, readable without clicking */
 .method-verify{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
@@ -1665,6 +1686,7 @@ table.verify td{color:var(--muted)}
 </div></header>
 
 <div class="hero hero-search"><div class="wrap">
+  <div class="searchcard">
   <form class="searchbox" id="company-search" role="search" novalidate>
     <label for="search">ابحث عن شركة</label>
     <p class="hintline" id="search-hint"><span class="num">89</span> شركة اتذكرت في العينة — <span class="num">7</span> بس بياناتهم كفاية لتقرير، والباقي عدد ذكر بس</p>
@@ -1684,8 +1706,8 @@ table.verify td{color:var(--muted)}
     </div>
   </form>
 
-
   <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
+  </div>
 
   <div class="compare compare-block" id="compare">
     <details class="disclose compare-details" id="compare-details"><summary>قارن شركتين جنب بعض</summary>
@@ -1709,7 +1731,7 @@ table.verify td{color:var(--muted)}
 
   <div class="indicators">
   <div class="card indicator-wide">
-    <h3>مؤشر القلق المهني <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر القلق المهني <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
     <div class="anxiety-chart" role="img"
       aria-label="مؤشر القلق المهني من 621 بوست: فبراير–يونيو 2025 ‏23.2%، يوليو–ديسمبر 2025 ‏29.1%، يناير–يونيو 2026 ‏26.1%، يوليو–منتصف ديسمبر 2026 ‏24.4%.">
       <div class="anxiety-plot" aria-hidden="true">
@@ -1737,7 +1759,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر ضغط الأجر <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر ضغط الأجر <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
     <div class="anxiety-chart tone-wage" role="img"
       aria-label="مؤشر ضغط الأجر من 621 بوست: فبراير–يونيو 2025 ‏18.9%، يوليو–ديسمبر 2025 ‏30.2%، يناير–يونيو 2026 ‏10.8%، يوليو–منتصف ديسمبر 2026 ‏15%.">
       <div class="anxiety-plot" aria-hidden="true">
@@ -1765,7 +1787,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر صعوبة التوظيف <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر صعوبة التوظيف <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
     <div class="anxiety-chart tone-hiring" role="img"
       aria-label="مؤشر صعوبة التوظيف من 621 بوست: فبراير–يونيو 2025 ‏10.8%، يوليو–ديسمبر 2025 ‏16.3%، يناير–يونيو 2026 ‏10.2%، يوليو–منتصف ديسمبر 2026 ‏12.4%.">
       <div class="anxiety-plot" aria-hidden="true">
@@ -1793,7 +1815,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر التطوير المهني <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر التطوير المهني <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
     <div class="anxiety-chart tone-dev" role="img"
       aria-label="مؤشر التطوير المهني من 621 بوست: فبراير–يونيو 2025 ‏19.5%، يوليو–ديسمبر 2025 ‏23.3%، يناير–يونيو 2026 ‏21.7%، يوليو–منتصف ديسمبر 2026 ‏16.1%.">
       <div class="anxiety-plot" aria-hidden="true">
@@ -1821,7 +1843,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card indicator-card">
-    <h3>مؤشر دخول سوق العمل <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>مؤشر دخول سوق العمل <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
     <div class="anxiety-chart tone-entry" role="img"
       aria-label="مؤشر دخول سوق العمل من 621 بوست: فبراير–يونيو 2025 ‏25.9%، يوليو–ديسمبر 2025 ‏20.9%، يناير–يونيو 2026 ‏16.6%، يوليو–منتصف ديسمبر 2026 ‏18.7%.">
       <div class="anxiety-plot" aria-hidden="true">
@@ -1861,7 +1883,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card">
-    <h3>بوست من كل 8 تقريباً بيلمس الاقتصاد <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست متصنف</span></h3>
+    <h3>بوست من كل 8 تقريباً بيلمس الاقتصاد <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست متصنف</span></h3>
     <div class="bignum"><span class="v num">12.1%</span>
       <span class="of"><span class="num">75</span> بوست اقتصادي من أصل <span class="num">621</span></span></div>
     <h3 style="margin-top:26px">نسبة البوستات الاقتصادية كل 3 شهور</h3>
@@ -1871,7 +1893,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card">
-    <h3>إيه اللي ظهر أكتر في الكلام الاقتصادي؟ <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+    <h3>إيه اللي ظهر أكتر في الكلام الاقتصادي؟ <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
     <div class="bignum"><span class="v num">34</span>
       <span class="of">بوست عن التسريح وندرة الشغل <bdi dir="rtl" class="np">(<span class="num">5.5%</span> من كل البوستات)</bdi></span></div>
     <div class="themes">
@@ -1894,7 +1916,7 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="card">
-    <h3>الأسئلة هي الأكبر <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست متصنف</span></h3>
+    <h3>الأسئلة هي الأكبر <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست متصنف</span></h3>
     <div class="bignum"><span class="v num">39.5%</span>
       <span class="of"><span class="num">245</span> بوست اتصنف سؤال عن معلومة من أصل <span class="num">621</span></span></div>
     <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة <span class="num">5</span> بس <bdi dir="ltr" class="np">(<span class="num">0.8%</span>)</bdi>.</p>
@@ -1904,14 +1926,14 @@ table.verify td{color:var(--muted)}
 
   <div class="grid2" style="margin-top:0">
     <div class="card" style="margin-top:22px">
-      <h3>الانترفيو والانتظار <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">1,967</span> كومنت</span></h3>
+      <h3>الانترفيو والانتظار <span class="nchip"><bdi dir="ltr">n = <span class="num">1,967</span></bdi> كومنت</span></h3>
       <div class="bignum"><span class="v num">74</span>
         <span class="of">بوست اتصنف عن الـ <bdi dir="ltr" class="np">ghosting</bdi> والانتظار <bdi dir="rtl" class="np">(<span class="num">11.9%</span> من البوستات)</bdi></span></div>
       <p class="interpret">وظهر الانتظار كمان في <span class="num">35</span> كومنت <bdi dir="ltr" class="np">(<span class="num">1.8%</span>)</bdi>.</p>
       <div class="bars" id="interview"></div>
     </div>
     <div class="card" style="margin-top:22px">
-      <h3>الأدوار اللي الكلام عليها أكتر <span class="nchip"><bdi dir="ltr">n</bdi> = <span class="num">621</span> بوست</span></h3>
+      <h3>الأدوار اللي الكلام عليها أكتر <span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
       <div class="bignum"><span class="v num">79</span>
         <span class="of">بوست ذكر <bdi dir="ltr" class="np">Data / AI</bdi> <bdi dir="ltr" class="np">(<span class="num">12.7%</span>)</bdi> — الأعلى بين الأدوار</span></div>
       <div class="bars" id="roles"></div>
@@ -2276,35 +2298,18 @@ function markSelected(){
   });
   clearBtn.hidden=!selectedName && !input.value.trim();
 }
-function recoveryButtons(){
-  return '<div class="empty-actions"><span style="align-self:center;color:var(--muted)">جرّب واحدة من الأكتر ذكراً:</span>'+
-    companies.filter(function(c){return !isWeak(c)}).map(function(c){
-      return '<button type="button" class="chip" data-recover="'+esc(c.name)+'">'+displayNameHtml(c)+'</button>';
-    }).join("")+'</div>';
-}
-function bindRecovery(){
-  Array.prototype.forEach.call(reportEl.querySelectorAll("[data-recover]"),function(b){
-    b.addEventListener("click",function(){
-      input.value=b.getAttribute("data-recover");
-      runSearch(findCompany(input.value), true);
-    });
-  });
-}
 function renderEmptyInitial(){
   selectedName="";markSelected();
-  reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">تقرير الشركة هيظهر هنا</h2>'+
-    '<span class="badge med">لسه ما اخترتش</span></div>'+
-    '<div class="summary3"><p>اكتب اسم الشركة بالعربي أو بالإنجليزي، أو اختار واحدة من الأكثر ذكراً.</p></div>'+
-    recoveryButtons();
-  bindRecovery();
+  /* nothing picked yet: the report stays empty and the card shows only the
+     search box and the chips, so the chips never appear twice */
+  reportEl.innerHTML="";
+  reportEl.setAttribute("aria-busy","false");
 }
 function renderNotFound(q){
   selectedName="";markSelected();
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">مش لقينا «'+esc(q)+'» في العينة</h2>'+
     '<span class="badge none">مش في العينة</span></div>'+
-    '<div class="summary3"><p>الاسم ده مش في الـ89 شركة اللي في العينة.</p></div>'+
-    recoveryButtons();
-  bindRecovery();
+    '<div class="summary3"><p>الاسم ده مش في الـ89 شركة اللي في العينة.</p></div>';
 }
 function renderReport(c){
   selectedName=c.name;markSelected();
@@ -2398,7 +2403,7 @@ function runSearch(c, moveFocus, instant){
     }else{
       renderNotFound(q);
       urlCompany=null;syncUrl();
-      setStatus('مفيش تقرير لـ<b>'+esc(q)+'</b> في العينة الحالية — جرّب اسم من الاقتراحات اللي تحت التقرير.');
+      setStatus('مفيش تقرير لـ<b>'+esc(q)+'</b> في العينة الحالية — جرّب اسم من الاقتراحات اللي فوق.');
     }
     clearBtn.hidden=false;
     if(moveFocus){
