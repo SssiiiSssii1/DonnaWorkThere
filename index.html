@@ -1551,6 +1551,12 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 .searchcard>.report:empty{display:none}
 @media(max-width:720px){.searchcard>.report{margin-top:18px;padding-top:18px}}
 .hero .searchcard{grid-column:1/-1}
+
+/* compare block: always open, no disclosure toggle */
+.compare .compare-details{margin-top:0}
+.compare .compare-head{font-family:"Markazi Text","Noto Naskh Arabic",serif;
+  font-size:24px;font-weight:700;line-height:1.3;margin:0 0 12px}
+@media(max-width:720px){.compare .compare-head{font-size:21px}}
 </style>
 <style>
 /* methodology: full section, readable without clicking */
@@ -1689,7 +1695,7 @@ table.verify td{color:var(--muted)}
   <div class="searchcard">
   <form class="searchbox" id="company-search" role="search" novalidate>
     <label for="search">ابحث عن شركة</label>
-    <p class="hintline" id="search-hint"><span class="num">89</span> شركة اتذكرت في العينة — <span class="num">7</span> بس بياناتهم كفاية لتقرير، والباقي عدد ذكر بس</p>
+    <p class="hintline" id="search-hint"><span class="num">89</span> شركة</p>
     <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
     <div class="searchwrap"><div class="searchrow">
       <input id="search" type="search" autocomplete="off" enterkeyhint="search"
@@ -1710,7 +1716,8 @@ table.verify td{color:var(--muted)}
   </div>
 
   <div class="compare compare-block" id="compare">
-    <details class="disclose compare-details" id="compare-details"><summary>قارن شركتين جنب بعض</summary>
+    <div class="compare-details" id="compare-details">
+      <h3 class="compare-head">قارن شركتين جنب بعض</h3>
       <div class="compare-row">
         <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
         <span class="vs" aria-hidden="true">مقابل</span>
@@ -1718,7 +1725,7 @@ table.verify td{color:var(--muted)}
         <button type="button" id="compare-go">قارن</button>
       </div>
       <div class="compare-result" id="compare-result" aria-live="polite"></div>
-    </details>
+    </div>
   </div>
 </div></div>
 
@@ -2313,6 +2320,12 @@ function renderNotFound(q){
 }
 function renderReport(c){
   selectedName=c.name;markSelected();
+  /* the compare block is always open, so keep its first side on the company
+     whose report is on screen */
+  if(cmpA.value!==c.name){
+    if(cmpB.value===c.name)cmpB.value=cmpA.value;
+    cmpA.value=c.name;syncCompareOptions();renderCompare();
+  }
   var weak=isWeak(c);
   var dimKeys=Object.keys(dimLabels);
   var dimMax=5; /* fixed scale: full bar = 5 mentions or more */
@@ -2381,7 +2394,7 @@ function bySlug(s){
   return null;
 }
 function syncUrl(){
-  var open=!!(window.cmpDetails&&cmpDetails.open), u=new URL(location.href), p=u.searchParams;
+  var open=compareOn, u=new URL(location.href), p=u.searchParams;
   var a=open?findCompany(cmpA.value):null, b=open?findCompany(cmpB.value):null;
   var comp=open&&a?a.slug:urlCompany;
   if(comp)p.set("company",comp);else p.delete("company");
@@ -2532,7 +2545,7 @@ clearBtn.addEventListener("click",function(){
   if(loadTimer)clearTimeout(loadTimer);
   finishLoading();closeSuggest();setError("");
   input.value="";renderEmptyInitial();
-  urlCompany=null;if(cmpDetails.open)cmpDetails.open=false;syncUrl();
+  urlCompany=null;syncUrl();
   setStatus("اتمسح البحث — اختار شركة جديدة لما تكون جاهز.");
   clearBtn.hidden=true;suppressSuggest=true;input.focus();
 });
@@ -2597,7 +2610,8 @@ companiesToggleBottom.addEventListener("click",function(){
 });
 
 /* compare two companies */
-var cmpDetails=window.cmpDetails=document.getElementById("compare-details"), cmpA=document.getElementById("compare-a"), cmpB=document.getElementById("compare-b"),
+var compareOn=false, /* always visible; the URL carries a pair only once one was picked */
+    cmpDetails=document.getElementById("compare-details"), cmpA=document.getElementById("compare-a"), cmpB=document.getElementById("compare-b"),
     cmpGo=document.getElementById("compare-go"), cmpResult=document.getElementById("compare-result");
 companies.forEach(function(c){
   [cmpA,cmpB].forEach(function(sel){
@@ -2634,19 +2648,9 @@ function renderCompare(){
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
     '</tbody></table>';
 }
-cmpGo.addEventListener("click",function(){renderCompare();syncUrl()});
-cmpA.addEventListener("change",function(){syncCompareOptions();renderCompare();syncUrl()});
-cmpB.addEventListener("change",function(){syncCompareOptions();renderCompare();syncUrl()});
-cmpDetails.addEventListener("toggle",function(){
-  if(cmpDetails.open&&selectedName){
-    var sel=selectedCompany();
-    if(sel&&cmpA.value!==sel.name){
-      if(cmpB.value===sel.name)cmpB.value=cmpA.value;
-      cmpA.value=sel.name;syncCompareOptions();renderCompare();
-    }
-  }
-  syncUrl();
-});
+cmpGo.addEventListener("click",function(){compareOn=true;renderCompare();syncUrl()});
+cmpA.addEventListener("change",function(){compareOn=true;syncCompareOptions();renderCompare();syncUrl()});
+cmpB.addEventListener("change",function(){compareOn=true;syncCompareOptions();renderCompare();syncUrl()});
 syncCompareOptions();
 renderCompare();
 
@@ -2660,7 +2664,7 @@ renderEmptyInitial();
   var target=reportEl;
   if(c&&c2&&c.name!==c2.name){
     cmpA.value=c.name;cmpB.value=c2.name;syncCompareOptions();renderCompare();
-    cmpDetails.open=true;target=document.getElementById("compare");
+    compareOn=true;target=document.getElementById("compare");
   }
   if(c){input.value=c.name;runSearch(c,false,true)}
   else if(slug){input.value=slug;runSearch(null,false,true)}
