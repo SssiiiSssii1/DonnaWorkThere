@@ -1456,17 +1456,31 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .qcol .qn .num{display:block}
 }
 
-/* مؤشر القلق المهني: two axes, one red line, % above each point.
-   The vertical scale starts at zero (top of the plot = 35%). */
-.anxiety-chart{direction:ltr}
+/* مؤشرات بسيطة: two axes, one line, % above each point.
+   Every indicator shares the same vertical scale, starting at zero
+   (top of the plot = 35%), so the five charts stay comparable. */
+.indicators{display:grid;grid-template-columns:1fr 1fr;gap:22px;
+  margin-top:22px;align-items:stretch}
+.indicators>.card{margin-top:0}
+.indicator-wide{grid-column:1/-1}
+@media(max-width:760px){
+  .indicators{grid-template-columns:1fr;gap:18px}
+  .indicator-wide{grid-column:auto}
+}
+.anxiety-chart{direction:ltr;--line-color:var(--red)}
+.anxiety-chart.tone-wage{--line-color:var(--amber)}
+.anxiety-chart.tone-hiring{--line-color:var(--red)}
+.anxiety-chart.tone-dev{--line-color:var(--teal)}
+.anxiety-chart.tone-entry{--line-color:var(--navy)}
 .anxiety-plot{position:relative;height:270px;margin:20px 10px 0 16px;
   border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.indicator-card .anxiety-plot{height:240px}
 .anxiety-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.anxiety-plot polyline{fill:none;stroke:var(--red);stroke-width:3.5px;
+.anxiety-plot polyline{fill:none;stroke:var(--line-color);stroke-width:3.5px;
   stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .anxiety-dot{position:absolute;width:13px;height:13px;border-radius:50%;
-  background:var(--red);border:2.5px solid var(--surface);
-  box-shadow:0 0 0 1.5px var(--red);transform:translate(-50%,-50%)}
+  background:var(--line-color);border:2.5px solid var(--surface);
+  box-shadow:0 0 0 1.5px var(--line-color);transform:translate(-50%,-50%)}
 .anxiety-pct{position:absolute;transform:translate(-50%,calc(-100% - 14px));
   font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
 .anxiety-periods{display:grid;grid-template-columns:repeat(4,1fr);
@@ -1661,7 +1675,8 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     </div>
   </div>
 
-  <div class="card">
+  <div class="indicators">
+  <div class="card indicator-wide">
     <h3>مؤشر القلق المهني <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
     <div class="anxiety-chart" role="img"
       aria-label="مؤشر القلق المهني من 621 بوست: فبراير–يونيو 2025 ‏23.2%، يوليو–ديسمبر 2025 ‏29.1%، يناير–يونيو 2026 ‏26.1%، يوليو–منتصف ديسمبر 2026 ‏24.4%.">
@@ -1686,6 +1701,115 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       </div>
     </div>
     <p class="anxiety-def">نسبة البوستات اللي لمست تسريح وندرة شغل أو إدارة وبيئة شغل أو انترفيو وانتظار أو غلاء ودولار.</p>
+  </div>
+
+  <div class="card indicator-card">
+    <h3>مؤشر ضغط الأجر <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="anxiety-chart tone-wage" role="img"
+      aria-label="مؤشر ضغط الأجر من 621 بوست: فبراير–يونيو 2025 ‏18.9%، يوليو–ديسمبر 2025 ‏30.2%، يناير–يونيو 2026 ‏10.8%، يوليو–منتصف ديسمبر 2026 ‏15%.">
+      <div class="anxiety-plot" aria-hidden="true">
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
+          <polyline points="125,110 375,33 625,166 875,137"></polyline>
+        </svg>
+        <span class="anxiety-pct num" style="left:12.5%;top:46%">18.9%</span>
+        <span class="anxiety-pct num" style="left:37.5%;top:13.7%">30.2%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:69.1%">10.8%</span>
+        <span class="anxiety-pct num" style="left:87.5%;top:57.1%">15%</span>
+        <span class="anxiety-dot" style="left:12.5%;top:46%"></span>
+        <span class="anxiety-dot" style="left:37.5%;top:13.7%"></span>
+        <span class="anxiety-dot" style="left:62.5%;top:69.1%"></span>
+        <span class="anxiety-dot" style="left:87.5%;top:57.1%"></span>
+      </div>
+      <div class="anxiety-periods" aria-hidden="true">
+        <span>فبراير–يونيو<br><span class="num">2025</span></span>
+        <span>يوليو–ديسمبر<br><span class="num">2025</span></span>
+        <span>يناير–يونيو<br><span class="num">2026</span></span>
+        <span>يوليو–منتصف ديسمبر<br><span class="num">2026</span></span>
+      </div>
+    </div>
+    <p class="anxiety-def">نسبة البوستات اللي اتكلمت عن المرتب.</p>
+  </div>
+
+  <div class="card indicator-card">
+    <h3>مؤشر احتكاك التوظيف <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="anxiety-chart tone-hiring" role="img"
+      aria-label="مؤشر احتكاك التوظيف من 621 بوست: فبراير–يونيو 2025 ‏10.8%، يوليو–ديسمبر 2025 ‏16.3%، يناير–يونيو 2026 ‏10.2%، يوليو–منتصف ديسمبر 2026 ‏12.4%.">
+      <div class="anxiety-plot" aria-hidden="true">
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
+          <polyline points="125,166 375,128 625,170 875,155"></polyline>
+        </svg>
+        <span class="anxiety-pct num" style="left:12.5%;top:69.1%">10.8%</span>
+        <span class="anxiety-pct num" style="left:37.5%;top:53.4%">16.3%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:70.9%">10.2%</span>
+        <span class="anxiety-pct num" style="left:87.5%;top:64.6%">12.4%</span>
+        <span class="anxiety-dot" style="left:12.5%;top:69.1%"></span>
+        <span class="anxiety-dot" style="left:37.5%;top:53.4%"></span>
+        <span class="anxiety-dot" style="left:62.5%;top:70.9%"></span>
+        <span class="anxiety-dot" style="left:87.5%;top:64.6%"></span>
+      </div>
+      <div class="anxiety-periods" aria-hidden="true">
+        <span>فبراير–يونيو<br><span class="num">2025</span></span>
+        <span>يوليو–ديسمبر<br><span class="num">2025</span></span>
+        <span>يناير–يونيو<br><span class="num">2026</span></span>
+        <span>يوليو–منتصف ديسمبر<br><span class="num">2026</span></span>
+      </div>
+    </div>
+    <p class="anxiety-def">نسبة البوستات اللي اتكلمت عن التوظيف والانترفيو والانتظار.</p>
+  </div>
+
+  <div class="card indicator-card">
+    <h3>مؤشر التطوير المهني <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="anxiety-chart tone-dev" role="img"
+      aria-label="مؤشر التطوير المهني من 621 بوست: فبراير–يونيو 2025 ‏19.5%، يوليو–ديسمبر 2025 ‏23.3%، يناير–يونيو 2026 ‏21.7%، يوليو–منتصف ديسمبر 2026 ‏16.1%.">
+      <div class="anxiety-plot" aria-hidden="true">
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
+          <polyline points="125,106 375,80 625,91 875,130"></polyline>
+        </svg>
+        <span class="anxiety-pct num" style="left:12.5%;top:44.3%">19.5%</span>
+        <span class="anxiety-pct num" style="left:37.5%;top:33.4%">23.3%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:38%">21.7%</span>
+        <span class="anxiety-pct num" style="left:87.5%;top:54%">16.1%</span>
+        <span class="anxiety-dot" style="left:12.5%;top:44.3%"></span>
+        <span class="anxiety-dot" style="left:37.5%;top:33.4%"></span>
+        <span class="anxiety-dot" style="left:62.5%;top:38%"></span>
+        <span class="anxiety-dot" style="left:87.5%;top:54%"></span>
+      </div>
+      <div class="anxiety-periods" aria-hidden="true">
+        <span>فبراير–يونيو<br><span class="num">2025</span></span>
+        <span>يوليو–ديسمبر<br><span class="num">2025</span></span>
+        <span>يناير–يونيو<br><span class="num">2026</span></span>
+        <span>يوليو–منتصف ديسمبر<br><span class="num">2026</span></span>
+      </div>
+    </div>
+    <p class="anxiety-def">نسبة البوستات اللي اتكلمت عن التعلم وتطوير المهارات.</p>
+  </div>
+
+  <div class="card indicator-card">
+    <h3>مؤشر دخول سوق العمل <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="anxiety-chart tone-entry" role="img"
+      aria-label="مؤشر دخول سوق العمل من 621 بوست: فبراير–يونيو 2025 ‏25.9%، يوليو–ديسمبر 2025 ‏20.9%، يناير–يونيو 2026 ‏16.6%، يوليو–منتصف ديسمبر 2026 ‏18.7%.">
+      <div class="anxiety-plot" aria-hidden="true">
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
+          <polyline points="125,62 375,97 625,126 875,112"></polyline>
+        </svg>
+        <span class="anxiety-pct num" style="left:12.5%;top:26%">25.9%</span>
+        <span class="anxiety-pct num" style="left:37.5%;top:40.3%">20.9%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:52.6%">16.6%</span>
+        <span class="anxiety-pct num" style="left:87.5%;top:46.6%">18.7%</span>
+        <span class="anxiety-dot" style="left:12.5%;top:26%"></span>
+        <span class="anxiety-dot" style="left:37.5%;top:40.3%"></span>
+        <span class="anxiety-dot" style="left:62.5%;top:52.6%"></span>
+        <span class="anxiety-dot" style="left:87.5%;top:46.6%"></span>
+      </div>
+      <div class="anxiety-periods" aria-hidden="true">
+        <span>فبراير–يونيو<br><span class="num">2025</span></span>
+        <span>يوليو–ديسمبر<br><span class="num">2025</span></span>
+        <span>يناير–يونيو<br><span class="num">2026</span></span>
+        <span>يوليو–منتصف ديسمبر<br><span class="num">2026</span></span>
+      </div>
+    </div>
+    <p class="anxiety-def">نسبة البوستات اللي اتكلمت عن التدريب ووظائف المبتدئين.</p>
+  </div>
   </div>
 </section>
 
