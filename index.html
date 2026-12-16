@@ -1455,6 +1455,32 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .qcol .qn{font-size:11px}
   .qcol .qn .num{display:block}
 }
+
+/* مؤشر القلق المهني: two axes, one red line, % above each point.
+   The vertical scale starts at zero (top of the plot = 35%). */
+.anxiety-chart{direction:ltr}
+.anxiety-plot{position:relative;height:270px;margin:20px 10px 0 16px;
+  border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.anxiety-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.anxiety-plot polyline{fill:none;stroke:var(--red);stroke-width:3.5px;
+  stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.anxiety-dot{position:absolute;width:13px;height:13px;border-radius:50%;
+  background:var(--red);border:2.5px solid var(--surface);
+  box-shadow:0 0 0 1.5px var(--red);transform:translate(-50%,-50%)}
+.anxiety-pct{position:absolute;transform:translate(-50%,calc(-100% - 14px));
+  font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
+.anxiety-periods{display:grid;grid-template-columns:repeat(4,1fr);
+  margin:10px 10px 0 16px}
+.anxiety-periods span{text-align:center;color:var(--muted);font-size:14.5px;
+  line-height:1.55;padding:0 4px;direction:rtl}
+.anxiety-def{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
+  color:var(--ink-soft);font-size:15.5px}
+@media(max-width:560px){
+  .anxiety-plot{height:230px;margin-inline:2px 8px}
+  .anxiety-periods{margin-inline:2px 8px}
+  .anxiety-pct{font-size:16px}
+  .anxiety-periods span{font-size:12.5px;padding:0 2px}
+}
 </style>
 </head>
 <body id="top">
@@ -1633,6 +1659,33 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       <div class="theme"><div class="v"><span class="num">1</span> <small><span class="num">0.2%</span></small></div><div class="l">غلاء ومعيشة صريحة</div>
         <p>ذكر صريح للغلاء وتكلفة المعيشة — قليل كتصنيف مباشر، وده حد من حدود التصنيف بالكلمات.</p></div>
     </div>
+  </div>
+
+  <div class="card">
+    <h3>مؤشر القلق المهني <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="anxiety-chart" role="img"
+      aria-label="مؤشر القلق المهني من 621 بوست: فبراير–يونيو 2025 ‏23.2%، يوليو–ديسمبر 2025 ‏29.1%، يناير–يونيو 2026 ‏26.1%، يوليو–منتصف ديسمبر 2026 ‏24.4%.">
+      <div class="anxiety-plot" aria-hidden="true">
+        <svg viewBox="0 0 1000 270" preserveAspectRatio="none" focusable="false">
+          <polyline points="125,91 375,45 625,69 875,82"></polyline>
+        </svg>
+        <span class="anxiety-pct num" style="left:12.5%;top:33.7%">23.2%</span>
+        <span class="anxiety-pct num" style="left:37.5%;top:16.9%">29.1%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:25.4%">26.1%</span>
+        <span class="anxiety-pct num" style="left:87.5%;top:30.3%">24.4%</span>
+        <span class="anxiety-dot" style="left:12.5%;top:33.7%"></span>
+        <span class="anxiety-dot" style="left:37.5%;top:16.9%"></span>
+        <span class="anxiety-dot" style="left:62.5%;top:25.4%"></span>
+        <span class="anxiety-dot" style="left:87.5%;top:30.3%"></span>
+      </div>
+      <div class="anxiety-periods" aria-hidden="true">
+        <span>فبراير–يونيو<br><span class="num">2025</span></span>
+        <span>يوليو–ديسمبر<br><span class="num">2025</span></span>
+        <span>يناير–يونيو<br><span class="num">2026</span></span>
+        <span>يوليو–منتصف ديسمبر<br><span class="num">2026</span></span>
+      </div>
+    </div>
+    <p class="anxiety-def">نسبة البوستات اللي لمست تسريح وندرة شغل أو إدارة وبيئة شغل أو انترفيو وانتظار أو غلاء ودولار.</p>
   </div>
 </section>
 
