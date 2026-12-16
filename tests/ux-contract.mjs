@@ -97,6 +97,14 @@ check('weak-data directory is collapsed, labelled, and filterable without repeat
   assert.ok(app.includes('data-search'), 'company names are not searchable');
 });
 
+check('numeric and Latin runs are isolated in RTL content', () => {
+  assert.match(css, /\.num\s*\{[^}]*unicode-bidi:\s*isolate/s, 'numeric runs are not isolated');
+  assert.match(css, /\.name-en\s*\{[^}]*unicode-bidi:\s*isolate/s, 'English company names are not isolated');
+  assert.ok(html.includes('<bdi dir="ltr">n = <span class="num">621</span></bdi>'), 'sample-size expression is not wrapped as one LTR run');
+  assert.ok(html.includes('<bdi dir="ltr">100+</bdi>'), '100+ is not wrapped as one LTR run');
+  assert.ok(html.includes('<bdi dir="ltr">F1 <span class="num">0.53</span></bdi>'), 'F1 metric is not wrapped as one LTR run');
+});
+
 check('salary verification grades reconcile to the source total and ranges display once', () => {
   const salaryStart = html.indexOf('<h3>المرتبات:');
   const salaryEnd = html.indexOf('</section>', salaryStart);

@@ -95,7 +95,7 @@ body{
 .num{
   font-family: "IBM Plex Mono",monospace;
   direction: ltr;
-  unicode-bidi: embed;
+  unicode-bidi: isolate;
 }
 
 .wrap{
@@ -3894,6 +3894,8 @@ mobile: one full-width stack, links in two comfortable columns,
 
 .name-en{
   color: var(--muted);
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: "IBM Plex Sans Arabic",system-ui,sans-serif;
   font-size: .62em;
   font-weight: 600;

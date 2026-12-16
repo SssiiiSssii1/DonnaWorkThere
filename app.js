@@ -97,6 +97,7 @@ companies.forEach(function(c){
 });
 
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bidiLabel(s){return esc(s).replace(/[A-Za-z][A-Za-z0-9]*(?:[ /-][A-Za-z0-9]+)*/g,function(run){return '<bdi dir="ltr">'+run+'</bdi>'})}
 function pctOf(count,base){return base?(count/base*100).toFixed(1)+"%":""}
 function barRow(label,count,max,cls,base,confidence){
   var w=max?Math.max(3,Math.round(count/max*100)):0;
@@ -104,7 +105,7 @@ function barRow(label,count,max,cls,base,confidence){
   var numClass=low?' class="num low-confidence-number"':' class="num"';
   var c=base?'<b'+numClass+'>'+prefix+count+'</b> · <span'+numClass+'>'+prefix+pctOf(count,base)+'</span>'
             :'<span'+numClass+'>'+prefix+count+'</span>';
-  return '<div class="bar-row"><span>'+label+'</span><span class="track" aria-hidden="true"><span class="fill '+(cls||"")+
+  return '<div class="bar-row"><span>'+bidiLabel(label)+'</span><span class="track" aria-hidden="true"><span class="fill '+(cls||"")+
     '" style="width:'+w+'%"></span></span><span class="c">'+c+'</span></div>';
 }
 
