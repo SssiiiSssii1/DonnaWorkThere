@@ -477,7 +477,7 @@ renderEmptyInitial();
 
 var maxPct=15;
 document.getElementById("qchart").innerHTML=quarters.map(function(x){
-  return '<div class="qcol low-confidence'+(x.thin?" thin":"")+'"><span class="pct num low-confidence-number">~'+x.pct+'%</span>'+
+  return '<div class="qcol low-confidence'+(x.thin?" thin":"")+'"><span class="pct-label"><span class="pct num low-confidence-number">~'+x.pct+'%</span><span class="qstatus">'+(x.thin?"رقيق":"كافي")+'</span></span>'+
     '<div class="bar" style="height:'+Math.round(x.pct/maxPct*150)+'px"></div>'+
     '<span class="ql num">'+x.q+'</span><span class="qn num">n='+x.posts+'</span></div>';
 }).join("");

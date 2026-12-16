@@ -8,6 +8,7 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const data = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
 const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+const smoke = fs.readFileSync(path.join(ROOT, 'tests/smoke.mjs'), 'utf8');
 
 function check(name, fn) {
   try {
@@ -18,6 +19,12 @@ function check(name, fn) {
     process.exitCode = 1;
   }
 }
+
+check('browser smoke checks are executed before their browser is closed', () => {
+  const runAt = smoke.indexOf('await run();');
+  const closeAt = smoke.indexOf('await browser.close();');
+  assert.ok(runAt >= 0 && runAt < closeAt, 'browser checks are registered but never run');
+});
 
 check('methodology links are not repeated across content and renderers', () => {
   const links = (html + app).match(/المنهجية والحدود بالتفصيل/g) || [];

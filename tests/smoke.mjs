@@ -88,7 +88,13 @@ check('navigation targets exist and land below the sticky nav', async () => {
   for (const href of ['#company-search', '#econ', '#market', '#companies-sec', '#method']) {
     await page.goto(base, { waitUntil: 'load' });
     await page.click(`.navlinks a[href="${href}"]`);
-    await page.waitForTimeout(900);
+    await page.waitForFunction(i => {
+      const target = document.getElementById(i);
+      const navHeight = document.querySelector('.mainnav').offsetHeight;
+      const top = target.getBoundingClientRect().top;
+      const active = document.querySelector('.navlinks a[aria-current="true"]')?.getAttribute('href');
+      return top >= navHeight && top <= navHeight + 60 && active === '#' + i;
+    }, href.slice(1), { timeout: 4000 });
     const top = await page.evaluate(i => {
       const el = document.getElementById(i);
       return el ? Math.round(el.getBoundingClientRect().top) : null;
@@ -207,6 +213,27 @@ check('weak company filter remains visible and usable at mobile width', async ()
   }
 });
 
+check('quarter chart keeps independent bars, sample sizes, hatch cues, and thin text labels', async () => {
+  const chart = await page.evaluate(() => [...document.querySelectorAll('#qchart .qcol')].map(col => ({
+    thin: col.classList.contains('thin'),
+    sample: col.querySelector('.qn')?.textContent,
+    status: col.querySelector('.qstatus')?.textContent,
+    pattern: getComputedStyle(col.querySelector('.bar')).backgroundImage,
+    hatch: getComputedStyle(document.documentElement).getPropertyValue('--hatch-a').trim(),
+    surface: getComputedStyle(document.documentElement).getPropertyValue('--surface').trim()
+  })));
+  assert(chart.length === 8, `expected 8 quarter bars, got ${chart.length}`);
+  assert(chart.every(item => /^n=\d+$/.test(item.sample)), 'every bar needs a visible sample size');
+  assert(chart.every(item => item.status === (item.thin ? 'رقيق' : 'كافي')), 'quarter text status does not match thin status');
+  assert(chart.every(item => item.thin ? item.pattern.includes('repeating-linear-gradient') : !item.pattern.includes('repeating-linear-gradient')), 'thin hatch pattern is missing or applied to a sufficient quarter');
+  const luminance = hex => hex.slice(1).match(/.{2}/g).map(value => parseInt(value, 16) / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [.2126,.7152,.0722][index], 0);
+  const darkStripe = luminance(chart[0].hatch), surface = luminance(chart[0].surface);
+  assert((Math.max(darkStripe, surface) + .05) / (Math.min(darkStripe, surface) + .05) >= 3, 'hatch stripe contrast is below 3:1');
+  assert(await page.$eval('#qchart', el => !el.querySelector('svg, line, polyline, path')), 'quarter points are connected by a line');
+  assert(await page.$$('#qtable .qrow').then(rows => rows.length) === 8, 'detailed quarter table was removed');
+  assert(await page.$eval('#econ', el => /100/.test(el.innerText) && /رقيقة/.test(el.innerText)), 'quarter caveat is missing');
+});
+
 check('all sections render their data', async () => {
   const counts = await page.evaluate(() => ({
     cards: document.querySelectorAll('#companies .company').length,
@@ -258,6 +285,7 @@ for (const [w, h, mobile] of [[1440, 900, false], [1024, 768, false], [768, 1024
   });
 }
 
+await run();
 await desktop.context.close();
 await browser.close();
 server.close();
