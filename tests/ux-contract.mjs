@@ -81,6 +81,14 @@ check('key findings strip uses only the existing high-validation groups', () => 
   assert.ok(app.includes('confidenceChip('), 'finding confidence chips are missing');
 });
 
+check('weak-data directory is collapsed, labelled, and filterable without repeating row badges', () => {
+  assert.ok(/<details[^>]*id="weak-companies"/.test(html), 'weak company disclosure is missing');
+  assert.ok(html.includes('اعرض الكل'), 'weak list disclosure label is missing');
+  assert.ok(html.includes('id="weak-company-filter"'), 'weak list filter is missing');
+  assert.ok(html.includes('id="weak-filter-status" role="status" aria-live="polite"'), 'filter results are not announced');
+  assert.ok(app.includes('data-search'), 'company names are not searchable');
+});
+
 check('percentage bases are captions, not repeated disclosure headings', () => {
   const summaries = [...html.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)]
     .map(match => match[1].replace(/<[^>]+>/g, ''));

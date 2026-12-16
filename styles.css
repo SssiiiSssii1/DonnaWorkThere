@@ -3856,11 +3856,6 @@ mobile: one full-width stack, links in two comfortable columns,
   flex-wrap: wrap;
 }
 
-.company-weak .badge{
-  font-size: 12.5px;
-  padding: 2px 10px;
-}
-
 .company-weak .nums{
   margin-top: 6px;
 }
@@ -4251,12 +4246,6 @@ details.note.acc.note-spaced{
   justify-content: space-between;
 }
 
-@media (max-width:639px){
-  .company-weak .badge{
-    display: none;
-  }
-}
-
 /* classifier confidence stays textual and uses the existing semantic palette */
 .confidence-slot{
   display: inline-flex;
@@ -4419,4 +4408,99 @@ details.note.acc.note-spaced{
 
 .featured-companies .chips{
   margin-top: 0;
+}
+
+.weak-companies-disclosure{
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.weak-companies-disclosure>summary{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+}
+
+.weak-companies-disclosure>summary::-webkit-details-marker{
+  display: none;
+}
+
+.weak-companies-disclosure>summary::after{
+  content: "＋";
+  color: var(--primary);
+  margin-inline-start: 2px;
+}
+
+.weak-companies-disclosure[open]>summary::after{
+  content: "−";
+}
+
+.weak-summary-close{
+  display: none;
+}
+
+.weak-companies-disclosure[open] .weak-summary-open{
+  display: none;
+}
+
+.weak-companies-disclosure[open] .weak-summary-close{
+  display: inline;
+}
+
+.weak-count{
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  margin-inline-start: auto;
+}
+
+.weak-filter{
+  display: grid;
+  gap: 6px;
+  padding: 0 16px 16px;
+}
+
+.weak-filter label{
+  font-weight: 700;
+}
+
+.weak-filter input{
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--surface2);
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+}
+
+#weak-filter-status{
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#weak-filter-empty{
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.company[hidden]{
+  display: none !important;
+}
+
+@media (max-width:639px){
+  .weak-companies-disclosure>summary{
+    padding-inline: 12px;
+  }
+
+  .weak-filter{
+    padding-inline: 12px;
+  }
 }

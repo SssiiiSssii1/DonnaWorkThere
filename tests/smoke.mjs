@@ -163,6 +163,50 @@ check('confidence chips and key findings render with the validated hierarchy', a
   assert(state.strongSize > state.lowSize, 'strong figure is not visually stronger than low-confidence numbers');
 });
 
+check('weak company list is collapsed and filterable by keyboard, Arabic, and English', async () => {
+  const disclosure = page.locator('#weak-companies');
+  assert(!(await disclosure.evaluate(el => el.open)), 'weak list should start collapsed');
+  assert(await page.$$('#companies-weak .company').then(cards => cards.length) === 82, 'weak company entries are missing');
+  assert(await page.$$('#companies .company .badge').then(badges => badges.length) === 0, 'company list repeats confidence badges');
+  const summary = page.locator('#weak-companies > summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  assert(await disclosure.evaluate(el => el.open), 'Enter did not open the weak company list');
+  await page.keyboard.press('Tab');
+  assert(await page.evaluate(() => document.activeElement.id) === 'weak-company-filter', 'filter is not next in keyboard order');
+  const filter = page.locator('#weak-company-filter');
+  await filter.fill('PwC');
+  assert(await page.$$('#companies-weak .company:not([hidden])').then(cards => cards.length) === 1, 'English company filter did not match PwC');
+  await filter.fill('برايس');
+  assert(await page.$$('#companies-weak .company:not([hidden])').then(cards => cards.length) === 1, 'Arabic company filter did not match PwC');
+  await filter.fill('no-such-company');
+  assert(await page.$$('#companies-weak .company:not([hidden])').then(cards => cards.length) === 0, 'no-match filter left cards visible');
+  assert(await page.$eval('#weak-filter-empty', el => !el.hidden), 'no-match message is missing');
+  assert(/0/.test(await page.$eval('#weak-filter-status', el => el.textContent)), 'zero results were not announced');
+  await filter.fill('');
+  assert(await page.$$('#companies-weak .company:not([hidden])').then(cards => cards.length) === 82, 'clearing filter did not restore all entries');
+});
+
+check('weak company filter remains visible and usable at mobile width', async () => {
+  const mobile = await open({ width: 390, height: 844 }, { mobile: true });
+  try {
+    await mobile.page.click('#weak-companies > summary');
+    const filter = mobile.page.locator('#weak-company-filter');
+    await filter.fill('PwC');
+    const state = await mobile.page.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      viewport: window.innerWidth,
+      field: document.querySelector('#weak-company-filter').getBoundingClientRect().toJSON(),
+      matches: document.querySelectorAll('#companies-weak .company:not([hidden])').length
+    }));
+    assert(state.width <= state.viewport, `open filter overflows ${state.viewport}px viewport to ${state.width}px`);
+    assert(state.field.width > 0 && state.field.height > 0, 'mobile filter input is not visible');
+    assert(state.matches === 1, 'mobile filter did not show PwC');
+  } finally {
+    await mobile.context.close();
+  }
+});
+
 check('all sections render their data', async () => {
   const counts = await page.evaluate(() => ({
     cards: document.querySelectorAll('#companies .company').length,

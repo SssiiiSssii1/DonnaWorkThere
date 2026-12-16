@@ -384,9 +384,9 @@ companies.forEach(function(c){
   var card=document.createElement("button");
   card.className="company"+(isWeak(c)?" company-weak":"");card.type="button";
   card.setAttribute("data-company",c.name);card.setAttribute("aria-pressed","false");
+  card.setAttribute("data-search",normalizeSearch(searchTerms(c).join(" ")));
   card.setAttribute("aria-label","شوف بيانات الشركة "+displayName(c));
-  card.innerHTML='<span class="name">'+displayNameHtml(c)+
-    '<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></span>'+
+  card.innerHTML='<span class="name">'+displayNameHtml(c)+'</span>'+
     (isWeak(c)
       ? '<span class="nums"><b class="num">~'+c.posts+'</b> '+
         (c.posts<=2?'مرة ذكر':'مرات ذكر')+' في العينة</span>'
@@ -396,6 +396,21 @@ companies.forEach(function(c){
   card.addEventListener("click",function(){input.value=c.name;runSearch(c,true)});
   (isWeak(c)?weakEl:compEl).appendChild(card);
 });
+var weakFilter=document.getElementById("weak-company-filter"),
+    weakFilterStatus=document.getElementById("weak-filter-status"),
+    weakFilterEmpty=document.getElementById("weak-filter-empty");
+function filterWeakCompanies(){
+  var query=normalizeSearch(weakFilter.value),visible=0,total=weakEl.children.length;
+  Array.prototype.forEach.call(weakEl.children,function(card){
+    var matches=!query||card.getAttribute("data-search").indexOf(query)>-1;
+    card.hidden=!matches;
+    if(matches)visible++;
+  });
+  weakFilterStatus.textContent=visible+" من "+total+" شركة ظاهرة";
+  weakFilterEmpty.hidden=visible!==0;
+}
+weakFilter.addEventListener("input",filterWeakCompanies);
+filterWeakCompanies();
 
   /* ---------- two-company comparison ---------- */
 

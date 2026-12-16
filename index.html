@@ -231,7 +231,16 @@
   <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر (<span class="num">82</span> شركة)</h3>
   <p class="weak-sub">عدد مرات الذكر بس هو اللي معروض هنا، من غير سكور ولا اتجاه ولا مقارنة جودة —
   بوست أو اتنين ما يعملوش سمعة لشركة، فخد الرقم على إنه «اتذكرت» مش «اتقيّمت».</p>
-  <div class="companies-weak" id="companies-weak"></div>
+  <details class="weak-companies-disclosure" id="weak-companies">
+    <summary><span class="weak-summary-open">اعرض الكل</span><span class="weak-summary-close">إخفاء القائمة</span><span class="weak-count"><span class="num">82</span> شركة</span></summary>
+    <div class="weak-filter">
+      <label for="weak-company-filter">فلتر الشركات الضعيفة</label>
+      <input id="weak-company-filter" type="search" autocomplete="off" placeholder="اكتب اسم شركة بالعربي أو بالإنجليزي">
+      <p id="weak-filter-status" role="status" aria-live="polite">82 شركة</p>
+      <p id="weak-filter-empty" hidden>مفيش شركة بالاسم ده في مجموعة البيانات الضعيفة.</p>
+    </div>
+    <div class="companies-weak" id="companies-weak"></div>
+  </details>
 </section>
 
 <section id="radar" aria-labelledby="radar-h">
