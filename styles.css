@@ -4146,9 +4146,6 @@ details.note.acc.note-spaced{
     padding-bottom: 9px;
   }
 
-  .meta .meta-period,
-  .meta .meta-base,
-  .meta .meta-source,
   .meta .meta-extra{
     display: none;
   }
@@ -4568,4 +4565,63 @@ details.note.acc.note-spaced{
 #contact-status{
   color: var(--muted);
   font-size: 14px;
+}
+
+.meta .wrap{
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  align-items: stretch;
+  gap: 8px;
+  text-align: start;
+}
+
+.meta-chip{
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--primary-hover);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 10px;
+  color: var(--meta-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.meta-chip b{
+  color: #FFFFFF;
+}
+
+.meta-label{
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meta-source bdi{
+  overflow-wrap: anywhere;
+}
+
+@media (max-width:760px){
+  .meta .wrap{
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    justify-content: stretch;
+    text-align: start;
+    gap: 6px;
+  }
+
+  .meta-chip{
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width:340px){
+  .meta .wrap{
+    grid-template-columns: minmax(0,1fr);
+  }
 }

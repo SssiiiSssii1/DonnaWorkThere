@@ -176,6 +176,28 @@ check('comparison renders two companies without a winner', async () => {
   assert((await page.$$('#compare-result table.cmp-table')).length === 1, 'comparison table missing');
 });
 
+check('header metadata keeps four visible chips at mobile width', async () => {
+  const mobile = await open({ width: 320, height: 700 }, { mobile: true });
+  try {
+    const state = await mobile.page.evaluate(() => ({
+      chips: [...document.querySelectorAll('.meta-chip')].map(el => ({
+        text: el.innerText,
+        display: getComputedStyle(el).display,
+        width: el.getBoundingClientRect().width,
+        height: el.getBoundingClientRect().height
+      })),
+      width: document.documentElement.scrollWidth,
+      viewport: window.innerWidth
+    }));
+    assert(state.chips.length === 4, `expected four metadata chips, found ${state.chips.length}`);
+    assert(state.chips.every(chip => chip.display !== 'none' && chip.width > 0 && chip.height > 0), 'a metadata chip is hidden on mobile');
+    assert(state.chips[2].text.includes('621') && state.chips[2].text.includes('1,967'), 'sample chip lost sample counts');
+    assert(state.width <= state.viewport, 'metadata chips overflow the mobile viewport');
+  } finally {
+    await mobile.context.close();
+  }
+});
+
 check('contact form handles reply, correction, and deletion without inventing an address', async () => {
   await page.goto(base, { waitUntil: 'load' });
   const initialUrl = page.url();
