@@ -1217,7 +1217,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .foot-facts2{padding:6px 16px}
 }
 
-/* all 44 companies: suggestions scroll, weak-data companies in a compact grid */
+/* all 89 companies: suggestions scroll, weak-data companies in a compact grid */
 .suggest{max-height:min(360px,62vh);overflow-y:auto;overscroll-behavior:contain}
 .weak-head{margin-top:34px;font-size:27px}
 .weak-sub{color:var(--muted);margin-top:4px;max-width:52em}
@@ -1269,7 +1269,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 
   <form class="searchbox" id="company-search" role="search" novalidate>
     <label for="search">ابحث عن شركة</label>
-    <p class="hintline" id="search-hint">ابحث في <span class="num">44</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
+    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
     تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
     <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
     <div class="searchwrap"><div class="searchrow">
@@ -1456,15 +1456,15 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 
 <section id="companies-sec" aria-labelledby="companies-h">
   <div class="sec-head">
-    <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">44</span> شركة</h2>
-    <p>دول كل اللي التصنيف رصد ذكرهم في العينة، مرتبين بعدد مرات الذكر، وعدد الذكر تقريبي
+    <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">89</span> شركة</h2>
+    <p>دول كل اللي اترصد ذكرهم في العينة — بما فيهم الذكر بالعربي والشركات الصغيرة والمحلية — مرتبين بعدد مرات الذكر، وعدد الذكر تقريبي
     (اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس،
     وشركات بره القاموس ممكن تكون فايتة). اللي اتذكرت أقل من <span class="num">5</span> مرات
     عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، ومفيش سكور ولا اتجاه لأي شركة لحد دلوقتي.
     دوس على أي شركة تشوف تقريرها، أو ابحث عنها وقارنها من فوق.</p>
   </div>
   <div class="companies" id="companies"></div>
-  <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر (<span class="num">38</span> شركة)</h3>
+  <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر (<span class="num">82</span> شركة)</h3>
   <p class="weak-sub">عدد مرات الذكر بس هو اللي معروض هنا، من غير سكور ولا اتجاه ولا مقارنة جودة —
   بوست أو اتنين ما يعملوش سمعة لشركة، فخد الرقم على إنه «اتذكرت» مش «اتقيّمت».</p>
   <div class="companies-weak" id="companies-weak"></div>
@@ -1538,7 +1538,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   <div class="policy">
     <div class="m"><h3>إيه اللي بيتنشر؟</h3>
       <p>أرقام <b>مجمعة ومجهلة بس</b>: أعداد ونسب ومواضيع. مفيش نصوص بوستات أو كومنتات حرفية،
-      مفيش أسماء، ومفيش أي معلومة تدل على شخص. اسم الشركة وعدد مرات ذكرها بيظهروا لكل الـ<span class="num">44</span> شركة
+      مفيش أسماء، ومفيش أي معلومة تدل على شخص. اسم الشركة وعدد مرات ذكرها بيظهروا لكل الـ<span class="num">89</span> شركة
       اللي اتذكرت، واللي أقل من <span class="num">5</span> مرات ذكر عليها بادج «بيانات ضعيفة — مش كفاية لحكم»
       من غير أي سكور أو اتجاه، وأي شريحة تانية أقل من <span class="num">5</span> بوستات بتتخفي أصلًا.</p></div>
     <div class="m"><h3>إمتى بيتنشر؟</h3>
@@ -1623,7 +1623,7 @@ var companies = [
   note:"دي منصة توظيف، فأغلب الذكر عن استخدام المنصة مش تجربة شغل جواها.",
   dims:{compensation:6,workLifeBalance:4,growth:4,environment:1,management:1},
   recency:{last6m:4,"6to12m":6,older:3}},
- {name:"Google", posts:11, comments:26, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Google", posts:12, comments:26, conf:"weak", confLabel:"غير كافية للاتجاه",
   note:"الذكر أغلبه أسئلة وكلام عام على الأرجح، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
   dims:{management:1,growth:1},
   recency:{last6m:6,"6to12m":4,older:1}},
@@ -1639,6 +1639,8 @@ var companies = [
   note:"مفيش أبعاد فرعية ظهرت في الكومنتات لحد دلوقتي.",
   dims:{},
   recency:{last6m:1,"6to12m":2,older:3}},
+ {name:"Etisalat", posts:6, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات») — لسه أقل بكتير من عتبة الاتجاه، وتفصيلة الكومنتات والأبعاد مش متاحة هنا."},
  {name:"Noon", posts:5, comments:22, conf:"weak", confLabel:"غير كافية للاتجاه",
   note:"5 مرات ذكر بس — لسه أقل بكتير من اللي يسمح باتجاه أو حكم.",
   dims:{compensation:2,workLifeBalance:1},
@@ -1649,25 +1651,29 @@ var companies = [
  {name:"Microsoft", posts:3},
  {name:"CIB", posts:3},
  {name:"IBM", posts:3},
- {name:"Etisalat", posts:3},
  {name:"THIQAH", posts:3},
  {name:"Siemens", posts:3},
  {name:"Advansys", posts:3},
  {name:"Banque Misr", posts:3},
  {name:"HP", posts:3},
+ {name:"WE", posts:3},
+ {name:"Instabug", posts:3},
  {name:"Capgemini", posts:2},
  {name:"Halan", posts:2},
  {name:"SAP", posts:2},
  {name:"Deloitte", posts:2},
  {name:"Paymob", posts:2},
  {name:"EPL House", posts:2},
+ {name:"Amazon", posts:2},
+ {name:"Cyshield", posts:2},
+ {name:"ISchool", posts:2},
+ {name:"Flaketech", posts:2},
+ {name:"Kony", posts:2},
  {name:"Egabi FSI", posts:1},
  {name:"Digital Hub", posts:1},
  {name:"Ericsson", posts:1},
  {name:"SWVL", posts:1},
- {name:"Amazon", posts:1},
  {name:"Teleperformance", posts:1},
- {name:"Instabug", posts:1},
  {name:"Fawry", posts:1},
  {name:"Fixed Solutions", posts:1},
  {name:"Vezeeta", posts:1},
@@ -1680,18 +1686,61 @@ var companies = [
  {name:"QNB", posts:1},
  {name:"ITS", posts:1},
  {name:"Samsung", posts:1},
- {name:"Huawei", posts:1}
+ {name:"Huawei", posts:1},
+ {name:"Tqnia", posts:1},
+ {name:"EIM", posts:1},
+ {name:"ABG", posts:1},
+ {name:"Orion Digital Solutions", posts:1},
+ {name:"Classera", posts:1},
+ {name:"Grand Minds Technology", posts:1},
+ {name:"Agility", posts:1},
+ {name:"BVS", posts:1},
+ {name:"STC Bank", posts:1},
+ {name:"Suiiz App", posts:1},
+ {name:"Innovation Team", posts:1},
+ {name:"Tailorline", posts:1},
+ {name:"Route", posts:1},
+ {name:"EVA Pharma", posts:1},
+ {name:"EVA Cosmetics", posts:1},
+ {name:"Boutiqaat", posts:1},
+ {name:"SwiftAct", posts:1},
+ {name:"Megamind IT Solutions", posts:1},
+ {name:"Rasan", posts:1},
+ {name:"Triangle Z", posts:1},
+ {name:"Prime Source", posts:1},
+ {name:"Digital Defense Group", posts:1},
+ {name:"Bayzat", posts:1},
+ {name:"Flairs Tech", posts:1},
+ {name:"ZAmerican English", posts:1},
+ {name:"Innovers", posts:1},
+ {name:"Vertex", posts:1},
+ {name:"Appgain.io", posts:1},
+ {name:"Orderking", posts:1},
+ {name:"Tempo", posts:1},
+ {name:"Cellula Technologies", posts:1},
+ {name:"Technoraft", posts:1},
+ {name:"Itech Pro", posts:1},
+ {name:"Elaraby Group", posts:1},
+ {name:"Talaat Moustafa", posts:1},
+ {name:"NTG Egypt", posts:1},
+ {name:"B-Yond Digital Technologies", posts:1},
+ {name:"A1softech", posts:1},
+ {name:"Tech Pioneers Hub", posts:1},
+ {name:"Xerox", posts:1}
 ];
 /* companies under 5 mentions carry only their mention count here:
    no comments/dimensions/recency breakdown is published for them */
 function mentionText(n){return n===1?"مرة واحدة":n===2?"مرتين":n+" مرات"}
 function isWeak(c){return c.posts<5}
-function badgeLabel(c){return isWeak(c)?"بيانات ضعيفة — مش كفاية لحكم":c.confLabel}
+function badgeLabel(c){return isWeak(c)?"بيانات ضعيفة — مش كفاية لحكم":(c.confLabel||"غير كافية للاتجاه")}
 companies.forEach(function(c){
+  if(!c.conf)c.conf="weak";
   if(c.comments===undefined)c.comments=null;
   if(!c.dims)c.dims={};
   if(!c.recency)c.recency=null;
-  if(!c.note)c.note="اتذكرت "+mentionText(c.posts)+" بس في العينة — أقل من 5 مرات، فدي بيانات ضعيفة ومش كفاية لحكم ولا اتجاه ولا سكور.";
+  if(!c.note)c.note=isWeak(c)
+    ? "اتذكرت "+mentionText(c.posts)+" بس في العينة — أقل من 5 مرات، فدي بيانات ضعيفة ومش كفاية لحكم ولا اتجاه ولا سكور."
+    : "اتذكرت "+mentionText(c.posts)+" في العينة — لسه من غير اتجاه ولا سكور، وتفصيلة الكومنتات والأبعاد مش متاحة هنا.";
 });
 var dimLabels={growth:"نمو وتعلم",compensation:"مرتب ومقابل",workLifeBalance:"توازن شغل وحياة",
   environment:"بيئة وثقافة",management:"إدارة"};
@@ -1741,7 +1790,7 @@ function renderEmptyInitial(){
   selectedName="";markSelected();
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">تقرير الشركة هيظهر هنا</h2>'+
     '<span class="badge med">لسه ما اخترتش</span></div>'+
-    '<div class="summary3"><p>اكتب اسم الشركة فوق — البحث بيغطي الـ44 شركة كلهم — أو اختار واحدة من الأكتر ذكرًا.</p>'+
+    '<div class="summary3"><p>اكتب اسم الشركة فوق — البحث بيغطي الـ89 شركة كلهم — أو اختار واحدة من الأكتر ذكرًا.</p>'+
     '<p>التقرير هيقولك اتذكرت كام مرة، واللي أقل من 5 مرات ذكر هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، وليه لسه مفيش اتجاه أو سكور أو ترتيب لأي شركة.</p></div>'+
     recoveryButtons();
   bindRecovery();
@@ -1750,10 +1799,10 @@ function renderNotFound(q){
   selectedName="";markSelected();
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">مش لقينا «'+esc(q)+'» في العينة</h2>'+
     '<span class="badge none">مش في العينة</span></div>'+
-    '<div class="summary3"><p>البحث بيغطي الـ44 شركة اللي التصنيف رصد ذكرهم في العينة، والاسم ده مش منهم.</p>'+
+    '<div class="summary3"><p>البحث بيغطي الـ89 شركة اللي اترصد ذكرهم في العينة، والاسم ده مش منهم.</p>'+
     '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلًا — اكتشاف الشركات recall <span class="num">0.94</span> داخل القاموس بس.</p>'+
     '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
-    '<details class="warn note acc"><summary><span class="lead"><b>كل الـ44 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
+    '<details class="warn note acc"><summary><span class="lead"><b>كل الـ89 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
     '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم». الاتجاه من <span class="num">10</span>، المقارنة العادلة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر، ومفيش سكور لأي شركة لحد دلوقتي.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
     recoveryButtons();
   bindRecovery();
@@ -1783,7 +1832,9 @@ function renderReport(c){
       '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
       'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></details>'
     : '<details class="disclose"><summary>ليه مفيش تفاصيل أكتر من عدد الذكر؟</summary>'+
-      '<p class="empty-note" style="margin-top:10px">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر وبادج «بيانات ضعيفة — مش كفاية لحكم» بس، من غير سكور.</p>'+
+      (weak
+        ? '<p class="empty-note" style="margin-top:10px">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر وبادج «بيانات ضعيفة — مش كفاية لحكم» بس، من غير سكور.</p>'
+        : '<p class="empty-note" style="margin-top:10px">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل، فمفيش اتجاه ولا سكور على الرقم ده.</p>')+
       '<p class="empty-note" style="margin-top:8px"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></details>';
   reportEl.innerHTML=
    '<div class="report-head"><h2 id="report-title" tabindex="-1" dir="ltr">'+esc(c.name)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
@@ -1866,7 +1917,7 @@ function showSuggest(){
   activeIndex=-1;
   if(!currentMatches.length){
     suggest.innerHTML='<div role="option" aria-selected="false" aria-disabled="true" id="suggest-none">'+
-      '<span>مفيش شركة بالاسم ده في الـ44 شركة اللي اتذكرت</span><span class="hint">دوس Enter تشوف ليه</span></div>';
+      '<span>مفيش شركة بالاسم ده في الـ89 شركة اللي اتذكرت</span><span class="hint">دوس Enter تشوف ليه</span></div>';
     suggest.className="suggest open";input.setAttribute("aria-expanded","true");return;
   }
   suggest.innerHTML=currentMatches.map(function(c,i){
@@ -1941,7 +1992,7 @@ clearBtn.addEventListener("click",function(){
   clearBtn.hidden=true;suppressSuggest=true;input.focus();
 });
 
-/* chips (most-mentioned) + company cards: all 44, weak ones compact */
+/* chips (most-mentioned) + company cards: all 89, weak ones compact */
 var chips=document.getElementById("chips"), compEl=document.getElementById("companies"),
     weakEl=document.getElementById("companies-weak");
 companies.forEach(function(c){
@@ -1963,8 +2014,9 @@ companies.forEach(function(c){
     (isWeak(c)
       ? '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> '+
         (c.posts<=2?'مرة ذكر':'مرات ذكر')+' في العينة</span>'
-      : '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> بوست مختلف · '+
-        '<span class="num">'+c.comments+'</span> كومنت<br>'+esc(c.note)+'</span>');
+      : '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> بوست مختلف'+
+        (c.comments===null?'':' · <span class="num">'+c.comments+'</span> كومنت')+
+        '<br>'+esc(c.note)+'</span>');
   card.addEventListener("click",function(){input.value=c.name;runSearch(c,true)});
   (isWeak(c)?weakEl:compEl).appendChild(card);
 });
