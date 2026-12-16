@@ -53,6 +53,12 @@ check('technical classifier metrics are confined to methodology/disclosures', ()
   assert.doesNotMatch(mentionLine, /\b(?:precision|recall|F1)\b/i, 'company report exposes technical metrics');
 });
 
+check('report and compare actions name the data they actually show', () => {
+  assert.ok(html.includes('id="go" type="submit">شوف بيانات الشركة</button>'), 'report action is missing');
+  assert.ok(html.includes('id="compare-go">قارن بيانات الشركتين</button>'), 'compare action is missing');
+  assert.ok(!/شوف التقرير|id="compare-go">قارن<\//.test(html + app), 'an ambiguous action label remains');
+});
+
 check('key findings strip uses only the existing high-validation groups', () => {
   assert.ok(html.includes('id="key-findings"'), 'key-findings section is missing');
   assert.ok(html.includes('id="key-finding-cards"'), 'key-finding-cards target is missing');

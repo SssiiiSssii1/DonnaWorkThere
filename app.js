@@ -210,7 +210,7 @@ function renderReport(c){
 }
 function renderLoading(name){
   reportEl.setAttribute("aria-busy","true");
-  goBtn.disabled=true;goBtn.textContent="بنجهز التقرير…";
+  goBtn.disabled=true;goBtn.textContent="بنجهز بيانات الشركة…";
   setStatus('<span class="spinner" aria-hidden="true"></span> بنجهز تقرير <b><bdi>'+esc(name)+'</bdi></b>…');
   reportEl.innerHTML='<h2 id="report-title" class="sr-only">بنجهز التقرير</h2>'+
     '<div class="skeleton" aria-hidden="true"><div class="sk big"></div><div class="sk"></div>'+
@@ -218,7 +218,7 @@ function renderLoading(name){
 }
 function finishLoading(){
   reportEl.setAttribute("aria-busy","false");
-  goBtn.disabled=false;goBtn.textContent="شوف التقرير";
+  goBtn.disabled=false;goBtn.textContent="شوف بيانات الشركة";
 }
 function runSearch(c, moveFocus){
   var q=input.value.trim();
@@ -315,7 +315,7 @@ input.addEventListener("input",function(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-company]"),function(b){
       b.setAttribute("aria-pressed",matches&&b.getAttribute("data-company")===selectedName?"true":"false");
     });
-    if(!matches)setStatus('التقرير اللي تحت لسه بتاع <b>'+(sel?displayNameHtml(sel):esc(selectedName))+'</b> — عدّلت الاسم، دوس «شوف التقرير» عشان نحدّثه.');
+    if(!matches)setStatus('البيانات اللي تحت لسه بتاعة <b>'+(sel?displayNameHtml(sel):esc(selectedName))+'</b> — عدّلت الاسم، دوس «شوف بيانات الشركة» عشان نحدّثها.');
   }
   showSuggest();
 });
@@ -384,7 +384,7 @@ companies.forEach(function(c){
   var card=document.createElement("button");
   card.className="company"+(isWeak(c)?" company-weak":"");card.type="button";
   card.setAttribute("data-company",c.name);card.setAttribute("aria-pressed","false");
-  card.setAttribute("aria-label","شوف تقرير "+displayName(c));
+  card.setAttribute("aria-label","شوف بيانات الشركة "+displayName(c));
   card.innerHTML='<span class="name">'+displayNameHtml(c)+
     '<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></span>'+
     (isWeak(c)
@@ -434,9 +434,9 @@ function renderCompare(scrollToResult){
       a.comments===null?"مش متاحة":'<span class="num">'+(a.dims[k]||0)+'</span>',
       b.comments===null?"مش متاحة":'<span class="num">'+(b.dims[k]||0)+'</span>']);
   });
-  cmpResult.innerHTML='<p class="cmp-status">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b> — ذكر وكومنتات بس، ومفيش فائز.'+
-    ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي عدد ذكر بس ومش كفاية لحكم.':'')+' '+confidenceChip("companyDetection")+'</p>'+
-    '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(displayName(a))+' و'+esc(displayName(b))+': عدد مرات الذكر والكومنتات وحداثتها</caption>'+
+  cmpResult.innerHTML='<p class="cmp-status">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b> — بيانات وصفية متاحة، ومفيش فائز.'+
+    ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي مش كفاية لحكم جودة.':'')+' '+confidenceChip("companyDetection")+'</p>'+
+    '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(displayName(a))+' و'+esc(displayName(b))+': عدد مرات الذكر والكومنتات وحداثة الذكر والأبعاد المتاحة</caption>'+
     '<thead><tr><th scope="col">وجه المقارنة</th><th scope="col">'+displayNameHtml(a)+'</th>'+
     '<th scope="col">'+displayNameHtml(b)+'</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
