@@ -1,39 +1,39 @@
-# بيانات «سوء العمل»
+# «سوء العمل» Data
 
-الموقع اللايف: https://donna-work-there.vercel.app
+Live site: https://donna-work-there.vercel.app
 
-## البيانات جت منين؟
+## Where the data comes from
 
-من جروب فيسبوك خاص اسمه Don't work there (Tech ONLY)، فيه حوالي 38 ألف عضو، والناس بتشارك فيه تجاربها وأسئلتها عن سوق التيك في مصر.
+A private Facebook group called Don't work there (Tech ONLY), with about 38,000 members sharing experiences and questions about Egypt's tech market.
 
-اللي اتجمع: 621 بوست و1,967 كومنت، من فبراير 2025 لحد 15 ديسمبر 2026.
+Collected: 621 posts and 1,967 comments, from February 2025 to 15 December 2026.
 
-كل البيانات مجمعة ومجهلة: مفيش أسماء أشخاص، ومفيش كلام حد منقول حرفيًا.
+Everything is aggregated and anonymised: no people's names, and nobody's words copied verbatim.
 
-## أهم النتائج
+## Key findings
 
-- 107 بوست بس من 621 (17.2%) ذكروا شركة بالاسم، وطلع منهم 89 شركة.
-- أكتر شركات اتذكرت: Wuzzuf ‏13 مرة، Google ‏12، VOIS ‏9، Talabat ‏7، Vodafone وEtisalat ‏6 لكل واحدة، Noon ‏5.
-- باقي الشركات اتذكرت 4 مرات أو أقل، فبياناتها ضعيفة ومش كفاية لأي حكم.
-- ذكر الشركة مش معناه تجربة شغل فيها، ومفيش شركة وصلت لحد التقييم.
-- المرتبات: أرقام قليلة جدًا ومش مربوطة بوظائف معينة، فمفيش نطاق مرتبات قابل للنشر.
+- Only 107 of 621 posts (17.2%) name a company, covering 89 companies.
+- Most mentioned: Wuzzuf 13 times, Google 12, VOIS 9, Talabat 7, Vodafone and Etisalat 6 each, Noon 5.
+- Every other company appears 4 times or fewer, so the data is too weak for any judgement.
+- A mention is not a work experience, and no company reaches the bar for a rating.
+- Salaries: very few figures, not tied to specific roles, so no salary range is publishable.
 
-## إزاي بنحكم على الأرقام؟
+## How we judge the numbers
 
-- مفيش اتجاه رأي لشركة قبل 10 تجارب مستقلة مؤكدة.
-- المقارنة بين شركتين محتاجة 30 تجربة لكل واحدة.
-- أي ترتيب للشركات محتاج 50 تجربة.
-- نطاق المرتبات محتاج 5 أرقام موثوقة على الأقل لنفس الوظيفة والمستوى.
+- No sentiment direction for a company before 10 confirmed independent experiences.
+- Comparing two companies needs 30 experiences each.
+- Any company ranking needs 50 experiences.
+- A salary range needs at least 5 trustworthy figures for the same role and level.
 
-## حدود البيانات
+## Limits of the data
 
-- دي عينة من كلام جروب واحد، مش السوق المصري كله.
-- الجروب أصلًا معمول للتحذير، فالكلام السلبي فيه أكتر من الإيجابي بطبيعته.
-- تصنيف المواضيع بالكلمات المفتاحية اتقاس على عينة يدوية من 200 بوست، وطلعت دقته حوالي 49.5% لأنواع البوستات، فالأرقام اتجاهات تقريبية مش حقائق نهائية.
-- ردود الكومنتات مش متاحة، فاللي اتقرأ هو الكومنتات الرئيسية بس.
+- This is one group's talk, not the whole Egyptian market.
+- The group exists for warnings, so negative talk naturally outweighs positive.
+- Topic classification by keywords was measured on a hand-checked sample of 200 posts: about 49.5% accuracy for post types, so the numbers are rough directions, not hard facts.
+- Comment replies are not available, so only top-level comments were read.
 
-## سياسة النشر
+## Publishing policy
 
-- مفيش تقييمات أو ترتيب للشركات قبل ما البيانات تكفي.
-- مفيش بيع لتقييمات أو ترتيب.
-- أي شركة أو شخص شايف معلومة غلط يقدر يطلب تصحيح أو حذف عن طريق إدارة الجروب.
+- No company ratings or rankings until the data supports them.
+- Ratings and rankings are never for sale.
+- Any company or person who spots wrong information can ask for a correction or removal through the group admins.
