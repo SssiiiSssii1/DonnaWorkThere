@@ -1481,8 +1481,15 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 .anxiety-dot{position:absolute;width:13px;height:13px;border-radius:50%;
   background:var(--line-color);border:2.5px solid var(--surface);
   box-shadow:0 0 0 1.5px var(--line-color);transform:translate(-50%,-50%)}
+/* Chart % labels use a proportional font, not .num's monospace: in a mono
+   font the decimal point takes a full character cell, so 18.9% reads as
+   "18 .9%". The surface-colored backing keeps the line from crossing
+   through the label where a steep segment passes behind it. */
+.anxiety-pct,.qcol .pct{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  letter-spacing:0;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .anxiety-pct{position:absolute;transform:translate(-50%,calc(-100% - 14px));
-  font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
+  font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;
+  padding:2px 6px;background:var(--surface);border-radius:4px}
 .anxiety-periods{display:grid;grid-template-columns:repeat(4,1fr);
   margin:10px 10px 0 16px}
 .anxiety-periods span{text-align:center;color:var(--muted);font-size:14.5px;
