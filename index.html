@@ -1487,6 +1487,8 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   margin:10px 10px 0 16px}
 .anxiety-periods span{text-align:center;color:var(--muted);font-size:14.5px;
   line-height:1.55;padding:0 4px;direction:rtl}
+#indicators{padding-top:26px}
+@media(max-width:720px){#indicators{padding-top:20px}}
 .anxiety-def{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
   color:var(--ink-soft);font-size:15.5px}
 @media(max-width:560px){
@@ -1583,53 +1585,8 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 })();
 </script>
 
-<header class="hero"><div class="wrap">
-  <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
-  <p class="lead">ده <b>سوء العمل</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات،
-  الانترفيو، الانتظار، المرتبات، والاقتصاد — ونعرضه أرقام مجمعة ومجهلة.
-  مش حكم «اشتغل هنا ولا لأ»، ومفيش تقييم لأي شركة لحد ما البيانات تستاهل.</p>
-
-  <form class="searchbox" id="company-search" role="search" novalidate>
-    <label for="search">ابحث عن شركة</label>
-    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول</p>
-    <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
-    <div class="searchwrap"><div class="searchrow">
-      <input id="search" type="search" autocomplete="off" enterkeyhint="search"
-        role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
-        aria-describedby="search-hint search-error" aria-invalid="false"
-        placeholder="مثال: فودافون أو Vodafone أو طلبات">
-      <button id="go" type="submit">شوف التقرير</button>
-    </div>
-    <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
-    <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — عدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
-    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
-    فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
-    في ذكر مكتشف ممكن يطلع مش ذكر حقيقي، وشركات بره قاموس الشركات ممكن تفوتنا أصلاً.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-    <div class="chips" id="chips"><span>الأكتر ذكراً دلوقتي:</span></div>
-    <div class="compare" id="compare">
-      <h2>قارن شركتين جنب بعض</h2>
-      <div class="compare-row">
-        <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
-        <span class="vs" aria-hidden="true">مقابل</span>
-        <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
-        <button type="button" id="compare-go">قارن</button>
-      </div>
-      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-      <div class="note-body"><p>مشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-      <div class="compare-result" id="compare-result" aria-live="polite"></div>
-    </div>
-    <div class="search-status">
-      <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
-      <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
-    </div>
-  </form>
-
-  <p class="threshold-line"><b>مفيش تقييم لأي شركة لحد دلوقتي</b> — الأرقام اللي هنا عدد مرات ذكر بس، والتفاصيل في <a href="#method">المنهجية</a>.</p>
-
-  <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
-</div></header>
-
-<main class="wrap">
+<main>
+<div class="wrap">
 
 <section id="indicators" aria-labelledby="indicators-h">
   <div class="sec-head">
@@ -1775,6 +1732,56 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
   </div>
 </section>
+
+</div>
+
+<header class="hero"><div class="wrap">
+  <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
+  <p class="lead">ده <b>سوء العمل</b>: بنجمع كلام الناس في الجروب — أسئلتهم عن الشركات،
+  الانترفيو، الانتظار، المرتبات، والاقتصاد — ونعرضه أرقام مجمعة ومجهلة.
+  مش حكم «اشتغل هنا ولا لأ»، ومفيش تقييم لأي شركة لحد ما البيانات تستاهل.</p>
+
+  <form class="searchbox" id="company-search" role="search" novalidate>
+    <label for="search">ابحث عن شركة</label>
+    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول</p>
+    <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
+    <div class="searchwrap"><div class="searchrow">
+      <input id="search" type="search" autocomplete="off" enterkeyhint="search"
+        role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
+        aria-describedby="search-hint search-error" aria-invalid="false"
+        placeholder="مثال: فودافون أو Vodafone أو طلبات">
+      <button id="go" type="submit">شوف التقرير</button>
+    </div>
+    <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
+    <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — عدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
+    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
+    فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
+    في ذكر مكتشف ممكن يطلع مش ذكر حقيقي، وشركات بره قاموس الشركات ممكن تفوتنا أصلاً.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <div class="chips" id="chips"><span>الأكتر ذكراً دلوقتي:</span></div>
+    <div class="compare" id="compare">
+      <h2>قارن شركتين جنب بعض</h2>
+      <div class="compare-row">
+        <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
+        <span class="vs" aria-hidden="true">مقابل</span>
+        <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
+        <button type="button" id="compare-go">قارن</button>
+      </div>
+      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
+      <div class="note-body"><p>مشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+      <div class="compare-result" id="compare-result" aria-live="polite"></div>
+    </div>
+    <div class="search-status">
+      <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
+      <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
+    </div>
+  </form>
+
+  <p class="threshold-line"><b>مفيش تقييم لأي شركة لحد دلوقتي</b> — الأرقام اللي هنا عدد مرات ذكر بس، والتفاصيل في <a href="#method">المنهجية</a>.</p>
+
+  <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
+</div></header>
+
+<div class="wrap">
 
 <section id="econ" aria-labelledby="econ-h">
   <div class="sec-head">
@@ -1956,6 +1963,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 </section>
 
 
+</div>
 </main>
 
 <footer class="site-footer">
@@ -2621,6 +2629,7 @@ fillBars("roles",[
   var links=[].slice.call(document.querySelectorAll(".navlinks a[data-nav]"));
   var nav=document.querySelector(".mainnav");
   var targets=[
+    {id:"indicators",key:"indicators"},
     {id:"company-search",key:"company-search"},
     {id:"econ",key:"econ"},
     {id:"market",key:"market"},
