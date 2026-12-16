@@ -97,6 +97,12 @@ check('weak-data directory is collapsed, labelled, and filterable without repeat
   assert.ok(app.includes('data-search'), 'company names are not searchable');
 });
 
+check('Arabic prose measure, line height, and paragraph spacing are constrained', () => {
+  assert.match(css, /body\s*\{[^}]*line-height:\s*1\.8;/s, 'body line height should be about 1.8');
+  assert.match(css, /p\s*\{[^}]*max-width:\s*68ch;/s, 'paragraph measure should be 68ch');
+  assert.match(css, /p\s*\+\s*p\s*\{[^}]*margin-block-start:/s, 'paragraph spacing is inconsistent');
+});
+
 check('header metadata preserves all facts in exactly four chips', () => {
   assert.equal((html.match(/class="meta-chip/g) || []).length, 4, 'header should contain exactly four metadata chips');
   assert.ok(html.includes('كل الـ<b class="num">621</b> بوست متصنفين'), 'post denominator note was dropped');
