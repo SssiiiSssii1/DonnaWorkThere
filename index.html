@@ -1365,6 +1365,37 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .meta .meta-desktop{display:block}
   .meta .meta-mobile{display:none}
 }
+
+/* ===== equal-height cards in every row, every section, every width =====
+   The radar thresholds and the publishing policy already stretched to
+   their row; the themes, company cards (strong and weak), methodology
+   cards and the report stats still took their natural height, so cards
+   sitting side by side ended at different levels. Now every card grid
+   stretches its items to the tallest card in the same row — per row,
+   not across rows, so a short row stays short — at mobile, tablet and
+   desktop widths alike. The two market cards in .grid2 stretch too
+   (their inline top margin is identical, so stretch keeps them level;
+   no height:100% there or the margin would overflow the row). */
+.radar,.themes,.companies,.companies-weak,.method,.policy,
+.bigstats,.qtable,.grid2{align-items:stretch}
+.themes>.theme,.companies>.company,.companies-weak>.company,
+.method>.m,.policy>.m,.bigstats>.bigstat,.qtable>.qrow{
+  height:100%;min-width:0}
+
+/* the same rule for the boxed items that sit in flex/grid rows:
+   nav links, footer quick links, company chips and the search row
+   all fill their row instead of ending at their own text height */
+.navlinks{align-items:stretch}
+.navlinks li{display:flex}
+.navlinks a{height:100%}
+.foot-nav li{display:flex}
+.foot-nav a{height:100%}
+.chips{align-items:stretch}
+.chips>span{display:flex;align-items:center}
+.chip{display:inline-flex;align-items:center;justify-content:center}
+.empty-actions{align-items:stretch}
+.searchrow{align-items:stretch}
+.foot-facts2{align-items:stretch}
 </style>
 </head>
 <body id="top">
