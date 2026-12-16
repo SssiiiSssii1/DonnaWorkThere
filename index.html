@@ -1284,6 +1284,83 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 @media(min-width:800px){
   .policy{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+.meta{background:var(--teal-soft);
+  background:color-mix(in srgb,var(--primary) 7%,var(--bg));
+  color:var(--ink);border-bottom:1px solid var(--line);font-size:14px}
+.meta .meta-desktop{display:block}
+.meta .meta-mobile{display:none}
+.meta dl,.meta dt,.meta dd{margin:0}
+.meta-list{display:flex;align-items:stretch;justify-content:space-between;min-height:54px}
+.meta-item{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.meta-list .meta-item{padding-inline:22px}
+.meta-list .meta-item:first-child{padding-inline-start:0}
+.meta-list .meta-item:last-child{padding-inline-end:0}
+.meta-list .meta-item+.meta-item,.meta-primary .meta-item+.meta-item{
+  border-inline-start:1px solid var(--line);
+  border-inline-start-color:color-mix(in srgb,var(--primary) 24%,transparent)}
+.meta-label{font-size:12px;line-height:1.45;font-weight:500;color:var(--muted)}
+.meta-value{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.5;
+  font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta-badge{display:inline-flex;align-items:center;padding:1px 8px;
+  border:1px solid #A9CDBD;border-radius:999px;background:var(--surface);
+  color:var(--primary);font-size:11px;font-weight:700;line-height:1.6}
+.meta-info{position:relative;display:inline-flex;flex:0 0 auto}
+.meta-info>summary{display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border:1px solid transparent;border-radius:999px;
+  color:var(--primary);cursor:pointer;list-style:none}
+.meta-info>summary::-webkit-details-marker{display:none}
+.meta-info>summary:hover,.meta-info[open]>summary{background:var(--surface);border-color:var(--line)}
+.meta-info>summary svg{width:17px;height:17px}
+.meta-info-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:55;
+  width:min(300px,calc(100vw - 32px));padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 12px 32px rgba(31,41,51,.14);color:var(--ink-soft);
+  font-size:13.5px;font-weight:400;line-height:1.7;white-space:normal}
+.meta-info-panel p+p{margin-top:6px}
+.meta-info-panel a{color:var(--primary);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px}
+.meta-info-panel a:hover{text-decoration-thickness:2px}
+@media(max-width:1023px){
+  .meta-list .meta-item{padding-inline:16px}
+}
+@media(max-width:899px){
+  .meta .meta-desktop{display:none}
+  .meta .meta-mobile{display:block}
+  .meta-primary{display:flex;align-items:stretch;justify-content:space-between;
+    flex-wrap:nowrap;gap:8px;padding-block:7px 3px}
+  .meta-primary .meta-item+.meta-item{padding-inline-start:12px}
+  .meta-primary .meta-label{display:flex;align-items:center;gap:6px}
+  .meta-primary .num{font-family:inherit}
+  .meta-more{border-top:1px solid var(--line);
+    border-top-color:color-mix(in srgb,var(--primary) 24%,transparent)}
+  .meta-more>summary{display:flex;align-items:center;gap:6px;min-height:40px;
+    padding-block:2px;cursor:pointer;list-style:none;color:var(--primary);
+    font-size:13.5px;font-weight:700}
+  .meta-more>summary::-webkit-details-marker{display:none}
+  .meta-more>summary svg{width:15px;height:15px;transition:transform .15s}
+  .meta-more[open]>summary svg{transform:rotate(180deg)}
+  .meta-secondary{padding-bottom:10px}
+  .meta-secondary .meta-item{padding-block:7px}
+  .meta-secondary .meta-item+.meta-item{border-top:1px solid var(--line);
+    border-top-color:color-mix(in srgb,var(--primary) 24%,transparent)}
+}
+@media(max-width:380px){
+  .meta-label{font-size:11.5px}
+  .meta-value{font-size:13px}
+  .meta-badge{font-size:10.5px;padding-inline:6px}
+  .meta-info>summary{width:24px;height:24px}
+  .meta-primary .meta-item+.meta-item{padding-inline-start:10px}
+}
+@media(max-width:340px){
+  .meta-primary{gap:6px}
+  .meta-primary .meta-value{font-size:12.5px}
+  .meta-primary .meta-item+.meta-item{padding-inline-start:8px}
+}
+@media print{
+  .meta .meta-desktop{display:block}
+  .meta .meta-mobile{display:none}
+}
 </style>
 </head>
 <body id="top">
@@ -1303,13 +1380,74 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </ul>
 </div></nav>
 
-<div class="meta"><div class="wrap">
-  <span>آخر تحديث: <b>16 ديسمبر 2026</b> — النسخة النهائية بعد اكتمال السحب</span>
-  <span>فترة البيانات: <b>8 فبراير 2025 – 15 ديسمبر 2026</b></span>
-  <span>العينة: <b class="num">621</b> بوست اتجمع و<b class="num">1,967</b> كومنت</span>
-  <span>كل الـ<b class="num">621</b> بوست متصنفين، وهم قاعدة نسب البوستات</span>
-  <span>المصدر الوحيد: جروب <b dir="ltr">Don't work there (Tech ONLY)</b></span>
-</div></div>
+<div class="meta">
+  <div class="wrap meta-desktop">
+    <dl class="meta-list">
+      <div class="meta-item">
+        <dt class="meta-label">آخر تحديث</dt>
+        <dd class="meta-value"><span>16 ديسمبر 2026</span><span class="meta-badge">نهائية</span></dd>
+      </div>
+      <div class="meta-item">
+        <dt class="meta-label">فترة البيانات</dt>
+        <dd class="meta-value">8 فبراير 2025 إلى 15 ديسمبر 2026</dd>
+      </div>
+      <div class="meta-item">
+        <dt class="meta-label">العينة وقاعدة النسبة</dt>
+        <dd class="meta-value"><span><span class="num">621</span> بوست · <span class="num">1,967</span> كومنت</span><details class="meta-info"><summary><span class="sr-only">شرح قاعدة النسبة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></svg></summary><div class="meta-info-panel"><p>كل الـ<span class="num">621</span> بوست متصنفين، وهم قاعدة نسب البوستات.</p><p><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details></dd>
+      </div>
+      <div class="meta-item">
+        <dt class="meta-label">المصدر الوحيد</dt>
+        <dd class="meta-value"><span>جروب</span><bdi dir="ltr">Don't work there (Tech ONLY)</bdi></dd>
+      </div>
+    </dl>
+  </div>
+  <div class="wrap meta-mobile">
+    <dl class="meta-primary">
+      <div class="meta-item">
+        <dt class="meta-label"><span>آخر تحديث</span><span class="meta-badge">نهائية</span></dt>
+        <dd class="meta-value"><span>16 ديسمبر 2026</span></dd>
+      </div>
+      <div class="meta-item">
+        <dt class="meta-label">العينة وقاعدة النسبة</dt>
+        <dd class="meta-value"><span><span class="num">621</span> بوست · <span class="num">1,967</span> كومنت</span><details class="meta-info"><summary><span class="sr-only">شرح قاعدة النسبة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></svg></summary><div class="meta-info-panel"><p>كل الـ<span class="num">621</span> بوست متصنفين، وهم قاعدة نسب البوستات.</p><p><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details></dd>
+      </div>
+    </dl>
+    <details class="meta-more">
+      <summary><span>تفاصيل البيانات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <dl class="meta-secondary">
+        <div class="meta-item">
+          <dt class="meta-label">فترة البيانات</dt>
+          <dd class="meta-value">8 فبراير 2025 إلى 15 ديسمبر 2026</dd>
+        </div>
+        <div class="meta-item">
+          <dt class="meta-label">المصدر الوحيد</dt>
+          <dd class="meta-value"><span>جروب</span><bdi dir="ltr">Don't work there (Tech ONLY)</bdi></dd>
+        </div>
+      </dl>
+    </details>
+  </div>
+</div>
+<script>
+(function(){
+  var infos=document.querySelectorAll('.meta-info');
+  if(!infos.length)return;
+  document.addEventListener('click',function(event){
+    infos.forEach(function(info){
+      if(!info.open)return;
+      if(!info.contains(event.target)||event.target.closest('a'))info.open=false;
+    });
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key!=='Escape')return;
+    infos.forEach(function(info){
+      if(!info.open)return;
+      info.open=false;
+      var summary=info.querySelector('summary');
+      if(summary)summary.focus();
+    });
+  });
+})();
+</script>
 
 <header class="hero"><div class="wrap">
   <h1>الشركة دي… الناس بتقول عليها <span class="squiggle">إيه؟</span></h1>
