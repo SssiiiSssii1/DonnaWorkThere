@@ -112,6 +112,7 @@ function barRow(label,count,max,cls,base,confidence){
   /* ---------- DOM references and shared state ---------- */
 
 var input=document.getElementById("search"), suggest=document.getElementById("suggest"),
+    resultsLive=document.getElementById("search-results-live"),
     reportEl=document.getElementById("report"), statusEl=document.getElementById("search-status"),
     errorEl=document.getElementById("search-error"), clearBtn=document.getElementById("clear"),
     goBtn=document.getElementById("go"), form=document.getElementById("company-search");
@@ -264,6 +265,7 @@ function selectedCompany(){
 function closeSuggest(){
   suggest.className="suggest";suggest.innerHTML="";
   input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
+  resultsLive.textContent="";
   activeIndex=-1;currentMatches=[];
 }
 function paintActive(){
@@ -286,6 +288,7 @@ function showSuggest(){
     .sort(function(a,b){return a.r-b.r||a.i-b.i})
     .map(function(x){return x.c});
   activeIndex=-1;
+  resultsLive.textContent="عدد النتائج: "+currentMatches.length+".";
   if(!currentMatches.length){
     suggest.innerHTML='<div role="option" aria-selected="false" aria-disabled="true" id="suggest-none">'+
       '<span>مفيش شركة بالاسم ده في الـ89 شركة اللي اتذكرت</span><span class="hint">دوس Enter تشوف ليه</span></div>';

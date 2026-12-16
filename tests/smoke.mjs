@@ -106,6 +106,27 @@ check('navigation targets exist and land below the sticky nav', async () => {
   }
 });
 
+check('company search exposes and updates the complete combobox state', async () => {
+  await page.goto(base, { waitUntil: 'load' });
+  const input = page.locator('#search');
+  assert(await input.getAttribute('role') === 'combobox', 'search input is missing combobox role');
+  assert(await input.getAttribute('aria-controls') === 'suggest', 'combobox does not control its listbox');
+  await input.fill('PwC');
+  assert(await input.getAttribute('aria-expanded') === 'true', 'matching suggestions did not expand');
+  assert(await page.$eval('#suggest', el => el.getAttribute('role')) === 'listbox', 'suggestions are not a listbox');
+  assert(await page.$$eval('#suggest [role="option"]', els => els.length) === 1, 'expected one PwC option');
+  assert(/1/.test(await page.$eval('#search-results-live', el => el.textContent)), 'result count was not announced');
+  await page.keyboard.press('ArrowDown');
+  const active = await input.getAttribute('aria-activedescendant');
+  assert(active && await page.$eval('#' + active, el => el.getAttribute('role')) === 'option', 'active descendant does not identify a live option');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(500);
+  assert(await input.getAttribute('aria-expanded') === 'false', 'combobox did not close after selection');
+  assert(await input.getAttribute('aria-activedescendant') === null, 'active descendant was not cleared after selection');
+  await input.fill('no-such-company');
+  assert(/0/.test(await page.$eval('#search-results-live', el => el.textContent)), 'zero-result count was not announced');
+});
+
 check('search finds a company in Arabic and shows its report', async () => {
   await page.goto(base, { waitUntil: 'load' });
   await page.fill('#search', 'فودافون');

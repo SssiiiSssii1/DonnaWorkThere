@@ -97,6 +97,15 @@ check('weak-data directory is collapsed, labelled, and filterable without repeat
   assert.ok(app.includes('data-search'), 'company names are not searchable');
 });
 
+check('search combobox has a stable live result announcer and complete state hooks', () => {
+  assert.ok(html.includes('role="combobox"'), 'company search is not a combobox');
+  assert.ok(html.includes('aria-expanded="false"') && html.includes('aria-controls="suggest"'), 'combobox state/controls are missing');
+  assert.ok(html.includes('id="search-results-live" role="status" aria-live="polite"'), 'stable result-count announcer is missing');
+  assert.ok(html.includes('role="listbox"'), 'suggestion listbox is missing');
+  assert.ok(app.includes('aria-activedescendant'), 'active option state is not managed');
+  assert.ok(app.includes('search-results-live'), 'result count is not announced');
+});
+
 check('numeric and Latin runs are isolated in RTL content', () => {
   assert.match(css, /\.num\s*\{[^}]*unicode-bidi:\s*isolate/s, 'numeric runs are not isolated');
   assert.match(css, /\.name-en\s*\{[^}]*unicode-bidi:\s*isolate/s, 'English company names are not isolated');
