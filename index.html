@@ -1483,13 +1483,16 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   box-shadow:0 0 0 1.5px var(--line-color);transform:translate(-50%,-50%)}
 /* Chart % labels use a proportional font, not .num's monospace: in a mono
    font the decimal point takes a full character cell, so 18.9% reads as
-   "18 .9%". The surface-colored backing keeps the line from crossing
-   through the label where a steep segment passes behind it. */
+   "18 .9%". Each label sits a clear distance above its point (--lift,
+   20px minimum, more where a steep segment climbs toward a neighbour),
+   shifted a few px away from the steepest segment (--shift) when needed,
+   so the line never crosses or touches the label at phone or desktop
+   widths. No backing box: the label must not mask ("eat") the line. */
 .anxiety-pct,.qcol .pct{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
   letter-spacing:0;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-.anxiety-pct{position:absolute;transform:translate(-50%,calc(-100% - 14px));
-  font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;
-  padding:2px 6px;background:var(--surface);border-radius:4px}
+.anxiety-pct{position:absolute;
+  transform:translate(calc(-50% + var(--shift,0px)),calc(-100% - var(--lift,20px)));
+  font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap}
 .anxiety-periods{display:grid;grid-template-columns:repeat(4,1fr);
   margin:10px 10px 0 16px}
 .anxiety-periods span{text-align:center;color:var(--muted);font-size:14.5px;
@@ -1619,9 +1622,9 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         <svg viewBox="0 0 1000 270" preserveAspectRatio="none" focusable="false">
           <polyline points="125,91 375,45 625,69 875,82"></polyline>
         </svg>
-        <span class="anxiety-pct num" style="left:12.5%;top:33.7%">23.2%</span>
+        <span class="anxiety-pct num" style="left:12.5%;top:33.7%;--lift:28px">23.2%</span>
         <span class="anxiety-pct num" style="left:37.5%;top:16.9%">29.1%</span>
-        <span class="anxiety-pct num" style="left:62.5%;top:25.4%">26.1%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:25.4%;--lift:22px">26.1%</span>
         <span class="anxiety-pct num" style="left:87.5%;top:30.3%">24.4%</span>
         <span class="anxiety-dot" style="left:12.5%;top:33.7%"></span>
         <span class="anxiety-dot" style="left:37.5%;top:16.9%"></span>
@@ -1646,9 +1649,9 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,110 375,33 625,166 875,137"></polyline>
         </svg>
-        <span class="anxiety-pct num" style="left:12.5%;top:46%">18.9%</span>
+        <span class="anxiety-pct num" style="left:12.5%;top:46%;--lift:38px;--shift:-4px">18.9%</span>
         <span class="anxiety-pct num" style="left:37.5%;top:13.7%">30.2%</span>
-        <span class="anxiety-pct num" style="left:62.5%;top:69.1%">10.8%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:69.1%;--lift:44px;--shift:12px">10.8%</span>
         <span class="anxiety-pct num" style="left:87.5%;top:57.1%">15%</span>
         <span class="anxiety-dot" style="left:12.5%;top:46%"></span>
         <span class="anxiety-dot" style="left:37.5%;top:13.7%"></span>
@@ -1673,9 +1676,9 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,166 375,128 625,170 875,155"></polyline>
         </svg>
-        <span class="anxiety-pct num" style="left:12.5%;top:69.1%">10.8%</span>
+        <span class="anxiety-pct num" style="left:12.5%;top:69.1%;--lift:26px">10.8%</span>
         <span class="anxiety-pct num" style="left:37.5%;top:53.4%">16.3%</span>
-        <span class="anxiety-pct num" style="left:62.5%;top:70.9%">10.2%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:70.9%;--lift:28px">10.2%</span>
         <span class="anxiety-pct num" style="left:87.5%;top:64.6%">12.4%</span>
         <span class="anxiety-dot" style="left:12.5%;top:69.1%"></span>
         <span class="anxiety-dot" style="left:37.5%;top:53.4%"></span>
@@ -1700,10 +1703,10 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" focusable="false">
           <polyline points="125,106 375,80 625,91 875,130"></polyline>
         </svg>
-        <span class="anxiety-pct num" style="left:12.5%;top:44.3%">19.5%</span>
+        <span class="anxiety-pct num" style="left:12.5%;top:44.3%;--lift:24px">19.5%</span>
         <span class="anxiety-pct num" style="left:37.5%;top:33.4%">23.3%</span>
         <span class="anxiety-pct num" style="left:62.5%;top:38%">21.7%</span>
-        <span class="anxiety-pct num" style="left:87.5%;top:54%">16.1%</span>
+        <span class="anxiety-pct num" style="left:87.5%;top:54%;--lift:28px">16.1%</span>
         <span class="anxiety-dot" style="left:12.5%;top:44.3%"></span>
         <span class="anxiety-dot" style="left:37.5%;top:33.4%"></span>
         <span class="anxiety-dot" style="left:62.5%;top:38%"></span>
@@ -1728,8 +1731,8 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
           <polyline points="125,62 375,97 625,126 875,112"></polyline>
         </svg>
         <span class="anxiety-pct num" style="left:12.5%;top:26%">25.9%</span>
-        <span class="anxiety-pct num" style="left:37.5%;top:40.3%">20.9%</span>
-        <span class="anxiety-pct num" style="left:62.5%;top:52.6%">16.6%</span>
+        <span class="anxiety-pct num" style="left:37.5%;top:40.3%;--lift:26px">20.9%</span>
+        <span class="anxiety-pct num" style="left:62.5%;top:52.6%;--lift:24px">16.6%</span>
         <span class="anxiety-pct num" style="left:87.5%;top:46.6%">18.7%</span>
         <span class="anxiety-dot" style="left:12.5%;top:26%"></span>
         <span class="anxiety-dot" style="left:37.5%;top:40.3%"></span>
