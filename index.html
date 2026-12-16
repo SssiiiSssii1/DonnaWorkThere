@@ -1426,6 +1426,9 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 @media(min-width:900px){
   .hero{padding-top:24px}
 }
+/* company report: details always visible, no toggle */
+.report-details{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.report-details>h3{font-size:24px;margin-bottom:10px}
 </style>
 </head>
 <body id="top">
@@ -1546,7 +1549,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
         <button type="button" id="compare-go">قارن</button>
       </div>
       <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+      <div class="note-body"><p>مشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
       <div class="compare-result" id="compare-result" aria-live="polite"></div>
     </div>
     <div class="search-status">
@@ -1808,9 +1811,9 @@ var companies = [
   dims:{},
   recency:{last6m:1,"6to12m":2,older:3}},
  {name:"Etisalat", posts:6, conf:"weak", confLabel:"غير كافية للاتجاه",
-  note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات») — لسه أقل بكتير من عتبة الاتجاه، وتفصيلة الكومنتات والأبعاد مش متاحة هنا."},
+  note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات») — وتفصيلة الكومنتات والأبعاد مش متاحة هنا."},
  {name:"Noon", posts:5, comments:22, conf:"weak", confLabel:"غير كافية للاتجاه",
-  note:"5 مرات ذكر بس — لسه أقل بكتير من اللي يسمح باتجاه أو حكم.",
+  note:"5 مرات ذكر بس في العينة.",
   dims:{compensation:2,workLifeBalance:1},
   recency:{last6m:2,"6to12m":2,older:1}},
  {name:"PwC", posts:4},
@@ -1982,8 +1985,8 @@ companies.forEach(function(c){
   if(!c.dims)c.dims={};
   if(!c.recency)c.recency=null;
   if(!c.note)c.note=isWeak(c)
-    ? "اتذكرت "+mentionText(c.posts)+" بس في العينة — أقل من 5 مرات، فدي بيانات ضعيفة ومش كفاية لحكم ولا اتجاه ولا سكور."
-    : "اتذكرت "+mentionText(c.posts)+" في العينة — لسه من غير اتجاه ولا سكور، وتفصيلة الكومنتات والأبعاد مش متاحة هنا.";
+    ? "اتذكرت "+mentionText(c.posts)+" بس في العينة."
+    : "اتذكرت "+mentionText(c.posts)+" في العينة — وتفصيلة الكومنتات والأبعاد مش متاحة هنا.";
 });
 var dimLabels={growth:"نمو وتعلم",compensation:"مرتب ومقابل",workLifeBalance:"توازن شغل وحياة",
   environment:"بيئة وثقافة",management:"إدارة"};
@@ -2034,7 +2037,7 @@ function renderEmptyInitial(){
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">تقرير الشركة هيظهر هنا</h2>'+
     '<span class="badge med">لسه ما اخترتش</span></div>'+
     '<div class="summary3"><p>اكتب اسم الشركة فوق بالعربي أو بالإنجليزي — البحث بيغطي الـ89 شركة كلهم — أو اختار واحدة من الأكتر ذكرًا.</p>'+
-    '<p>التقرير هيقولك اتذكرت كام مرة، واللي أقل من 5 مرات ذكر هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، وليه لسه مفيش اتجاه أو سكور أو ترتيب لأي شركة.</p></div>'+
+    '<p>التقرير هيقولك اتذكرت كام مرة، وعدد الكومنتات على بوستاتها، والأبعاد اللي ظهرت في الكومنتات دي.</p></div>'+
     recoveryButtons();
   bindRecovery();
 }
@@ -2046,7 +2049,7 @@ function renderNotFound(q){
     '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلًا.</p>'+
     '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
     '<details class="warn note acc"><summary><span class="lead"><b>كل الـ89 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
-    '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم». الاتجاه من <span class="num">10</span>، المقارنة العادلة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر، ومفيش سكور لأي شركة لحد دلوقتي.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
+    '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم» في قائمة الشركات.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
     recoveryButtons();
   bindRecovery();
 }
@@ -2056,44 +2059,54 @@ function renderReport(c){
   var dimKeys=Object.keys(dimLabels);
   var dimMax=Math.max.apply(null,dimKeys.map(function(k){return c.dims[k]||0}).concat([1]));
   var dimHtml=dimKeys.map(function(k){return barRow(dimLabels[k],c.dims[k]||0,dimMax)}).join("");
-  var verdict=weak
-    ? "مفيش اتجاه ولا مقارنة جودة ولا ترتيب ولا سكور على الرقم ده — هو بيقول «اتذكرت» بس."
-    : "لسه من غير اتجاه ولا مقارنة ولا ترتيب: عدد التجارب المستقلة المؤكدة مش محسوب بعد، والذكر لوحده مش تجربة شغل.";
   var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
     (c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
     ' في العينة — وعدد الذكر تقريبي.'+
     (c.comments===null?' المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر.':'');
   var commentsStat=c.comments===null
     ? '<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">مش متاحة</div><div class="l">تفصيلة الكومنتات — للشركات قليلة الذكر بنعرض عدد مرات الذكر بس</div></div>'
-    : '<div class="bigstat"><div class="v num">'+c.comments+'</div><div class="l">كومنت على البوستات دي — رقم ثانوي</div></div>';
+    : '<div class="bigstat"><div class="v num">'+c.comments+'</div><div class="l">كومنت على البوستات دي</div></div>';
+  /* recency is bucketed (last 6m / 6-12m / older), so the freshest
+     bucket with a mention is the honest "last mentioned" we can show */
+  var lastMentionStat;
+  if(!c.recency){
+    lastMentionStat='<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">مش متاحة</div><div class="l">أحدث ذكر ليها — تفصيلة حداثة الذكر مش متاحة هنا</div></div>';
+  }else{
+    var fresh=c.recency.last6m>0?"آخر 6 شهور":(c.recency["6to12m"]>0?"من 6 لـ12 شهر":"من أكتر من سنة");
+    lastMentionStat='<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">'+fresh+'</div><div class="l">أحدث ذكر مرصود ليها في العينة</div></div>';
+  }
+  var topDimCount=Math.max.apply(null,dimKeys.map(function(k){return c.dims[k]||0}));
+  var topTopicStat;
+  if(c.comments===null){
+    topTopicStat='<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">مش متاح</div><div class="l">أكتر موضوع الناس بتتكلم عنها فيه — تفصيلة الكومنتات مش متاحة هنا</div></div>';
+  }else if(topDimCount===0){
+    topTopicStat='<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">ما ظهرش موضوع</div><div class="l">مفيش بُعد ظهر في كومنتاتها في التصنيف لحد دلوقتي</div></div>';
+  }else{
+    var topDims=dimKeys.filter(function(k){return (c.dims[k]||0)===topDimCount})
+      .map(function(k){return dimLabels[k]});
+    topTopicStat='<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">'+topDims.join(" + ")+'</div><div class="l">أكتر موضوع ظهر في كومنتاتها — <span class="num">'+topDimCount+'</span> '+(topDimCount===1?"مرة":"مرات")+(topDims.length>1?" لكل واحد":"")+'</div></div>';
+  }
   var detailsHtml=c.recency
-    ? '<details class="disclose"><summary>تفاصيل إضافية: الأبعاد وحداثة الذكر — وليه المشاعر مش معروضة</summary>'+
-      '<p class="empty-note" style="margin-top:10px"><b>مشاعر الشركة مش معروضة:</b> عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
-      '<div style="margin-top:18px"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
-      '<p class="empty-note" style="margin-top:8px">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع محدودة فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div></div>'+
+    ? '<div class="report-details"><h3>الأبعاد وحداثة الذكر</h3>'+
+      '<p class="empty-note"><b>مشاعر الشركة مش معروضة:</b> عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
+      '<div style="margin-top:18px"><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
+      '<p class="empty-note" style="margin-top:8px">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع محدودة فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div>'+
       '<p style="margin-top:18px;color:var(--muted)">حداثة الذكر: <span class="num">'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
       '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
-      'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></details>'
-    : '<details class="disclose"><summary>ليه مفيش تفاصيل أكتر من عدد الذكر؟</summary>'+
+      'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></div>'
+    : '<div class="report-details"><h3>ليه مفيش تفاصيل أكتر من عدد الذكر؟</h3>'+
       (weak
-        ? '<p class="empty-note" style="margin-top:10px">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر وبادج «بيانات ضعيفة — مش كفاية لحكم» بس، من غير سكور.</p>'
-        : '<p class="empty-note" style="margin-top:10px">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل، فمفيش اتجاه ولا سكور على الرقم ده.</p>')+
-      '<p class="empty-note" style="margin-top:8px"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></details>';
+        ? '<p class="empty-note">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر بس، من غير سكور.</p>'
+        : '<p class="empty-note">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل.</p>')+
+      '<p class="empty-note" style="margin-top:8px"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></div>';
   reportEl.innerHTML=
-   '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
+   '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2></div>'+
    '<div class="summary3"><p>'+mentionLine+'</p>'+
-   '<p>'+esc(c.note)+'</p><p>'+verdict+'</p></div>'+
+   '<p>'+esc(c.note)+'</p></div>'+
    '<div class="bigstats">'+
-     '<div class="bigstat primary"><div class="v" style="font-size:26px;padding-top:6px">لسه مش محسوبة</div><div class="l">تجارب مستقلة مؤكدة — الرقم الأساسي، والعتبات بتتحسب منه</div></div>'+
-     '<div class="bigstat"><div class="v num">'+c.posts+'</div><div class="l">بوست مختلف ذكرها — رقم ثانوي</div></div>'+
-     commentsStat+
-     (weak
-       ? '<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">بيانات ضعيفة</div><div class="l">أقل من 5 مرات ذكر — مش كفاية لحكم ولا اتجاه ولا سكور</div></div>'
-       : '<div class="bigstat"><div class="v num">0</div><div class="l">أسابيع انفجار (4+ بوستات في أسبوع) — مفيش علامة حملة</div></div>')+
+     '<div class="bigstat primary"><div class="v num">'+c.posts+'</div><div class="l">بوست مختلف ذكرها</div></div>'+
+     commentsStat+lastMentionStat+topTopicStat+
    '</div>'+
-   '<div class="threshold"><div class="track" aria-hidden="true"><div class="fill" style="width:0%"></div></div>'+
-    '<div class="marks"><span>الاتجاه 10 تجارب مؤكدة</span><span>المقارنة 30</span><span>الترتيب 50</span></div>'+
-    '<p class="cap">شريط التقدم فاضي لأن التجارب المؤكدة لسه مش محسوبة — مش لأنها صفر.</p></div>'+
    detailsHtml;
 }
 function renderLoading(name){
@@ -2118,8 +2131,7 @@ function runSearch(c, moveFocus){
     if(c){
       renderReport(c);
       setStatus('✓ ده تقرير <b>'+displayNameHtml(c)+'</b> — اتذكرت في <span class="num">'+c.posts+
-        '</span> بوست'+(c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
-        '، و'+badgeLabel(c)+'.');
+        '</span> بوست'+(c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+'.');
     }else{
       renderNotFound(q);
       setStatus('مفيش تقرير لـ<b>'+esc(q)+'</b> في العينة الحالية — جرّب اسم من الاقتراحات اللي تحت التقرير.');
@@ -2333,8 +2345,6 @@ function renderCompare(){
   var rows=[
     ["بوست مختلف ذكرها",'<span class="num">'+a.posts+'</span>','<span class="num">'+b.posts+'</span>'],
     ["كومنت على بوستاتها",numOrNA(a.comments),numOrNA(b.comments)],
-    ["تجارب مستقلة مؤكدة","لسه مش محسوبة","لسه مش محسوبة"],
-    ["شارة البيانات",badgeLabel(a),badgeLabel(b)],
     ["ذكر آخر 6 شهور",numOrNA(a.recency?a.recency.last6m:null," بوست"),numOrNA(b.recency?b.recency.last6m:null," بوست")]
   ];
   Object.keys(dimLabels).forEach(function(k){
@@ -2350,8 +2360,7 @@ function renderCompare(){
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
     '</tbody></table>'+
     '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة ذكر وكلام، وذكر الشركة مش تجربة شغل.</span></summary>'+
-    '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها. وأعداد الذكر تقريبية. '+
-    'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>';
+    '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها. وأعداد الذكر تقريبية.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>';
 }
 cmpGo.addEventListener("click",renderCompare);
 cmpA.addEventListener("change",function(){syncCompareOptions();renderCompare()});
