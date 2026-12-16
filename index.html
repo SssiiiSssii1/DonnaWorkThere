@@ -758,7 +758,11 @@ section{padding:46px 0 4px}
 .sec-head{padding-top:14px}
 .sec-head details.note.acc{max-width:none}
 .method,.policy,.companies{margin-top:16px;align-items:start}
-.radar,.themes{align-items:start}
+.themes{align-items:start}
+/* threshold cards (10+/30+/50+/5+): equal height in every row at every
+   width — stretch fills the row, 1fr rows equalise across rows too */
+.radar{align-items:stretch;grid-auto-rows:1fr}
+.radar .r{height:100%}
 @media(min-width:1024px){
   .sec-head{row-gap:4px}
   .sec-head>p:not(.core-warn){grid-column:2}
