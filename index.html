@@ -1430,20 +1430,28 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 .report-details{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
 .report-details>h3{font-size:24px;margin-bottom:10px}
 
-/* simple quarter chart: one bar color, the % above each bar and the
-   quarter's post count under its label — the count wraps under the
-   number on narrow phones instead of squeezing the columns */
+/* simple 3-month chart: one bar color, the % above each bar and the
+   period's post count under its label — month names stack over the
+   year on narrow screens instead of squeezing the columns */
 .qcol .qn{direction:rtl;white-space:normal;text-align:center;line-height:1.35;max-width:100%}
+.qcol .ql{direction:rtl;white-space:normal;text-align:center;line-height:1.45;max-width:100%}
+.qcol .ql .qy{display:block}
 .qchart{height:auto;border-bottom:0;position:relative}
-.qchart::after{content:"";position:absolute;inset-inline:0;bottom:53px;
+.qchart::after{content:"";position:absolute;inset-inline:0;bottom:67px;
   border-top:2px solid var(--ink-soft);pointer-events:none}
-.qrow{grid-template-columns:92px minmax(0,1fr)}
+.qrow{grid-template-columns:168px minmax(0,1fr)}
+@media(max-width:760px){
+  .qcol .ql{font-size:11.5px}
+  .qcol .ql .qm{display:block}
+  .qchart::after{bottom:80px}
+}
 @media(max-width:640px){
   .qrow{grid-template-columns:minmax(0,1fr)}
   .qrow .d{grid-column:auto}
 }
 @media(max-width:560px){
-  .qchart::after{bottom:69px}
+  .qchart::after{bottom:92px}
+  .qcol .ql{transform:none;margin-top:0}
   .qcol .qn{font-size:11px}
   .qcol .qn .num{display:block}
 }
@@ -1587,7 +1595,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   <div class="sec-head">
     <h2 id="econ-h">الناس بتتكلم عن الاقتصاد قد إيه؟</h2>
     <p>قلب الصفحة هو الإحصائيات: كلام من الأرض عن الغلاء والدولار والتسريح والهجرة والريموت بالدولار،
-    ربع بربع على مدار سنتين تقريبًا — بس دي تقديرات تصنيف بالكلمات ودقته محدودة،
+    كل <span class="num">3</span> شهور على مدار سنتين تقريبًا — بس دي تقديرات تصنيف بالكلمات ودقته محدودة،
     فالأرقام دي إشارة تقريبية مش قياس مضبوط.</p>
   </div>
 
@@ -1598,10 +1606,10 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح. وبدقة التصنيف المحدودة النسبة دي ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p>
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة النسبة:</b> <span class="num">75 ÷ 621</span> بوست متصنف.</span></summary>
     <div class="note-body"><p>كل البوستات اللي اتجمعت (<span class="num">621</span>) متصنفة، وهي مقام النسبة.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-    <h3 style="margin-top:26px">نسبة البوستات الاقتصادية من كل بوستات الربع</h3>
+    <h3 style="margin-top:26px">نسبة البوستات الاقتصادية كل 3 شهور</h3>
     <div class="qchart" id="qchart" role="img"
-      aria-label="نسبة البوستات الاقتصادية بالربع، وعدد بوستات كل ربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113 بوست، 2025-Q3 ‏13.3% من 60 بوست، 2025-Q4 ‏7.7% من 26 بوست، 2026-Q1 ‏13.4% من 67 بوست، 2026-Q2 ‏12.2% من 90 بوست، 2026-Q3 ‏14.5% من 145 بوست، 2026-Q4 ‏6.2% من 48 بوست."></div>
-    <details class="disclose"><summary>جدول الأرباع بالتفصيل</summary><div class="qtable" id="qtable"></div></details>
+      aria-label="نسبة البوستات الاقتصادية كل 3 شهور، وعدد بوستات كل فترة: يناير–مارس 2025 ‏12.5% من 72 بوست، أبريل–يونيو 2025 ‏10.6% من 113 بوست، يوليو–سبتمبر 2025 ‏13.3% من 60 بوست، أكتوبر–ديسمبر 2025 ‏7.7% من 26 بوست، يناير–مارس 2026 ‏13.4% من 67 بوست، أبريل–يونيو 2026 ‏12.2% من 90 بوست، يوليو–سبتمبر 2026 ‏14.5% من 145 بوست، أكتوبر–ديسمبر 2026 ‏6.2% من 48 بوست."></div>
+    <details class="disclose"><summary>جدول الشهور بالتفصيل</summary><div class="qtable" id="qtable"></div></details>
   </div>
 
   <div class="card">
@@ -1717,7 +1725,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة مكتوبة جنبها</b> بعددها ومقامها في مكانها.</span></summary>
     <div class="note-body"><p>نسب البوستات مقامها <span class="num">621</span> بوست متصنف
     (كل اللي اتجمع متصنف)، ونسب الكومنتات مقامها <span class="num">1,967</span> كومنت،
-    ونسبة كل ربع مقامها بوستات الربع نفسه.</p></div></details>
+    ونسبة كل فترة <span class="num">3</span> شهور مقامها بوستات الفترة نفسها.</p></div></details>
   </div>
   <div class="method">
     <details class="m"><summary><h3>المصدر والعينة</h3></summary>
@@ -1743,14 +1751,14 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       أعمى — والأرقام كاملة في «نتائج عينة التحقق كاملة» فوق. عشان كده مشاعر الشركات مش معروضة
       أصلًا، وباقي النسب تقريبية على قد دقة كل تصنيف.
       الردود على الكومنتات مش متاحة، والكومنتات أغلبها قصير.</p>
-      <p>ونسبة الاقتصاد في كل ربع بتتحسب من بوستات الربع نفسه، ومجموع بوستات الأرباع
-      <span class="num">621</span>. الأرباع اللي بوستاتها أقل من <span class="num">100</span>
-      أرقامها أضعف وتتقري بحذر ومش دليل على اتجاه، والربعين اللي عدوا
-      <span class="num">100</span> بوست — <span class="num">10.6%</span> في 2025-Q2
-      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3
+      <p>ونسبة الاقتصاد في كل <span class="num">3</span> شهور بتتحسب من بوستات الـ<span class="num">3</span> شهور نفسهم،
+      ومجموع بوستات الفترات كلها <span class="num">621</span>. الفترات اللي بوستاتها أقل من <span class="num">100</span>
+      أرقامها أضعف وتتقري بحذر ومش دليل على اتجاه، والفترتين اللي عدوا
+      <span class="num">100</span> بوست — <span class="num">10.6%</span> في أبريل–يونيو <span class="num">2025</span>
+      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في يوليو–سبتمبر <span class="num">2026</span>
       (<span class="num">21 ÷ 145</span>) — الفرق بينهم <span class="num">+3.9</span> نقطة،
       وهو في حجم تذبذب عينة بالحجم ده وفوقه خطأ تصنيف الاقتصاد نفسه، فمش دليل اتجاه لوحده
-      ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع أكبر أكتر وتصنيف أدق.</p></details>
+      ومش هنبني عليه حكم لحد ما يبقى عندنا فترات بوستاتها أكتر وتصنيف أدق.</p></details>
     <details class="m"><summary><h3>الاستقلالية والتغطية</h3></summary>
       <p>مش بنعرف مين كتب إيه، فعدد البوستات المختلفة هو البديل عن «تجارب مستقلة» — وممكن يبالغ
       لو نفس الشخص كتب كذا مرة. ونسبة اللي شفناه من كل بوستات الجروب <b>مش معروفة</b> ومش بنخمنها.
@@ -2380,25 +2388,27 @@ renderCompare();
 
 renderEmptyInitial();
 
-/* economic quarters */
+/* economic posts every 3 months */
 var quarters=[
- {q:"2025-Q1",posts:72,comments:378,econ:9,pct:12.5,detail:"تسريح 2 · هجرة/ريموت دولار 3 · فريلانس 2 · عملة 2"},
- {q:"2025-Q2",posts:113,comments:502,econ:12,pct:10.6,detail:"تسريح 6 · هجرة/ريموت دولار 4 · فريلانس 2 · عملة 1"},
- {q:"2025-Q3",posts:60,comments:107,econ:8,pct:13.3,detail:"تسريح 3 · هجرة/ريموت دولار 3 · فريلانس 1 · عملة 1"},
- {q:"2025-Q4",posts:26,comments:90,econ:2,pct:7.7,detail:"تسريح 1 · هجرة/ريموت دولار 1"},
- {q:"2026-Q1",posts:67,comments:191,econ:9,pct:13.4,detail:"تسريح 5 · عملة 3 · هجرة/ريموت دولار 2 · فريلانس 1"},
- {q:"2026-Q2",posts:90,comments:219,econ:11,pct:12.2,detail:"تسريح 7 · هجرة/ريموت دولار 2 · فريلانس 2 · غلاء 1"},
- {q:"2026-Q3",posts:145,comments:334,econ:21,pct:14.5,detail:"هجرة/ريموت دولار 8 · تسريح 7 · فريلانس 5 · عملة 3"},
- {q:"2026-Q4",posts:48,comments:146,econ:3,pct:6.2,detail:"تسريح 3"}
+ {m1:"يناير",m2:"مارس",year:"2025",posts:72,comments:378,econ:9,pct:12.5,detail:"تسريح 2 · هجرة/ريموت دولار 3 · فريلانس 2 · عملة 2"},
+ {m1:"أبريل",m2:"يونيو",year:"2025",posts:113,comments:502,econ:12,pct:10.6,detail:"تسريح 6 · هجرة/ريموت دولار 4 · فريلانس 2 · عملة 1"},
+ {m1:"يوليو",m2:"سبتمبر",year:"2025",posts:60,comments:107,econ:8,pct:13.3,detail:"تسريح 3 · هجرة/ريموت دولار 3 · فريلانس 1 · عملة 1"},
+ {m1:"أكتوبر",m2:"ديسمبر",year:"2025",posts:26,comments:90,econ:2,pct:7.7,detail:"تسريح 1 · هجرة/ريموت دولار 1"},
+ {m1:"يناير",m2:"مارس",year:"2026",posts:67,comments:191,econ:9,pct:13.4,detail:"تسريح 5 · عملة 3 · هجرة/ريموت دولار 2 · فريلانس 1"},
+ {m1:"أبريل",m2:"يونيو",year:"2026",posts:90,comments:219,econ:11,pct:12.2,detail:"تسريح 7 · هجرة/ريموت دولار 2 · فريلانس 2 · غلاء 1"},
+ {m1:"يوليو",m2:"سبتمبر",year:"2026",posts:145,comments:334,econ:21,pct:14.5,detail:"هجرة/ريموت دولار 8 · تسريح 7 · فريلانس 5 · عملة 3"},
+ {m1:"أكتوبر",m2:"ديسمبر",year:"2026",posts:48,comments:146,econ:3,pct:6.2,detail:"تسريح 3"}
 ];
 var maxPct=15;
 document.getElementById("qchart").innerHTML=quarters.map(function(x){
   return '<div class="qcol"><span class="pct num">'+x.pct+'%</span>'+
     '<div class="bar" style="height:'+Math.round(x.pct/maxPct*150)+'px"></div>'+
-    '<span class="ql num">'+x.q+'</span><span class="qn"><span class="num">'+x.posts+'</span> بوست</span></div>';
+    '<span class="ql"><span class="qm">'+x.m1+'–</span><span class="qm">'+x.m2+'</span>'+
+    '<span class="qy num">'+x.year+'</span></span>'+
+    '<span class="qn"><span class="num">'+x.posts+'</span> بوست</span></div>';
 }).join("");
 document.getElementById("qtable").innerHTML=quarters.map(function(x){
-  return '<div class="qrow"><span class="q num">'+x.q+'</span>'+
+  return '<div class="qrow"><span class="q">'+x.m1+'–'+x.m2+' <span class="num">'+x.year+'</span></span>'+
     '<span class="d"><b class="num">'+x.posts+'</b> بوست · <span class="num">'+x.comments+'</span> كومنت · '+
     '<b class="num">'+x.econ+'</b> بوست اقتصادي (<span class="num">'+x.pct+'%</span>) — '+x.detail+'</span></div>';
 }).join("");
