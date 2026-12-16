@@ -1429,6 +1429,24 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 /* company report: details always visible, no toggle */
 .report-details{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
 .report-details>h3{font-size:24px;margin-bottom:10px}
+
+/* simple quarter chart: one bar color, the % above each bar and the
+   quarter's post count under its label — the count wraps under the
+   number on narrow phones instead of squeezing the columns */
+.qcol .qn{direction:rtl;white-space:normal;text-align:center;line-height:1.35;max-width:100%}
+.qchart{height:auto;border-bottom:0;position:relative}
+.qchart::after{content:"";position:absolute;inset-inline:0;bottom:53px;
+  border-top:2px solid var(--ink-soft);pointer-events:none}
+.qrow{grid-template-columns:92px minmax(0,1fr)}
+@media(max-width:640px){
+  .qrow{grid-template-columns:minmax(0,1fr)}
+  .qrow .d{grid-column:auto}
+}
+@media(max-width:560px){
+  .qchart::after{bottom:69px}
+  .qcol .qn{font-size:11px}
+  .qcol .qn .num{display:block}
+}
 </style>
 </head>
 <body id="top">
@@ -1580,25 +1598,10 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح. وبدقة التصنيف المحدودة النسبة دي ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p>
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة النسبة:</b> <span class="num">75 ÷ 621</span> بوست متصنف.</span></summary>
     <div class="note-body"><p>كل البوستات اللي اتجمعت (<span class="num">621</span>) متصنفة، وهي مقام النسبة.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-    <details class="warn note acc"><summary><span class="lead"><b>نقطتين مش ترند</b> — فرق <span class="num">+3.9</span> نقطة بين ربعين كافيين مش دليل اتجاه.</span></summary>
-    <div class="note-body"><p>ملحوظة بحذر: الربعين الكافيين بس كانوا <span class="num">10.6%</span> في 2025-Q2
-      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3 (<span class="num">21 ÷ 145</span>)،
-      فرق <span class="num">+3.9</span> نقطة. أي خط بين ربعين شكله اتجاه وهو مش دليل،
-      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-
     <h3 style="margin-top:26px">نسبة البوستات الاقتصادية من كل بوستات الربع</h3>
-    <details class="note plain acc" style="margin-top:10px;margin-bottom:14px"><summary><span class="lead"><b>الترند للأرباع الكافية بس</b> (<span class="num">100</span>+ بوست) — الباقي أرقام رقيقة تتقري بحذر.</span></summary>
-    <div class="note-body"><p>الترند بيترسم بس للأرباع اللي فيها <span class="num">100</span> بوست أو أكتر — ودول ربعين بس لحد دلوقتي.
-    باقي الأرباع أرقام خام «رقيقة»، تتقري بحذر ومش دليل على اتجاه. حجم عينة كل ربع مكتوب تحته.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
     <div class="qchart" id="qchart" role="img"
-      aria-label="نسبة البوستات الاقتصادية بالربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113، 2025-Q3 ‏13.3% من 60، 2025-Q4 ‏7.7% من 26، 2026-Q1 ‏13.4% من 67، 2026-Q2 ‏12.2% من 90، 2026-Q3 ‏14.5% من 145، 2026-Q4 ‏6.2% من 48. الأرباع أقل من 100 بوست رقيقة ومخططة."></div>
-    <div class="legend">
-      <span><i class="solid"></i>ربع كافي للترند (100+ بوست)</span>
-      <span><i class="hatch"></i>ربع رقيق (أقل من 100) — رقم خام بس</span>
-    </div>
-    <details class="note plain acc"><summary><span class="lead"><b>قاعدة نسبة كل ربع:</b> بوستاته الاقتصادية ÷ كل بوستات الربع نفسه.</span></summary>
-    <div class="note-body"><p>n مكتوب تحت كل عمود، ومجموع بوستات الأرباع <span class="num">621</span> وهو نفس قاعدة نسب البوستات.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-    <details class="disclose"><summary>جدول الأرباع بالتفصيل — عدد البوستات وحجم العينة لكل ربع</summary><div class="qtable" id="qtable"></div></details>
+      aria-label="نسبة البوستات الاقتصادية بالربع، وعدد بوستات كل ربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113 بوست، 2025-Q3 ‏13.3% من 60 بوست، 2025-Q4 ‏7.7% من 26 بوست، 2026-Q1 ‏13.4% من 67 بوست، 2026-Q2 ‏12.2% من 90 بوست، 2026-Q3 ‏14.5% من 145 بوست، 2026-Q4 ‏6.2% من 48 بوست."></div>
+    <details class="disclose"><summary>جدول الأرباع بالتفصيل</summary><div class="qtable" id="qtable"></div></details>
   </div>
 
   <div class="card">
@@ -1727,7 +1730,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       اسم الجروب نفسه بيجذب الكلام السلبي، وأغلب البوستات أسئلة. عشان كده مفيش margin of error —
       بيبقى كذب إحصائي في عينة زي دي — وبداله شارات ثقة حسب حجم العينة.</p></details>
     <details class="m"><summary><h3>شارات الثقة وعتبات النشر</h3></summary>
-      <p>الشارة بتتحسب من التجارب المستقلة المؤكدة: <b>ضعيفة</b> أقل من 10، <b>متوسطة</b> من 10 لـ29، <b>قوية</b> من 30 وطالع. ولأن المؤكد لسه مش محسوب، كل الشركات دلوقتي «غير كافية للاتجاه» مهما كان عدد مرات ذكرها، واللي ذكرها أقل من <span class="num">5</span> مرات بتاخد بادج «بيانات ضعيفة — مش كفاية لحكم» على عدد الذكر بس — وده مش سكور ولا تقييم.
+      <p>الشارة بتتحسب من التجارب المستقلة المؤكدة: <b>ضعيفة</b> أقل من 10، <b>متوسطة</b> من 10 لـ29، <b>قوية</b> من 30 وطالع. ولأن المؤكد لسه مش محسوب، مفيش اتجاه أو سكور لأي شركة دلوقتي مهما كان عدد مرات ذكرها، واللي ذكرها أقل من <span class="num">5</span> مرات بتاخد بادج «بيانات ضعيفة — مش كفاية لحكم» على عدد الذكر بس — وده مش سكور ولا تقييم.
       الشارة بتقول «الكلام ده مبني على قد إيه»، مش «الشركة دي حلوة ولا وحشة».</p>
       <p>والعتبات كلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر: <b>اتجاه عام</b> من
       <span class="num">10</span> تجارب، <b>مقارنة عادلة</b> من <span class="num">30</span> لكل شركة،
@@ -1739,7 +1742,15 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       <p>المواضيع والمشاعر متصنفة بقواعد كلمات عربي وإنجليزي، ودقة كل تصنيف اتقاست بتصنيف يدوي
       أعمى — والأرقام كاملة في «نتائج عينة التحقق كاملة» فوق. عشان كده مشاعر الشركات مش معروضة
       أصلًا، وباقي النسب تقريبية على قد دقة كل تصنيف.
-      الردود على الكومنتات مش متاحة، والكومنتات أغلبها قصير.</p></details>
+      الردود على الكومنتات مش متاحة، والكومنتات أغلبها قصير.</p>
+      <p>ونسبة الاقتصاد في كل ربع بتتحسب من بوستات الربع نفسه، ومجموع بوستات الأرباع
+      <span class="num">621</span>. الأرباع اللي بوستاتها أقل من <span class="num">100</span>
+      أرقامها أضعف وتتقري بحذر ومش دليل على اتجاه، والربعين اللي عدوا
+      <span class="num">100</span> بوست — <span class="num">10.6%</span> في 2025-Q2
+      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3
+      (<span class="num">21 ÷ 145</span>) — الفرق بينهم <span class="num">+3.9</span> نقطة،
+      وهو في حجم تذبذب عينة بالحجم ده وفوقه خطأ تصنيف الاقتصاد نفسه، فمش دليل اتجاه لوحده
+      ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع أكبر أكتر وتصنيف أدق.</p></details>
     <details class="m"><summary><h3>الاستقلالية والتغطية</h3></summary>
       <p>مش بنعرف مين كتب إيه، فعدد البوستات المختلفة هو البديل عن «تجارب مستقلة» — وممكن يبالغ
       لو نفس الشخص كتب كذا مرة. ونسبة اللي شفناه من كل بوستات الجروب <b>مش معروفة</b> ومش بنخمنها.
@@ -1747,8 +1758,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <details class="m"><summary><h3>حالة السحب</h3></summary>
       <p>سحب البوستات القديمة <b>وصل لآخره</b>، والسحب <b>شغال باستمرار</b>
       عشان يجيب الجديد أول بأول. فالأرقام اللي في الصفحة عينة <b>بتتحدث ومش نهائية</b>:
-      لحد آخر تحديث <b class="num">621</b> بوست و<b class="num">1,967</b> كومنت،
-      والترند الاقتصادي ما بيترسمش غير للأرباع اللي عدت 100 بوست.</p></details>
+      لحد آخر تحديث <b class="num">621</b> بوست و<b class="num">1,967</b> كومنت.</p></details>
   </div>
 </section>
 
@@ -1790,29 +1800,29 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 
 <script>
 var companies = [
- {name:"Wuzzuf", posts:13, comments:76, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Wuzzuf", posts:13, comments:76, conf:"weak",
   note:"دي منصة توظيف، فأغلب الذكر عن استخدام المنصة مش تجربة شغل جواها.",
   dims:{compensation:6,workLifeBalance:4,growth:4,environment:1,management:1},
   recency:{last6m:4,"6to12m":6,older:3}},
- {name:"Google", posts:12, comments:26, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Google", posts:12, comments:26, conf:"weak",
   note:"الذكر أغلبه أسئلة وكلام عام على الأرجح، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
   dims:{management:1,growth:1},
   recency:{last6m:6,"6to12m":4,older:1}},
- {name:"VOIS", posts:9, comments:35, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"VOIS", posts:9, comments:35, conf:"weak",
   note:"من أكتر الشركات ذكرًا في العينة حسب التصنيف، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
   dims:{compensation:2,workLifeBalance:1},
   recency:{last6m:2,"6to12m":5,older:2}},
- {name:"Talabat", posts:7, comments:8, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Talabat", posts:7, comments:8, conf:"weak",
   note:"كومنتات قليلة جدًا، فالصورة ناقصة مهما بدت واضحة.",
   dims:{growth:1},
   recency:{last6m:3,"6to12m":3,older:1}},
- {name:"Vodafone", posts:6, comments:20, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Vodafone", posts:6, comments:20, conf:"weak",
   note:"مفيش أبعاد فرعية ظهرت في الكومنتات لحد دلوقتي.",
   dims:{},
   recency:{last6m:1,"6to12m":2,older:3}},
- {name:"Etisalat", posts:6, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Etisalat", posts:6, conf:"weak",
   note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات») — وتفصيلة الكومنتات والأبعاد مش متاحة هنا."},
- {name:"Noon", posts:5, comments:22, conf:"weak", confLabel:"غير كافية للاتجاه",
+ {name:"Noon", posts:5, comments:22, conf:"weak",
   note:"5 مرات ذكر بس في العينة.",
   dims:{compensation:2,workLifeBalance:1},
   recency:{last6m:2,"6to12m":2,older:1}},
@@ -1978,7 +1988,7 @@ function displayNameHtml(c){
    no comments/dimensions/recency breakdown is published for them */
 function mentionText(n){return n===1?"مرة واحدة":n===2?"مرتين":n+" مرات"}
 function isWeak(c){return c.posts<5}
-function badgeLabel(c){return isWeak(c)?"بيانات ضعيفة — مش كفاية لحكم":(c.confLabel||"غير كافية للاتجاه")}
+function badgeLabel(c){return isWeak(c)?"بيانات ضعيفة — مش كفاية لحكم":""}
 companies.forEach(function(c){
   if(!c.conf)c.conf="weak";
   if(c.comments===undefined)c.comments=null;
@@ -2191,7 +2201,7 @@ function showSuggest(){
   suggest.innerHTML=currentMatches.map(function(c,i){
     return '<div role="option" aria-selected="false" id="suggest-'+i+'" data-name="'+esc(c.name)+'">'+
       displayNameHtml(c)+
-      '<span class="hint"><span class="num">'+c.posts+'</span> بوست · '+badgeLabel(c)+'</span></div>';
+      '<span class="hint"><span class="num">'+c.posts+'</span> بوست'+(badgeLabel(c)?' · '+badgeLabel(c):'')+'</span></div>';
   }).join("");
   suggest.className="suggest open";input.setAttribute("aria-expanded","true");
   Array.prototype.forEach.call(suggest.children,function(el){
@@ -2280,7 +2290,7 @@ companies.forEach(function(c){
   card.setAttribute("data-company",c.name);card.setAttribute("aria-pressed","false");
   card.setAttribute("aria-label","شوف تقرير "+displayName(c));
   card.innerHTML='<span class="name">'+displayNameHtml(c)+
-    '<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></span>'+
+    (badgeLabel(c)?'<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span>':'')+'</span>'+
     (isWeak(c)
       ? '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> '+
         (c.posts<=2?'مرة ذكر':'مرات ذكر')+' في العينة</span>'
@@ -2372,26 +2382,25 @@ renderEmptyInitial();
 
 /* economic quarters */
 var quarters=[
- {q:"2025-Q1",posts:72,comments:378,econ:9,pct:12.5,thin:true,detail:"تسريح 2 · هجرة/ريموت دولار 3 · فريلانس 2 · عملة 2"},
- {q:"2025-Q2",posts:113,comments:502,econ:12,pct:10.6,thin:false,detail:"تسريح 6 · هجرة/ريموت دولار 4 · فريلانس 2 · عملة 1"},
- {q:"2025-Q3",posts:60,comments:107,econ:8,pct:13.3,thin:true,detail:"تسريح 3 · هجرة/ريموت دولار 3 · فريلانس 1 · عملة 1"},
- {q:"2025-Q4",posts:26,comments:90,econ:2,pct:7.7,thin:true,detail:"تسريح 1 · هجرة/ريموت دولار 1"},
- {q:"2026-Q1",posts:67,comments:191,econ:9,pct:13.4,thin:true,detail:"تسريح 5 · عملة 3 · هجرة/ريموت دولار 2 · فريلانس 1"},
- {q:"2026-Q2",posts:90,comments:219,econ:11,pct:12.2,thin:true,detail:"تسريح 7 · هجرة/ريموت دولار 2 · فريلانس 2 · غلاء 1"},
- {q:"2026-Q3",posts:145,comments:334,econ:21,pct:14.5,thin:false,detail:"هجرة/ريموت دولار 8 · تسريح 7 · فريلانس 5 · عملة 3"},
- {q:"2026-Q4",posts:48,comments:146,econ:3,pct:6.2,thin:true,detail:"تسريح 3"}
+ {q:"2025-Q1",posts:72,comments:378,econ:9,pct:12.5,detail:"تسريح 2 · هجرة/ريموت دولار 3 · فريلانس 2 · عملة 2"},
+ {q:"2025-Q2",posts:113,comments:502,econ:12,pct:10.6,detail:"تسريح 6 · هجرة/ريموت دولار 4 · فريلانس 2 · عملة 1"},
+ {q:"2025-Q3",posts:60,comments:107,econ:8,pct:13.3,detail:"تسريح 3 · هجرة/ريموت دولار 3 · فريلانس 1 · عملة 1"},
+ {q:"2025-Q4",posts:26,comments:90,econ:2,pct:7.7,detail:"تسريح 1 · هجرة/ريموت دولار 1"},
+ {q:"2026-Q1",posts:67,comments:191,econ:9,pct:13.4,detail:"تسريح 5 · عملة 3 · هجرة/ريموت دولار 2 · فريلانس 1"},
+ {q:"2026-Q2",posts:90,comments:219,econ:11,pct:12.2,detail:"تسريح 7 · هجرة/ريموت دولار 2 · فريلانس 2 · غلاء 1"},
+ {q:"2026-Q3",posts:145,comments:334,econ:21,pct:14.5,detail:"هجرة/ريموت دولار 8 · تسريح 7 · فريلانس 5 · عملة 3"},
+ {q:"2026-Q4",posts:48,comments:146,econ:3,pct:6.2,detail:"تسريح 3"}
 ];
 var maxPct=15;
 document.getElementById("qchart").innerHTML=quarters.map(function(x){
-  return '<div class="qcol'+(x.thin?" thin":"")+'"><span class="pct num">'+x.pct+'%</span>'+
+  return '<div class="qcol"><span class="pct num">'+x.pct+'%</span>'+
     '<div class="bar" style="height:'+Math.round(x.pct/maxPct*150)+'px"></div>'+
-    '<span class="ql num">'+x.q+'</span><span class="qn num">n='+x.posts+'</span></div>';
+    '<span class="ql num">'+x.q+'</span><span class="qn"><span class="num">'+x.posts+'</span> بوست</span></div>';
 }).join("");
 document.getElementById("qtable").innerHTML=quarters.map(function(x){
   return '<div class="qrow"><span class="q num">'+x.q+'</span>'+
-    '<span class="d"><b class="num">'+x.posts+'</b> بوست (n) · <span class="num">'+x.comments+'</span> كومنت · '+
-    '<b class="num">'+x.econ+'</b> بوست اقتصادي (<span class="num">'+x.pct+'%</span>) — '+x.detail+'</span>'+
-    '<span class="tag '+(x.thin?"thin":"ok")+'">'+(x.thin?"رقيق":"كافي للترند")+'</span></div>';
+    '<span class="d"><b class="num">'+x.posts+'</b> بوست · <span class="num">'+x.comments+'</span> كومنت · '+
+    '<b class="num">'+x.econ+'</b> بوست اقتصادي (<span class="num">'+x.pct+'%</span>) — '+x.detail+'</span></div>';
 }).join("");
 
 /* bars: count + % of base n */
