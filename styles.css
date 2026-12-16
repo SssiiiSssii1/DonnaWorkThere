@@ -24,11 +24,11 @@
 
    Palette: warm paper ground, warm-white cards, deep green accent, with
    amber = warning, red = error, blue = info. Every text pair is >= 4.5:1
-   and every control/chart pair >= 3:1 (WCAG 2.1 AA). The site is light
-   only on purpose: there is no dark theme.
+   and every control/chart pair >= 3:1 (WCAG 2.1 AA). The default palette is light;
+   a system dark theme is supported with semantic tokens.
    ============================================================================ */
 :root{
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #F7F5F0; /* page ground */
   --surface: #FFFEFA; /* cards */
   --surface2: #F1EEE5; /* inset panels, tracks */
@@ -37,6 +37,10 @@
   --ink-soft: #33424F; /* secondary text */
   --muted: #52606D; /* tertiary text */
   --line: #E3DED2; /* hairline borders */
+  --blue-line: #B9CBD8; /* info borders */
+  --teal-line: #A9CDBD; /* positive borders */
+  --decorative-border: rgba(82,96,109,.35); /* low-emphasis ornament */
+  --meta-border: rgba(255,255,255,.28); /* metadata chip edge */
   --primary: #0B6B4F; /* the one accent: actions, links */
   --primary-hover: #08573F; /* action hover */
   --on-primary: #FFFFFF; /* text on primary */
@@ -60,7 +64,10 @@
   --rule: #1F2933; /* strong rules */
   --control-line: #7C8791; /* control borders */
   --nav-bg: #FFFEFA; /* nav surface */
+  --meta-bg: #0B6B4F; /* metadata strip */
+  --meta-chip-bg: #08573F; /* metadata chip */
   --meta-ink: #E8EDEA; /* text on meta strip */
+  --meta-strong: #FFFFFF; /* strong metadata text */
   --selection: #CFE6DA; /* text selection */
   --tape: rgba(216,199,160,.55); /* hero tape doodle */
   --hatch-a: #9A8F74; /* hatched bar, dark stripe */
@@ -852,6 +859,7 @@ footer .wrap{
 }
 
 .searchrow input:focus-visible{
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -3163,13 +3171,13 @@ a{
 }
 
 .meta{
-  background: var(--primary);
+  background: var(--meta-bg);
   color: var(--meta-ink);
   border-bottom: 0;
 }
 
 .meta b{
-  color: #FFFFFF;
+  color: var(--meta-strong);
 }
 
 .brand{
@@ -3252,7 +3260,7 @@ a{
 
 .searchbox::before,
 .report::before{
-  border-inline: 1px dashed rgba(82,96,109,.35);
+  border-inline: 1px dashed var(--decorative-border);
 }
 
 .cmp-table{
@@ -3369,7 +3377,7 @@ details.warn.note{
 .badge.med{
   background: var(--blue-soft);
   color: var(--navy);
-  border-color: #B9CBD8;
+  border-color: var(--blue-line);
 }
 
 .badge.weak,
@@ -3389,7 +3397,7 @@ details.warn.note{
 .delta{
   background: var(--teal-soft);
   color: var(--primary);
-  border-color: #A9CDBD;
+  border-color: var(--teal-line);
 }
 
 .nchip{
@@ -3584,7 +3592,7 @@ footer.site-footer .brand:hover .brand-name{
   grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr);
   gap: 18px 40px;
   background: var(--teal-soft);
-  border: 1px solid #A9CDBD;
+  border: 1px solid var(--teal-line);
   border-radius: 4px;
 }
 
@@ -3594,7 +3602,7 @@ footer.site-footer .brand:hover .brand-name{
 }
 
 .foot-facts2 li+li{
-  border-inline-start: 1px solid #A9CDBD;
+  border-inline-start: 1px solid var(--teal-line);
   padding-inline-start: 40px;
 }
 
@@ -3787,7 +3795,7 @@ mobile: one full-width stack, links in two comfortable columns,
 
   .foot-facts2 li+li{
     border-inline-start: 0;
-    border-top: 1px solid #A9CDBD;
+    border-top: 1px solid var(--teal-line);
     padding-inline-start: 0;
   }
 
@@ -4281,13 +4289,13 @@ details.note.acc.note-spaced{
 .confidence-medium{
   color: var(--navy);
   background: var(--blue-soft);
-  border-color: #B9CBD8;
+  border-color: var(--blue-line);
 }
 
 .confidence-strong{
   color: var(--primary);
   background: var(--teal-soft);
-  border-color: #A9CDBD;
+  border-color: var(--teal-line);
 }
 
 .low-confidence-number{
@@ -4588,8 +4596,8 @@ details.note.acc.note-spaced{
   gap: 2px 6px;
   min-width: 0;
   padding: 7px 10px;
-  background: var(--primary-hover);
-  border: 1px solid rgba(255,255,255,.28);
+  background: var(--meta-chip-bg);
+  border: 1px solid var(--meta-border);
   border-radius: 10px;
   color: var(--meta-ink);
   font-size: 13px;
@@ -4598,11 +4606,11 @@ details.note.acc.note-spaced{
 }
 
 .meta-chip b{
-  color: #FFFFFF;
+  color: var(--meta-strong);
 }
 
 .meta-label{
-  color: #FFFFFF;
+  color: var(--meta-strong);
   font-size: 12px;
   font-weight: 700;
 }
@@ -4628,5 +4636,78 @@ details.note.acc.note-spaced{
 @media (max-width:340px){
   .meta .wrap{
     grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg: #111816;
+    --surface: #1A2420;
+    --surface2: #26322C;
+    --surface-hover: #222E28;
+    --ink: #EEF4F0;
+    --ink-soft: #D0DDD5;
+    --muted: #B4C2B9;
+    --line: #47564D;
+    --blue-line: #506A7C;
+    --teal-line: #456C58;
+    --decorative-border: rgba(180,194,185,.38);
+    --meta-border: rgba(255,255,255,.24);
+    --primary: #71D3AA;
+    --primary-hover: #84DDB6;
+    --on-primary: #10231A;
+    --teal: #71D3AA;
+    --teal-soft: #203A2E;
+    --navy: #A9C9E6;
+    --blue-soft: #283947;
+    --amber: #F4C56D;
+    --amber-soft: #3B311E;
+    --amber-line: #806B42;
+    --red: #FF978A;
+    --red-soft: #402825;
+    --error-line: #87554C;
+    --focus: #FFD17D;
+    --error: #FF978A;
+    --chart: #71D3AA;
+    --chart-pos: #76D9A2;
+    --chart-neg: #FF9283;
+    --chart-neu: #A9BBC4;
+    --track: #38453E;
+    --rule: #E6EEE8;
+    --control-line: #9EAEA4;
+    --nav-bg: #1A2420;
+    --meta-bg: #203B30;
+    --meta-chip-bg: #2B4B3D;
+    --meta-ink: #EAF3EE;
+    --meta-strong: #F4FFF8;
+    --selection: #345A44;
+    --tape: rgba(155,205,177,.35);
+    --hatch-a: #B8AA83;
+    --hatch-b: #504832;
+    --footer-bg: #0D1411;
+    --footer-ink: #DCE7E0;
+    --footer-head: #F4F8F5;
+    --footer-link: #DCE7E0;
+    --footer-hover: #9FE4C3;
+    --footer-line: rgba(220,231,224,.22);
+  }
+
+  .meta{
+    background: var(--meta-bg);
+  }
+
+  .mainnav{
+    box-shadow: 0 4px 16px rgba(0,0,0,.24);
+  }
+
+  .searchbox::before,
+  .report::before{
+    opacity: .7;
+  }
+
+  .meta-chip b,
+  .meta-label{
+    color: var(--meta-strong);
   }
 }

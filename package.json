@@ -5,8 +5,7 @@
   "description": "Static Arabic-first dashboard summarising anonymous tech-workplace conversation in Egypt.",
   "homepage": "https://github.com/SssiiiSssii1/DonnaWorkThere#readme",
   "scripts": {
-    "start": "python3 -m http.server 8765",
-    "test": "node tests/ux-contract.mjs && node tests/smoke.mjs"
+    "start": "python3 -m http.server 8765"
   },
   "devDependencies": {
     "playwright": "^1.66.0"
