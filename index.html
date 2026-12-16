@@ -1234,6 +1234,19 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .company.company-weak{padding:12px}
   .company-weak .name{font-size:19px}
 }
+
+/* company name in Arabic and English, everywhere it appears */
+.names{min-width:0}
+.name-en{color:var(--muted);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:.62em;font-weight:600;overflow-wrap:anywhere}
+.company .name{align-items:flex-start}
+.company .names{display:grid;gap:1px;line-height:1.35}
+.company .name-en{display:block;font-size:15px}
+.company-weak .name-en{font-size:13.5px}
+.chip .name-en,.suggest .name-en{font-size:14px}
+.report-head h2 .name-en{font-size:22px}
+.cmp-table thead th .name-en{display:block;font-size:14px}
+@media(max-width:639px){.report-head h2 .name-en{font-size:18px}}
 </style>
 </head>
 <body id="top">
@@ -1269,14 +1282,14 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
 
   <form class="searchbox" id="company-search" role="search" novalidate>
     <label for="search">ابحث عن شركة</label>
-    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
+    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — اكتب الاسم بالعربي أو بالإنجليزي، زي «فودافون» أو <span dir="ltr">Vodafone</span>، والهمزات والتاء المربوطة مش هتفرق. واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
     تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
     <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
     <div class="searchwrap"><div class="searchrow">
       <input id="search" type="search" autocomplete="off" enterkeyhint="search"
         role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
         aria-describedby="search-hint search-error" aria-invalid="false"
-        placeholder="مثال: VOIS أو Talabat">
+        placeholder="مثال: فودافون أو Vodafone أو طلبات">
       <button id="go" type="submit">شوف التقرير</button>
     </div>
     <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
@@ -1728,6 +1741,81 @@ var companies = [
  {name:"Tech Pioneers Hub", posts:1},
  {name:"Xerox", posts:1}
 ];
+/* every company carries its name in Arabic and English, so search works
+   in both; aliases are the other spellings people actually type */
+var arabicNames={
+ "Wuzzuf":"وظف","Google":"جوجل","VOIS":"فويس","Talabat":"طلبات","Vodafone":"فودافون",
+ "Etisalat":"اتصالات","Noon":"نون","PwC":"بي دبليو سي","NIX":"نيكس","Oracle":"أوراكل",
+ "Microsoft":"مايكروسوفت","CIB":"البنك التجاري الدولي","IBM":"آي بي إم","THIQAH":"ثقة",
+ "Siemens":"سيمنز","Advansys":"أدفانسيس","Banque Misr":"بنك مصر","HP":"إتش بي",
+ "WE":"وي","Instabug":"انستابج","Capgemini":"كابجيميني","Halan":"حالا","SAP":"ساب",
+ "Deloitte":"ديلويت","Paymob":"باي موب","EPL House":"إي بي إل هاوس","Amazon":"أمازون",
+ "Cyshield":"ساي شيلد","ISchool":"آي سكول","Flaketech":"فليك تك","Kony":"كوني",
+ "Egabi FSI":"إيجابي إف إس آي","Digital Hub":"ديجيتال هب","Ericsson":"إريكسون",
+ "SWVL":"سويفل","Teleperformance":"تيلي بيرفورمانس","Fawry":"فوري",
+ "Fixed Solutions":"فيكسد سوليوشنز","Vezeeta":"فيزيتا","Careem":"كريم","Preply":"بريبلي",
+ "Uber":"أوبر","Giza Systems":"جيزة سيستمز","Valeo":"فاليو","Otlob":"اطلب",
+ "QNB":"بنك قطر الوطني","ITS":"آي تي إس","Samsung":"سامسونج","Huawei":"هواوي",
+ "Tqnia":"تقنية","EIM":"إي آي إم","ABG":"إيه بي جي",
+ "Orion Digital Solutions":"أوريون ديجيتال سوليوشنز","Classera":"كلاسيرا",
+ "Grand Minds Technology":"جراند مايندز تكنولوجي","Agility":"أجيليتي","BVS":"بي في إس",
+ "STC Bank":"بنك إس تي سي","Suiiz App":"سويز","Innovation Team":"إنوفيشن تيم",
+ "Tailorline":"تيلورلاين","Route":"روت","EVA Pharma":"إيفا فارما",
+ "EVA Cosmetics":"إيفا كوزمتيكس","Boutiqaat":"بوتيقات","SwiftAct":"سويفت أكت",
+ "Megamind IT Solutions":"ميجا مايند آي تي سوليوشنز","Rasan":"رسن",
+ "Triangle Z":"تراينجل زد","Prime Source":"برايم سورس",
+ "Digital Defense Group":"ديجيتال ديفينس جروب","Bayzat":"بيزات","Flairs Tech":"فليرز تك",
+ "ZAmerican English":"زد أمريكان إنجليش","Innovers":"إنوفرز","Vertex":"فيرتكس",
+ "Appgain.io":"آب جين","Orderking":"أوردر كينج","Tempo":"تيمبو",
+ "Cellula Technologies":"سيلولا تكنولوجيز","Technoraft":"تكنورافت","Itech Pro":"آي تك برو",
+ "Elaraby Group":"مجموعة العربي","Talaat Moustafa":"طلعت مصطفى","NTG Egypt":"إن تي جي مصر",
+ "B-Yond Digital Technologies":"بي يوند ديجيتال تكنولوجيز","A1softech":"إيه ون سوفتك",
+ "Tech Pioneers Hub":"تك بايونيرز هب","Xerox":"زيروكس"
+};
+var searchAliases={
+ "Wuzzuf":["وظف دوت كوم"],"Google":["غوغل"],"VOIS":["فويز"],
+ "Vodafone":["فودافون مصر"],"Etisalat":["اتصالات مصر","إتصالات"],"PwC":["برايس ووترهاوس كوبرز"],
+ "CIB":["سي آي بي"],"WE":["المصرية للاتصالات"],"Instabug":["إنستابج","انستابغ","إنستابغ"],
+ "SAP":["إس إيه بي"],"Paymob":["بايموب"],"Amazon":["امازون مصر"],
+ "Giza Systems":["الجيزة للأنظمة"],"Otlob":["أطلب"],"QNB":["كيو إن بي"],
+ "STC Bank":["إس تي سي بنك"],"Elaraby Group":["العربي جروب","العربي"],
+ "Talaat Moustafa":["مجموعة طلعت مصطفى"],"Appgain.io":["آبجين"]
+};
+companies.forEach(function(c){
+  c.nameAr=arabicNames[c.name]||c.name;
+  c.aliases=searchAliases[c.name]||[];
+});
+/* normalize Arabic spelling so hamza, ta marbuta, diacritics and spacing
+   never block a match: أمازون = امازون, ثقة = ثقه, حالا = حالاً, باي موب = بايموب */
+function normalizeSearch(s){
+  return String(s||"").toLowerCase()
+    .replace(/[ً-ٰٟـ]/g,"")
+    .replace(/[إأآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ء/g,"")
+    .replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ک/g,"ك").replace(/ی/g,"ي")
+    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
+    .replace(/[^a-z0-9؀-ۿ]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function compactSearch(s){return normalizeSearch(s).replace(/ /g,"")}
+function searchTerms(c){return [c.name,c.nameAr].concat(c.aliases||[])}
+function termRank(c,q){
+  var qc=q.replace(/ /g,""), best=-1;
+  searchTerms(c).forEach(function(t,i){
+    var n=normalizeSearch(t), nc=n.replace(/ /g,""), r=-1;
+    if(n===q||nc===qc)r=0;
+    else if(n.indexOf(q)===0||nc.indexOf(qc)===0)r=1;
+    else if(n.indexOf(q)>-1||nc.indexOf(qc)>-1)r=2;
+    /* the two real names outrank aliases at the same match quality,
+       so فودا lands on فودافون, not on an alias that starts with it */
+    if(r>-1)r=r*2+(i>1?1:0);
+    if(r>-1&&(best===-1||r<best))best=r;
+  });
+  return best;
+}
+function displayName(c){return c.nameAr+" · "+c.name}
+function displayNameHtml(c){
+  return '<span class="names"><bdi>'+esc(c.nameAr)+'</bdi> <span class="name-en" dir="ltr">'+esc(c.name)+'</span></span>';
+}
 /* companies under 5 mentions carry only their mention count here:
    no comments/dimensions/recency breakdown is published for them */
 function mentionText(n){return n===1?"مرة واحدة":n===2?"مرتين":n+" مرات"}
@@ -1775,7 +1863,7 @@ function markSelected(){
 function recoveryButtons(){
   return '<div class="empty-actions"><span style="align-self:center;color:var(--muted)">جرّب واحدة من الأكتر ذكرًا:</span>'+
     companies.filter(function(c){return !isWeak(c)}).map(function(c){
-      return '<button type="button" class="chip" data-recover="'+esc(c.name)+'"><span dir="ltr">'+esc(c.name)+'</span></button>';
+      return '<button type="button" class="chip" data-recover="'+esc(c.name)+'">'+displayNameHtml(c)+'</button>';
     }).join("")+'</div>';
 }
 function bindRecovery(){
@@ -1790,7 +1878,7 @@ function renderEmptyInitial(){
   selectedName="";markSelected();
   reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">تقرير الشركة هيظهر هنا</h2>'+
     '<span class="badge med">لسه ما اخترتش</span></div>'+
-    '<div class="summary3"><p>اكتب اسم الشركة فوق — البحث بيغطي الـ89 شركة كلهم — أو اختار واحدة من الأكتر ذكرًا.</p>'+
+    '<div class="summary3"><p>اكتب اسم الشركة فوق بالعربي أو بالإنجليزي — البحث بيغطي الـ89 شركة كلهم — أو اختار واحدة من الأكتر ذكرًا.</p>'+
     '<p>التقرير هيقولك اتذكرت كام مرة، واللي أقل من 5 مرات ذكر هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، وليه لسه مفيش اتجاه أو سكور أو ترتيب لأي شركة.</p></div>'+
     recoveryButtons();
   bindRecovery();
@@ -1816,7 +1904,7 @@ function renderReport(c){
   var verdict=weak
     ? "مفيش اتجاه ولا مقارنة جودة ولا ترتيب ولا سكور على الرقم ده — هو بيقول «اتذكرت» بس."
     : "لسه من غير اتجاه ولا مقارنة ولا ترتيب: عدد التجارب المستقلة المؤكدة مش محسوب بعد، والذكر لوحده مش تجربة شغل.";
-  var mentionLine='<b>'+esc(c.name)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
+  var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
     (c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
     ' في العينة — وعدد الذكر تقريبي (precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس).'+
     (c.comments===null?' المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر.':'');
@@ -1837,7 +1925,7 @@ function renderReport(c){
         : '<p class="empty-note" style="margin-top:10px">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل، فمفيش اتجاه ولا سكور على الرقم ده.</p>')+
       '<p class="empty-note" style="margin-top:8px"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></details>';
   reportEl.innerHTML=
-   '<div class="report-head"><h2 id="report-title" tabindex="-1" dir="ltr">'+esc(c.name)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
+   '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
    '<div class="summary3"><p>'+mentionLine+'</p>'+
    '<p>'+esc(c.note)+'</p><p>'+verdict+'</p></div>'+
    '<div class="bigstats">'+
@@ -1856,7 +1944,7 @@ function renderReport(c){
 function renderLoading(name){
   reportEl.setAttribute("aria-busy","true");
   goBtn.disabled=true;goBtn.textContent="بنجهز التقرير…";
-  setStatus('<span class="spinner" aria-hidden="true"></span> بنجهز تقرير <b dir="ltr">'+esc(name)+'</b>…');
+  setStatus('<span class="spinner" aria-hidden="true"></span> بنجهز تقرير <b><bdi>'+esc(name)+'</bdi></b>…');
   reportEl.innerHTML='<h2 id="report-title" class="sr-only">بنجهز التقرير</h2>'+
     '<div class="skeleton" aria-hidden="true"><div class="sk big"></div><div class="sk"></div>'+
     '<div class="sk mid"></div><div class="sk"></div></div>';
@@ -1869,12 +1957,12 @@ function runSearch(c, moveFocus){
   var q=input.value.trim();
   closeSuggest();setError("");
   if(loadTimer)clearTimeout(loadTimer);
-  renderLoading(c?c.name:q);
+  renderLoading(c?displayName(c):q);
   loadTimer=setTimeout(function(){
     finishLoading();
     if(c){
       renderReport(c);
-      setStatus('✓ ده تقرير <b dir="ltr">'+esc(c.name)+'</b> — اتذكرت في <span class="num">'+c.posts+
+      setStatus('✓ ده تقرير <b>'+displayNameHtml(c)+'</b> — اتذكرت في <span class="num">'+c.posts+
         '</span> بوست'+(c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
         '، و'+badgeLabel(c)+'.');
     }else{
@@ -1891,9 +1979,18 @@ function runSearch(c, moveFocus){
   },320);
 }
 function findCompany(q){
-  q=q.trim().toLowerCase(); if(!q) return null;
-  for(var i=0;i<companies.length;i++) if(companies[i].name.toLowerCase()===q) return companies[i];
-  for(var j=0;j<companies.length;j++) if(companies[j].name.toLowerCase().indexOf(q)===0) return companies[j];
+  q=normalizeSearch(q); if(!q) return null;
+  var ranked=companies.map(function(c,i){return {c:c,i:i,r:termRank(c,q)}})
+    .filter(function(x){return x.r>-1})
+    .sort(function(a,b){return a.r-b.r||a.i-b.i});
+  if(!ranked.length) return null;
+  /* an exact or prefix match wins outright; a lone substring match is
+     unambiguous too, but several substring matches need the suggestions */
+  if(ranked[0].r<4||ranked.length===1) return ranked[0].c;
+  return null;
+}
+function selectedCompany(){
+  for(var i=0;i<companies.length;i++) if(companies[i].name===selectedName) return companies[i];
   return null;
 }
 function closeSuggest(){
@@ -1912,8 +2009,12 @@ function paintActive(){
   }else input.removeAttribute("aria-activedescendant");
 }
 function showSuggest(){
-  var q=input.value.trim().toLowerCase();
-  currentMatches=companies.filter(function(c){return !q||c.name.toLowerCase().indexOf(q)>-1});
+  var q=normalizeSearch(input.value);
+  currentMatches=!q?companies.slice():companies
+    .map(function(c,i){return {c:c,i:i,r:termRank(c,q)}})
+    .filter(function(x){return x.r>-1})
+    .sort(function(a,b){return a.r-b.r||a.i-b.i})
+    .map(function(x){return x.c});
   activeIndex=-1;
   if(!currentMatches.length){
     suggest.innerHTML='<div role="option" aria-selected="false" aria-disabled="true" id="suggest-none">'+
@@ -1922,7 +2023,7 @@ function showSuggest(){
   }
   suggest.innerHTML=currentMatches.map(function(c,i){
     return '<div role="option" aria-selected="false" id="suggest-'+i+'" data-name="'+esc(c.name)+'">'+
-      '<span dir="ltr">'+esc(c.name)+'</span>'+
+      displayNameHtml(c)+
       '<span class="hint"><span class="num">'+c.posts+'</span> بوست · '+badgeLabel(c)+'</span></div>';
   }).join("");
   suggest.className="suggest open";input.setAttribute("aria-expanded","true");
@@ -1938,11 +2039,12 @@ input.addEventListener("input",function(){
   setError("");
   clearBtn.hidden=!input.value.trim()&&!selectedName;
   if(selectedName){
-    var matches=input.value.trim().toLowerCase()===selectedName.toLowerCase();
+    var sel=selectedCompany(), nq=normalizeSearch(input.value);
+    var matches=!!sel&&searchTerms(sel).some(function(term){return normalizeSearch(term)===nq||compactSearch(term)===nq.replace(/ /g,"")});
     Array.prototype.forEach.call(document.querySelectorAll("[data-company]"),function(b){
       b.setAttribute("aria-pressed",matches&&b.getAttribute("data-company")===selectedName?"true":"false");
     });
-    if(!matches)setStatus('التقرير اللي تحت لسه بتاع <b dir="ltr">'+esc(selectedName)+'</b> — عدّلت الاسم، دوس «شوف التقرير» عشان نحدّثه.');
+    if(!matches)setStatus('التقرير اللي تحت لسه بتاع <b>'+(sel?displayNameHtml(sel):esc(selectedName))+'</b> — عدّلت الاسم، دوس «شوف التقرير» عشان نحدّثه.');
   }
   showSuggest();
 });
@@ -1962,7 +2064,8 @@ input.addEventListener("keydown",function(e){
   }else if(e.key==="Escape"){
     if(suggest.className.indexOf("open")>-1){closeSuggest()}
     else if(input.value){input.value="";setError("");clearBtn.hidden=!selectedName;
-      setStatus(selectedName?'اتمسح الاسم — التقرير اللي تحت لسه بتاع <b dir="ltr">'+esc(selectedName)+'</b>.'
+      var sel2=selectedCompany();
+      setStatus(selectedName?'اتمسح الاسم — التقرير اللي تحت لسه بتاع <b>'+(sel2?displayNameHtml(sel2):esc(selectedName))+'</b>.'
                              :"اتمسح الاسم — اكتب اسم شركة أو اختار واحدة من اللي فوق.");}
   }else if(e.key==="Home"&&currentMatches.length){
     e.preventDefault();activeIndex=0;paintActive();
@@ -2000,7 +2103,7 @@ companies.forEach(function(c){
     var chip=document.createElement("button");
     chip.className="chip";chip.type="button";
     chip.setAttribute("data-company",c.name);chip.setAttribute("aria-pressed","false");
-    chip.innerHTML='<span dir="ltr">'+esc(c.name)+'</span>';
+    chip.innerHTML=displayNameHtml(c);
     chip.addEventListener("click",function(){input.value=c.name;runSearch(c,true)});
     chips.appendChild(chip);
   }
@@ -2008,8 +2111,8 @@ companies.forEach(function(c){
   var card=document.createElement("button");
   card.className="company"+(isWeak(c)?" company-weak":"");card.type="button";
   card.setAttribute("data-company",c.name);card.setAttribute("aria-pressed","false");
-  card.setAttribute("aria-label","شوف تقرير "+c.name);
-  card.innerHTML='<span class="name"><span dir="ltr">'+esc(c.name)+'</span>'+
+  card.setAttribute("aria-label","شوف تقرير "+displayName(c));
+  card.innerHTML='<span class="name">'+displayNameHtml(c)+
     '<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></span>'+
     (isWeak(c)
       ? '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> '+
@@ -2026,7 +2129,7 @@ var cmpA=document.getElementById("compare-a"), cmpB=document.getElementById("com
     cmpGo=document.getElementById("compare-go"), cmpResult=document.getElementById("compare-result");
 companies.forEach(function(c){
   [cmpA,cmpB].forEach(function(sel){
-    var o=document.createElement("option");o.value=c.name;o.textContent=c.name;sel.appendChild(o);
+    var o=document.createElement("option");o.value=c.name;o.textContent=displayName(c);sel.appendChild(o);
   });
 });
 cmpA.value=companies[2].name; cmpB.value=companies[3].name;
@@ -2054,11 +2157,11 @@ function renderCompare(){
       a.comments===null?"مش متاحة":'<span class="num">'+(a.dims[k]||0)+'</span>',
       b.comments===null?"مش متاحة":'<span class="num">'+(b.dims[k]||0)+'</span>']);
   });
-  cmpResult.innerHTML='<p class="cmp-status" style="margin-bottom:12px">✓ دي مقارنة <b dir="ltr">'+esc(a.name)+'</b> و<b dir="ltr">'+esc(b.name)+'</b> — ذكر وكومنتات بس، ومفيش فائز.'+
+  cmpResult.innerHTML='<p class="cmp-status" style="margin-bottom:12px">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b> — ذكر وكومنتات بس، ومفيش فائز.'+
     ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي عدد ذكر بس ومش كفاية لحكم.':'')+'</p>'+
-    '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(a.name)+' و'+esc(b.name)+': عدد مرات الذكر والكومنتات وحداثتها</caption>'+
-    '<thead><tr><th scope="col">وجه المقارنة</th><th scope="col"><span dir="ltr">'+esc(a.name)+'</span></th>'+
-    '<th scope="col"><span dir="ltr">'+esc(b.name)+'</span></th></tr></thead><tbody>'+
+    '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(displayName(a))+' و'+esc(displayName(b))+': عدد مرات الذكر والكومنتات وحداثتها</caption>'+
+    '<thead><tr><th scope="col">وجه المقارنة</th><th scope="col">'+displayNameHtml(a)+'</th>'+
+    '<th scope="col">'+displayNameHtml(b)+'</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
     '</tbody></table>'+
     '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة ذكر وكلام، وذكر الشركة مش تجربة شغل.</span></summary>'+
