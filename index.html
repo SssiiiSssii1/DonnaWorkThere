@@ -9,7 +9,1282 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<style>
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --surface2:#f6f9fa; --ink:#10222e; --muted:#465d6c;
+  --line:#d9e3e9; --teal:#096857; --teal-soft:#e2f2ee; --navy:#12364d; --amber:#7f4f03;
+  --amber-soft:#fdf0d7; --red:#b03a2e; --red-soft:#fbe9e6; --blue-soft:#e6eff6;
+  --shadow:0 10px 30px rgba(16,34,46,.08); --focus:#b34700; --error:#9c2b1f;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c161d;--surface:#13222c;--surface2:#182a36;--ink:#eaf2f6;--muted:#a7bcc7;
+  --line:#28404e;--teal:#3ec9ae;--teal-soft:#143a34;--navy:#bcd9ea;--amber:#f0bc5e;
+  --amber-soft:#3a2f16;--red:#ff9a8a;--red-soft:#3d211d;--blue-soft:#1a3446;--shadow:none;--focus:#ffb020;--error:#ff9a8a}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--teal)}
+h1,h2,h3{line-height:1.35;margin:0}
+p{margin:0}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+
+/* meta strip */
+.meta{background:var(--navy);color:#dcebf3;font-size:14.5px}
+@media (prefers-color-scheme:dark){.meta{background:#0a2536}}
+.meta .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:10px;padding-bottom:10px}
+.meta b{color:#fff}
+
+/* hero + search */
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(30px,6vw,48px);font-weight:700;max-width:18em}
+.hero .lead{color:var(--muted);font-size:19px;max-width:42em;margin-top:12px}
+.hero .lead b{color:var(--ink)}
+.searchbox{position:relative;margin-top:28px;max-width:720px;background:var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.searchbox label{display:block;font-size:20px;font-weight:700;margin-bottom:4px}
+.searchbox .hintline{color:var(--muted);font-size:15px;margin-bottom:14px}
+.searchrow{display:flex;gap:10px}
+.searchrow input{flex:1;min-width:0;min-height:60px;padding:12px 18px;font-size:19px;
+  border:2px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);outline:none}
+.searchrow input:focus{border-color:var(--teal)}
+.searchrow button{min-height:60px;padding:0 28px;border:0;border-radius:14px;background:var(--teal);
+  color:#fff;font-weight:700;font-size:18px}
+@media (prefers-color-scheme:dark){.searchrow button{color:#06231d}}
+@media(max-width:520px){.searchrow{flex-direction:column}.searchrow button{width:100%}}
+.searchwrap{position:relative}
+.suggest{position:absolute;inset-inline:0;top:calc(100% + 8px);background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:20;display:none}
+.suggest.open{display:block}
+.suggest button{display:flex;justify-content:space-between;align-items:center;width:100%;
+  padding:12px 18px;background:none;border:0;color:var(--ink);text-align:right;font-size:17px}
+.suggest button:hover,.suggest button.active{background:var(--teal-soft)}
+.suggest .hint{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.chips span{color:var(--muted);font-size:15px}
+.chip{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);
+  color:var(--ink);font-weight:600}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+
+/* report */
+.report{margin-top:24px;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.report-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.report-head h2{font-size:30px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;
+  font-size:14.5px;font-weight:700}
+.badge.med{background:var(--blue-soft);color:var(--navy)}
+.badge.weak{background:var(--amber-soft);color:var(--amber)}
+.badge.none{background:var(--red-soft);color:var(--red)}
+.summary3{margin-top:16px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:14px;padding:16px 20px}
+.summary3 p{margin:2px 0}
+.bigstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.bigstat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bigstat .v{font-size:36px;font-weight:700;line-height:1.2}
+.bigstat .l{color:var(--muted);font-size:15px}
+.bigstat.primary{border-color:var(--primary);background:var(--teal-soft)}
+.threshold{margin-top:22px}
+.threshold .track{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;position:relative;overflow:hidden}
+.threshold .fill{height:100%;background:var(--teal);border-radius:999px;transition:width .4s}
+.threshold .marks{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:6px}
+.warn{margin-top:18px;background:var(--amber-soft);color:var(--ink);border-radius:14px;padding:14px 18px;font-size:16px}
+.warn b{color:var(--amber)}
+details.note{margin-top:18px;border-radius:14px;font-size:16px}
+details.note>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:52px;padding:10px 18px;cursor:pointer;font-weight:700;list-style:none}
+details.note>summary::-webkit-details-marker{display:none}
+details.note>summary::after{content:"عرض";flex:0 0 auto;font-size:14px;font-weight:700;
+  border-radius:999px;padding:3px 14px;background:var(--surface);color:var(--amber)}
+details.note[open]>summary::after{content:"إخفاء"}
+details.note .note-body{padding:0 18px 16px}
+details.note.plain{background:var(--surface2);border:1px solid var(--line)}
+details.note.plain>summary::after{background:var(--blue-soft);color:var(--navy)}
+details.warn.note{padding:0}
+.card>details.note.plain{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.report{padding:20px}}
+.grid2 h3{font-size:19px;margin-bottom:12px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 84px;gap:10px;align-items:center;margin:7px 0;font-size:15.5px}
+.bar-row .track{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar-row .fill{height:100%;background:var(--teal)}
+.bar-row .fill.pos{background:#2e9e6b}.bar-row .fill.neg{background:var(--red)}.bar-row .fill.neu{background:#93a9b6}
+.bar-row .c{text-align:left;color:var(--muted);white-space:nowrap}
+.bar-row .c b{color:var(--ink)}
+.empty-note{color:var(--muted)}
+
+/* sections + friendly stat pattern */
+section{padding:52px 0 6px;scroll-margin-top:16px}
+#company-search,#report{scroll-margin-top:16px}
+.sec-head h2{font-size:clamp(26px,4.5vw,36px);font-weight:700}
+.sec-head p{color:var(--muted);max-width:46em;margin-top:8px;font-size:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:26px;margin-top:22px;box-shadow:var(--shadow)}
+@media(max-width:720px){.card{padding:20px}section{padding-top:40px}}
+.card h3{font-size:21px;margin-bottom:8px}
+.card .sub{color:var(--muted);margin-bottom:16px}
+.nchip{display:inline-block;background:var(--blue-soft);color:var(--navy);font-size:13.5px;
+  font-weight:700;padding:2px 12px;border-radius:999px;vertical-align:2px}
+.bignum{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin:6px 0 4px}
+.bignum .v{font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1.1;color:var(--teal)}
+.bignum .of{color:var(--muted);font-size:17px}
+.interpret{font-size:18px;max-width:44em}
+.interpret b{color:var(--ink)}
+.delta{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:700;
+  font-size:14.5px;padding:3px 12px;border-radius:999px;margin-top:10px}
+
+/* radar strip */
+.radar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.radar .r{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.radar .r .n{font-size:34px;font-weight:700;color:var(--teal);line-height:1.2}
+.radar .r p{color:var(--muted);font-size:15.5px;margin-top:4px}
+
+/* quarter chart */
+.qchart{display:flex;align-items:flex-end;gap:10px;height:230px;margin-top:14px;direction:ltr}
+.qcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.qcol .pct{font-size:14px;font-weight:700}
+.qcol .bar{width:min(64px,80%);background:var(--teal);border-radius:8px 8px 0 0;min-height:6px}
+.qcol.thin .bar{background:repeating-linear-gradient(45deg,#b9cdd6 0 6px,#d7e4ea 6px 12px)}
+@media (prefers-color-scheme:dark){.qcol.thin .bar{background:repeating-linear-gradient(45deg,#33505f 0 6px,#223b48 6px 12px)}}
+.qcol .ql{font-size:13px;color:var(--muted);white-space:nowrap}
+.qcol .qn{font-size:13px;color:var(--muted);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:14.5px;margin-top:12px}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+.legend .solid{background:var(--teal)}
+.legend .hatch{background:repeating-linear-gradient(45deg,#b9cdd6 0 4px,#d7e4ea 4px 8px)}
+.qtable{margin-top:20px;display:grid;gap:10px}
+.qrow{display:grid;grid-template-columns:92px 1fr auto;gap:8px 16px;align-items:center;
+  background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.qrow .q{font-weight:700}
+.qrow .d{color:var(--muted);font-size:15px}
+.qrow .d b{color:var(--ink)}
+.tag{font-size:13.5px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--teal-soft);color:var(--teal)}
+.tag.thin{background:var(--amber-soft);color:var(--amber)}
+@media(max-width:640px){.qrow{grid-template-columns:1fr auto}.qrow .d{grid-column:1/-1}}
+
+/* theme totals */
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.theme{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.theme .v{font-size:32px;font-weight:700;line-height:1.2}
+.theme .v small{font-size:16px;color:var(--muted);font-weight:600}
+.theme .l{font-weight:600}
+.theme p{color:var(--muted);font-size:14.5px;margin-top:2px}
+
+/* generic bars list */
+.bars .bar-row{grid-template-columns:170px 1fr 92px}
+@media(max-width:560px){.bars .bar-row{grid-template-columns:128px 1fr 84px;font-size:14.5px}}
+
+/* companies */
+.companies{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.company{text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:20px;color:var(--ink);width:100%}
+.company:hover{border-color:var(--teal)}
+.company .name{font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.company .nums{color:var(--muted);margin-top:8px;font-size:15.5px}
+.company .nums b{color:var(--ink);font-size:20px}
+
+/* methodology */
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.method .m{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.method h3{font-size:18px;margin-bottom:6px}
+.method p{color:var(--muted);font-size:15.5px}
+.method p b{color:var(--ink)}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* accessibility + interaction states */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:50;background:var(--surface);color:var(--ink);
+  padding:12px 18px;border-radius:0 0 12px 12px;font-weight:700;box-shadow:var(--shadow)}
+.skip:focus{top:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.searchrow input:focus-visible{outline-offset:2px}
+button:active{transform:translateY(1px)}
+button[disabled]{opacity:.65;cursor:wait}
+.mainnav{background:var(--surface);border-bottom:1px solid var(--line)}
+.mainnav .wrap{display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:6px;padding-bottom:6px}
+.mainnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;
+  color:var(--ink);font-weight:600;text-decoration:none}
+.mainnav a:hover{background:var(--teal-soft);color:var(--teal)}
+.search-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;min-height:44px}
+.search-status p{font-size:15.5px;color:var(--muted)}
+.search-status p b{color:var(--ink)}
+.clearbtn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-weight:600}
+.clearbtn:hover{border-color:var(--teal);color:var(--teal)}
+.field-error{display:none;margin:0 0 12px;background:var(--red-soft);color:var(--error);
+  border-radius:12px;padding:10px 14px;font-weight:600;font-size:15.5px}
+.field-error.show{display:block}
+.searchrow input[aria-invalid="true"]{border-color:var(--error)}
+.spinner{display:inline-block;vertical-align:-4px;margin-inline-end:6px;width:20px;height:20px;flex:0 0 auto;border-radius:50%;border:3px solid var(--line);
+  border-top-color:var(--teal);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skeleton{display:grid;gap:14px}
+.skeleton .sk{height:22px;border-radius:8px;background:linear-gradient(90deg,var(--surface2),var(--line),var(--surface2));
+  background-size:200% 100%;animation:shimmer 1.1s linear infinite}
+.skeleton .sk.big{height:54px;width:55%}
+.skeleton .sk.mid{width:78%}
+@keyframes shimmer{to{background-position:-200% 0}}
+.chip{min-height:44px}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.chip[aria-pressed="true"]::before{content:"✓ "}
+.company[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+.suggest [role="option"]{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  min-height:52px;padding:12px 18px;cursor:pointer;font-size:17px}
+.suggest [role="option"]:hover,.suggest [role="option"].active{background:var(--teal-soft)}
+.suggest [role="option"][aria-selected="true"]{box-shadow:inset 4px 0 0 var(--teal)}
+.suggest [role="option"][aria-disabled="true"]{cursor:default;color:var(--muted)}
+details.disclose{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+details.disclose>summary,details.m>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:48px;padding:8px 4px;cursor:pointer;font-weight:700;list-style:none}
+details.disclose>summary::-webkit-details-marker,details.m>summary::-webkit-details-marker{display:none}
+details.disclose>summary::after,details.m>summary::after{content:"عرض";flex:0 0 auto;font-size:14px;
+  background:var(--blue-soft);color:var(--navy);border-radius:999px;padding:3px 14px}
+details.disclose[open]>summary::after,details.m[open]>summary::after{content:"إخفاء"}
+details.m>summary{padding:0}
+details.m>summary h3{margin:0}
+.report h2:focus{outline:3px solid var(--focus);outline-offset:4px}
+.empty-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.threshold .cap{color:var(--muted);font-size:14.5px;margin-top:8px}
+@media(max-width:560px){
+  .hero{padding-top:30px}
+  .searchbox{padding:18px}
+  .bar-row,.bars .bar-row{grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0}
+  .bar-row .track{grid-column:1/-1;order:3}
+  .bar-row .c{text-align:left}
+  .qchart{gap:4px;height:210px}
+  .qcol .ql{font-size:11px;transform:rotate(-38deg);transform-origin:top center;margin-top:8px}
+  .qcol .qn{font-size:10.5px}
+  .qcol .pct{font-size:12px}
+  .mainnav a{padding:8px 7px;font-size:15px}
+  .meta{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.spinner,.skeleton .sk{animation:none}}
+@media (forced-colors:active){
+  button,input,.card,.report,.searchbox,.company,.chip{border:1px solid ButtonText}
+  .threshold .fill,.bar-row .fill,.qcol .bar{forced-color-adjust:none;background:Highlight}
+}
+
+.core-warn{margin-top:12px;background:var(--amber-soft);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.core-warn b{color:var(--amber)}
+.base-note{color:var(--muted);font-size:14.5px;margin-top:10px}
+.base-note b{color:var(--ink)}
+.delta-note{color:var(--muted);font-size:15px;margin-top:12px;max-width:46em}
+.delta-note b{color:var(--ink)}
+.compare{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.compare h3{font-size:19px}
+.compare .sub{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.compare-row{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:end}
+.compare-row label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.compare-row select{min-height:52px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit}
+.compare-row .vs{align-self:center;color:var(--muted);font-weight:700;padding-top:22px}
+.compare-row button{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.compare-row button{background:var(--teal);color:#06231d}}
+@media(max-width:640px){.compare-row{grid-template-columns:1fr auto 1fr}.compare-row button{grid-column:1/-1;width:100%}}
+.compare-result{margin-top:16px}
+.cmp-note{margin-top:12px;background:var(--amber-soft);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.policy{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.policy .m{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.policy h3{font-size:18px;margin-bottom:6px}
+.policy p,.policy li{color:var(--muted);font-size:15.5px}
+.policy p b,.policy li b{color:var(--ink)}
+.policy ul{margin:6px 0 0;padding-inline-start:20px}
+.method-alert{margin-top:16px;background:var(--amber-soft);border-radius:14px;padding:14px 18px;font-size:16px;max-width:52em}
+.method-alert b{color:var(--amber)}
+/* small visible lead line + accordion for the rest of any warning/explanatory note */
+details.note.acc{margin-top:12px}
+details.note.acc>summary{min-height:48px;padding:8px 16px;font-weight:400;font-size:15.5px;line-height:1.6}
+details.note.acc>summary .lead b{color:var(--amber)}
+details.note.acc.plain>summary{color:var(--muted)}
+details.note.acc.plain>summary .lead b{color:var(--ink)}
+details.note.acc>summary::after{content:"باقي الشرح"}
+details.note.acc[open]>summary::after{content:"إخفاء الشرح"}
+details.note.acc .note-body{font-size:15.5px;color:var(--muted)}
+details.note.acc .note-body b{color:var(--ink)}
+details.note.acc.warn .note-body{color:var(--ink)}
+details.note.acc .note-body p+p{margin-top:8px}
+.compare details.note.acc{margin:4px 0 12px}
+.sec-head details.note.acc{max-width:52em;text-align:right}
+.card details.note.acc{text-align:right}
+</style>
+<style>
+/* ===== Editorial Data: light paper, Arabic serif headlines, clean charts ===== */
+:root{
+  color-scheme:light;
+  /* warm paper, one clear primary (deep green), semantic amber/red/blue.
+     Every text pair below is >= 4.5:1; borders/focus/chart >= 3:1 (WCAG 2.1 AA). */
+  /* Refined palette (ratios computed, WCAG 2.1 AA):
+     warm paper bg, warm-white cards, green-black ink, ONE strong primary
+     (deep emerald). Semantic: amber=warning, red=error, blue=info,
+     primary=success/action — always with text, never color alone.
+     ink/bg 13.0, muted/bg 6.0, muted/surface2 5.4, primary/bg 7.1,
+     white/primary 8.0, amber/amber-soft 6.3, red/red-soft 6.0,
+     navy/blue-soft 7.0, focus/bg 5.0, chart/track 4.4, control/bg 4.6. */
+  --bg:#f4eee1; --surface:#fffdf7; --surface2:#ece2cf; --surface-hover:#fdf8ec;
+  --ink:#1d2a24; --ink-soft:#33423b; --muted:#4d5d54;
+  --line:#d6c8ab; --primary:#0a5c46; --primary-hover:#074735; --on-primary:#ffffff;
+  --teal:#0a5c46; --teal-soft:#d9ecdf; --navy:#1f4e79; --amber:#7a4700;
+  --amber-soft:#f7e8c3; --amber-line:#c9a35c; --red:#9c2a20; --red-soft:#f6e0da;
+  --blue-soft:#dde9f3; --error-line:#d9a49c;
+  --shadow:none; --focus:#a84a00; --error:#9c2a20;
+  --chart:#14705a; --chart-pos:#1f7a4d; --chart-neg:#9c2a20; --chart-neu:#62736a;
+  --track:#e6dbc2; --rule:#1d2a24; --control-line:#77694f;
+  --nav-bg:#f8f3e8; --meta-ink:#e3efe6; --selection:#f0d48a;
+  --tape:rgba(232,197,110,.65); --hatch-a:#b3a888; --hatch-b:#ddd0b4;
+  --footer-bg:#1d2a24; --footer-ink:#d5dbd0; --footer-head:#fff8ea;
+  --footer-link:#f3e9d2; --footer-hover:#a8d8c2; --footer-line:rgba(255,248,234,.24);
+}
+::selection{background:var(--selection);color:var(--ink)}
+body{background-color:var(--bg);overflow-x:clip;
+  background-image:radial-gradient(rgba(29,42,36,.035) 1px,transparent 1.4px);
+  background-size:22px 22px}
+.wrap{max-width:1120px}
+h1,h2,h3,.searchbox label,.company .name,.report-head h2{
+  font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:600;letter-spacing:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* newspaper meta strip + nav with double rule */
+.meta{background:var(--primary);color:var(--meta-ink);border-bottom:0;font-size:14px}
+.meta b{color:#ffffff}
+.mainnav{background:var(--nav-bg);border-bottom:3px double var(--rule)}
+.mainnav a{border-radius:2px;font-weight:600;color:var(--ink)}
+.mainnav a:hover{background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:5px}
+
+/* hero: serif headline, hairline */
+.hero{padding:52px 0 10px}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.18;font-weight:700;max-width:14em}
+.hero .lead{font-size:20px;line-height:1.85;color:var(--ink-soft);max-width:44em}
+.hero .lead b{color:var(--ink)}
+
+/* flat paper cards, hairline borders, square corners */
+.searchbox,.report,.card{background:var(--surface);border:1px solid var(--line);
+  border-top:3px solid var(--rule);border-radius:3px;box-shadow:none}
+.radar .r,.theme,.company,.method .m,.policy .m,.bigstat,.summary3,.qrow{
+  background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:none;transform:none}
+.summary3{background:var(--surface2)}
+.bigstat.primary{border-color:var(--teal);background:var(--teal-soft)}
+.company{transition:border-color .15s,background .15s}
+.company:hover{border-color:var(--primary);background:var(--surface-hover)}
+.company[aria-pressed="true"]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:var(--teal-soft)}
+
+/* section heads: thick rule above, serif */
+section{padding:56px 0 6px}
+.sec-head{border-top:3px solid var(--rule);padding-top:18px}
+.sec-head h2{font-size:clamp(32px,5vw,44px);line-height:1.25}
+.sec-head p{font-size:18.5px;color:var(--ink-soft)}
+.card h3{font-size:26px;line-height:1.35}
+.grid2 h3,.compare h3,.compare h2{font-size:24px}
+.report-head h2{font-size:38px}
+.searchbox label{font-size:30px}
+.method h3,.policy h3{font-size:23px}
+.company .name{font-size:27px}
+
+/* big clear numbers */
+.bignum .v{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;color:var(--ink);
+  font-size:clamp(52px,9vw,76px);letter-spacing:-.01em}
+.radar .r .n{color:var(--ink);font-size:44px;font-weight:700;border-bottom:2px solid var(--chart);padding-bottom:6px;margin-bottom:8px}
+.theme .v{color:var(--ink);font-size:38px}
+.bigstat .v{color:var(--ink);font-size:42px}
+.company .nums b{color:var(--ink);font-size:24px}
+.interpret{font-size:18.5px;line-height:1.85}
+
+/* search + buttons: editorial, restrained */
+.searchrow input{border:1.5px solid var(--control-line);border-radius:3px;background:var(--surface)}
+.searchrow input:focus{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.searchrow button{border-radius:3px;background:var(--primary);color:var(--on-primary)}
+.searchrow button:hover{background:var(--primary-hover)}
+.compare-row button{border-radius:3px;background:var(--primary);color:var(--on-primary)}
+.compare-row button:hover{background:var(--primary-hover)}
+.compare-row select{border:1.5px solid var(--control-line);border-radius:3px;background:var(--surface)}
+.chip,.clearbtn{border:1.5px solid var(--control-line);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:none}
+.chip:hover,.clearbtn:hover{border-color:var(--primary);color:var(--primary);background:var(--teal-soft)}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.suggest{border:1px solid var(--control-line);border-radius:3px;box-shadow:0 12px 32px rgba(29,42,36,.16)}
+.suggest [role="option"]:hover,.suggest [role="option"].active{background:var(--surface2)}
+.suggest [role="option"][aria-selected="true"]{box-shadow:inset 3px 0 0 var(--primary)}
+
+/* badges/tags/notes: quiet labels, warning tint kept */
+.badge,.tag,.nchip,.delta{border:1px solid var(--line);border-radius:999px;box-shadow:none;transform:none;font-weight:600}
+.badge.med{background:var(--blue-soft);color:var(--navy)}
+.badge.weak{background:var(--amber-soft);color:var(--amber)}
+.badge.none{background:var(--red-soft);color:var(--red)}
+.tag.ok{background:var(--teal-soft);color:var(--teal)}
+.tag.thin{background:var(--amber-soft);color:var(--amber)}
+.nchip{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.delta{background:var(--teal-soft);color:var(--teal)}
+details.note{border:1px solid var(--line);border-radius:3px}
+details.note.plain{background:var(--surface2)}
+details.warn.note{background:var(--amber-soft);border-color:var(--amber-line)}
+.core-warn,.method-alert,.cmp-note,.field-error{border:1px solid var(--amber-line);border-radius:3px}
+.field-error{border-color:var(--error-line)}
+details.note>summary::after,details.disclose>summary::after,details.m>summary::after{
+  border:1px solid var(--control-line);background:var(--surface);color:var(--ink);box-shadow:none;border-radius:999px}
+details.disclose{border-top:1px solid var(--line)}
+.compare{border-top:1px solid var(--line)}
+
+/* clean charts */
+.bar-row .track{height:10px;border:0;background:var(--track);border-radius:0}
+.bar-row .fill{background:var(--chart);border-radius:0}
+.bar-row .fill.pos{background:var(--chart-pos)}.bar-row .fill.neg{background:var(--chart-neg)}.bar-row .fill.neu{background:var(--chart-neu)}
+.threshold .track{height:12px;border:0;background:var(--track);border-radius:0}
+.threshold .fill{background:var(--primary);border-radius:0}
+.qchart{border-bottom:2px solid var(--ink);padding-bottom:0}
+.qcol .bar{border:0;border-radius:0;background:var(--chart);width:min(56px,78%)}
+.qcol.thin .bar{background:repeating-linear-gradient(45deg,var(--hatch-a) 0 5px,var(--hatch-b) 5px 10px)}
+.qcol .pct{color:var(--ink)}
+.legend i{border:1px solid var(--line);border-radius:0}
+.legend .solid{background:var(--chart)}
+.legend .hatch{background:repeating-linear-gradient(45deg,var(--hatch-a) 0 4px,var(--hatch-b) 4px 8px)}
+.spinner{border-color:var(--line);border-top-color:var(--primary)}
+.skeleton .sk{border-radius:2px}
+.skip{border:1px solid var(--ink);box-shadow:none;border-radius:0 0 3px 3px}
+footer{border-top:3px double var(--rule)}
+
+@media(max-width:720px){
+  .hero{padding-top:36px}
+  .hero h1{font-size:42px}
+  .report-head h2{font-size:32px}
+  .searchbox,.report,.card{border-top-width:3px}
+}
+
+/* ===== wide desktop: content fills the page, no empty side column ===== */
+.searchbox{max-width:none}
+@media(min-width:1024px){
+  .wrap{max-width:1440px;padding:0 40px}
+  .meta .wrap{justify-content:space-between}
+
+  /* hero headline and lead side by side, search + report full width below */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    column-gap:64px;align-items:end}
+  .hero h1{grid-column:1;max-width:none}
+  .hero .lead{grid-column:2;max-width:none;margin-top:0;padding-bottom:10px}
+  .hero .searchbox,.hero .report{grid-column:1/-1}
+
+  /* search on one side, compare on the other, hairline between */
+  .searchbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:88px;align-content:start;
+    grid-template-areas:"label compare" "hint compare" "error compare"
+      "search compare" "warn compare" "chips compare" "status compare"}
+  .searchbox>label{grid-area:label}
+  .searchbox .hintline{grid-area:hint}
+  .searchbox>details.note{grid-area:warn}
+  .searchbox .field-error{grid-area:error}
+  .searchbox .searchwrap{grid-area:search;margin-top:16px}
+  .searchbox .chips{grid-area:chips}
+  .searchbox .search-status{grid-area:status}
+  .searchbox .compare{grid-area:compare;margin-top:0;padding-top:0;
+    border-top:0;position:relative;align-self:start}
+  .searchbox .compare::before{content:"";position:absolute;top:0;bottom:0;
+    inset-inline-start:-44px;border-inline-start:1px solid var(--line)}
+
+  /* section title and its explanation share the row */
+  .sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    column-gap:64px;align-items:start}
+  .sec-head h2{grid-column:1}
+  .sec-head h2:only-child{grid-column:1/-1}
+  .sec-head p{grid-column:2;max-width:none;margin-top:6px}
+  .sec-head details.note.acc{grid-column:2;max-width:none}
+
+  /* wider reading measure inside full-width cards */
+  .interpret{max-width:62em}
+  .method-alert,.delta-note{max-width:none}
+  .bars .bar-row{grid-template-columns:220px 1fr 92px}
+
+  /* grids spread across the full width in balanced rows */
+  .radar{grid-template-columns:repeat(4,1fr)}
+  .themes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .companies{grid-template-columns:repeat(3,1fr)}
+  .method,.policy{grid-template-columns:repeat(3,1fr)}
+  .bigstats{grid-template-columns:repeat(4,1fr)}
+  .qtable{grid-template-columns:1fr 1fr}
+}
+
+/* ===== friendly sticky nav: clear brand, few Egyptian labels, active state ===== */
+.skip{z-index:70}
+.mainnav{position:sticky;top:0;z-index:60;background:var(--nav-bg);
+  border-bottom:3px double var(--rule);box-shadow:0 6px 18px rgba(29,42,36,.10)}
+.mainnav .wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+  gap:16px 28px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:52px;flex:0 0 auto;
+  border-inline-start:5px solid var(--primary);padding-inline-start:14px;
+  color:var(--ink);text-decoration:none}
+.brand-name{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:31px;
+  font-weight:700;line-height:1.15}
+.brand-sub{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+.brand:hover .brand-name{color:var(--primary)}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+  padding:10px 17px;border:1px solid transparent;border-radius:3px;
+  color:var(--ink);font-size:16.5px;font-weight:600;line-height:1.4;text-decoration:none;
+  transition:background .15s,color .15s,border-color .15s}
+.navlinks a.nav-search{background:var(--surface);border-color:var(--control-line);font-weight:700}
+.navlinks a:hover{background:var(--teal-soft);color:var(--primary);
+  text-decoration:underline;text-underline-offset:5px}
+.navlinks a[aria-current="true"]{background:var(--primary);border-color:var(--primary);
+  color:var(--on-primary);font-weight:700;text-decoration:none}
+.navlinks a[aria-current="true"]:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:var(--on-primary)}
+.lbl-short{display:none}
+section,#company-search,#report{scroll-margin-top:104px}
+
+@media(max-width:760px){
+  .mainnav .wrap{flex-direction:column;align-items:stretch;gap:7px;
+    padding-top:8px;padding-bottom:9px}
+  .brand{flex-direction:row;align-items:baseline;gap:10px;min-height:36px;
+    border-inline-start-width:4px;padding-inline-start:10px}
+  .brand-name{font-size:26px}
+  .brand-sub{font-size:13px}
+  .navlinks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .navlinks li{display:flex}
+  .navlinks a{flex:1;min-height:52px;padding:8px 2px;background:var(--surface);
+    border-color:var(--line);font-size:15px;text-align:center}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+  section,#company-search,#report{scroll-margin-top:132px}
+}
+@media(max-width:380px){
+  .brand-sub{display:none}
+  .navlinks a{font-size:14.5px}
+}
+
+/* ===== One merged style =====
+   Editorial Data base (warm paper, serif headlines, big honest numbers)
+   + Swiss strict grid (square corners, strong rules, flush alignment)
+   + Neo-brutalism touch (clear ink borders, light hard shadows, frank color)
+   + a little Doodles in the details only (tape, squiggle, marker asterisk).
+   Palette: one primary (deep green); amber = warning, red = error/danger,
+   blue = info, green = success — always paired with text or an icon,
+   never color alone. All text pairs >= 4.5:1, controls/focus >= 3:1. */
+
+/* Swiss rules + square geometry */
+.mainnav{border-bottom:3px solid var(--ink)}
+.sec-head{border-top:4px solid var(--ink)}
+footer{border-top:3px solid var(--ink)}
+.meta{border-bottom:1px solid var(--control-line)}
+.qchart{border-bottom:3px solid var(--ink)}
+
+/* Neo cards: ink border + light hard shadow */
+.searchbox,.report,.card{border:2px solid var(--ink);border-top:2px solid var(--ink);
+  border-radius:4px;box-shadow:5px 5px 0 rgba(29,42,36,.18)}
+.radar .r,.theme,.company,.method .m,.policy .m,.bigstat,.summary3,.qrow{
+  border:1.5px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 rgba(29,42,36,.14)}
+.bigstat.primary{border-color:var(--primary);box-shadow:3px 3px 0 var(--primary)}
+.company{transition:transform .12s,box-shadow .12s,background .12s}
+.company:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);background:var(--surface-hover)}
+.company[aria-pressed="true"]{border-color:var(--primary);background:var(--teal-soft);
+  box-shadow:3px 3px 0 var(--primary)}
+details.note{border:1.5px solid var(--ink);border-radius:4px}
+details.warn.note{border-color:var(--amber)}
+details.note.plain{background:var(--surface2)}
+.core-warn,.method-alert,.cmp-note{border:1.5px solid var(--amber);border-radius:4px}
+.field-error{border:1.5px solid var(--red);border-radius:4px}
+.suggest{border:2px solid var(--ink);border-radius:4px;box-shadow:5px 5px 0 rgba(29,42,36,.2)}
+
+/* Neo buttons + chips: frank primary, ink edge, pressable shadow */
+.searchrow button,.compare-row button{border:2px solid var(--ink);border-radius:4px;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s,background .1s}
+.searchrow button:hover,.compare-row button:hover{transform:translate(-1px,-1px);
+  box-shadow:4px 4px 0 var(--ink)}
+.searchrow button:active,.compare-row button:active{transform:translate(2px,2px);
+  box-shadow:1px 1px 0 var(--ink)}
+.searchrow button[disabled]{transform:none;box-shadow:1px 1px 0 var(--ink)}
+.chip,.clearbtn{border:1.5px solid var(--ink);border-radius:999px;
+  box-shadow:2px 2px 0 rgba(29,42,36,.55);transition:transform .1s,box-shadow .1s,background .1s}
+.chip:hover,.clearbtn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(29,42,36,.55)}
+.chip:active,.clearbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(29,42,36,.55)}
+.chip[aria-pressed="true"]{box-shadow:2px 2px 0 var(--ink)}
+.navlinks a[aria-current="true"]{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.searchrow input,.compare-row select{border:2px solid var(--ink);border-radius:4px}
+.searchrow input:focus{border-color:var(--primary);box-shadow:3px 3px 0 var(--primary)}
+
+/* frank semantic labels: soft fill + ink edge + explicit text */
+.badge,.tag,.nchip,.delta{border:1.5px solid var(--ink);font-weight:700}
+.badge.weak,.tag.thin{border-color:var(--amber)}
+.badge.none{border-color:var(--red)}
+.badge.med{border-color:var(--navy)}
+.tag.ok,.delta{border-color:var(--teal)}
+details.note>summary::after,details.disclose>summary::after,details.m>summary::after{
+  border:1.5px solid var(--ink);border-radius:999px;background:var(--surface)}
+details.warn.note>summary .lead::before{content:"⚠ ";color:var(--amber);font-weight:700}
+.threshold .track{height:14px;border:1.5px solid var(--ink);border-radius:0}
+.bar-row .track{border:1px solid var(--control-line)}
+.legend i{border:1.5px solid var(--ink)}
+
+/* compare as a real table (valid semantics, same look) */
+.cmp-table{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--ink);
+  border-radius:4px;overflow:hidden;box-shadow:3px 3px 0 rgba(29,42,36,.14);font-size:15.5px;background:var(--surface)}
+.cmp-table th,.cmp-table td{padding:10px 12px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
+.cmp-table thead th{border-top:0;background:var(--surface2);
+  font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:22px;font-weight:600}
+.cmp-table tbody th{color:var(--muted);font-weight:600}
+@media(max-width:560px){.cmp-table{font-size:14.5px}.cmp-table th,.cmp-table td{padding:8px}}
+
+/* Doodles, small details only: tape on the two hero cards,
+   a marker squiggle under the hero question, a red asterisk on sections */
+.searchbox,.report{position:relative}
+.searchbox::before,.report::before{content:"";position:absolute;top:-14px;inset-inline-end:40px;
+  width:112px;height:26px;background:var(--tape);z-index:2;pointer-events:none;
+  border-inline:1px dashed rgba(29,42,36,.3);transform:rotate(2.5deg)}
+.report::before{inset-inline-end:auto;inset-inline-start:40px;transform:rotate(-3deg)}
+.squiggle{padding-bottom:7px;background-repeat:repeat-x;background-position:0 100%;
+  background-size:22px 7px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7' viewBox='0 0 22 7'%3E%3Cpath d='M1 5 Q 6 1 11 4 T 21 3' fill='none' stroke='%239c2a20' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sec-head h2::before{content:"* " / "";color:var(--red);font-weight:700}
+.brand{border-inline-start:6px solid var(--primary)}
+
+/* footer quick links */
+.footlinks{display:flex;flex-wrap:wrap;gap:2px 6px}
+.footlinks a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;
+  color:var(--footer-link);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.footlinks a:hover{color:var(--footer-hover)}
+footer .brand{border-inline-start-color:var(--footer-hover);color:var(--footer-head)}
+footer .brand-name{color:var(--footer-head)}
+footer .brand-sub{color:var(--footer-ink)}
+footer .brand:hover .brand-name{color:var(--footer-hover)}
+
+@media (prefers-reduced-motion:reduce){
+  .company:hover,.searchrow button:hover,.compare-row button:hover,
+  .chip:hover,.clearbtn:hover{transform:none}
+}
+
+/* ===== quiet notes: one small visible line, the rest in an accordion =====
+   A footnote, not a banner: soft semantic tint, hairline edge, no hard
+   shadow, and the toggle sits inline after the lead text so nothing
+   floats opposite it or leaves an orphan word. Amber = warning,
+   blue/grey = plain explanation; every text pair here is >= 6.3:1. */
+details.note.acc{margin-top:10px;border:1px solid var(--line);border-radius:4px;
+  box-shadow:none;background:var(--surface2)}
+details.note.acc.warn{background:var(--amber-soft);border-color:var(--amber-line)}
+details.note.acc>summary{display:block;min-height:0;padding:8px 12px;cursor:pointer;
+  border-radius:3px;font-size:14.5px;font-weight:400;line-height:1.65;
+  color:var(--muted);list-style:none;-webkit-user-select:none;user-select:none}
+details.note.acc.warn>summary{color:var(--ink)}
+details.note.acc>summary:hover{background:rgba(29,42,36,.04)}
+details.note.acc>summary:focus-visible{outline-offset:2px}
+details.note.acc>summary::before{content:"i";display:inline-flex;align-items:center;
+  justify-content:center;width:17px;height:17px;margin-inline-end:7px;
+  border:1.5px solid var(--navy);border-radius:3px;color:var(--navy);
+  font-size:11px;font-weight:700;line-height:1;vertical-align:-3px}
+details.note.acc.warn>summary::before{content:"!";border-color:var(--amber);color:var(--amber)}
+details.note.acc.warn>summary .lead::before{content:none}
+details.note.acc>summary .lead b{color:var(--ink)}
+details.note.acc.warn>summary .lead b{color:var(--amber)}
+details.note.acc>summary::after{content:"باقي الشرح ▾";display:inline;
+  margin-inline-start:8px;padding:0;border:0;background:none;border-radius:0;
+  white-space:nowrap;font-size:13px;font-weight:700;color:var(--primary);
+  text-decoration:underline;text-underline-offset:3px}
+details.note.acc.warn>summary::after{color:var(--amber)}
+details.note.acc[open]>summary::after{content:"إخفاء الشرح ▴"}
+details.note.acc>summary:hover::after{text-decoration-thickness:2px}
+details.note.acc .note-body{margin:0 12px;padding:8px 0 10px;
+  border-top:1px dashed var(--line);font-size:14.5px;line-height:1.7;color:var(--muted)}
+details.note.acc.warn .note-body{border-top-color:var(--amber-line);color:var(--ink)}
+.compare details.note.acc{margin:10px 0 0}
+.compare-row{margin-top:12px}
+.searchbox .searchwrap{margin-top:2px}
+/* keep the search column stacked at the top: the tall compare column
+   must not stretch the search rows and bury the input */
+@media(min-width:1024px){
+  .searchbox{grid-template-rows:auto auto auto auto auto auto 1fr}
+  .searchbox>*{align-self:start}
+}
+.compare-result{margin-top:12px}
+.compare-result:empty{margin-top:0}
+
+/* static warning/error lines speak the same quiet language */
+.core-warn,.method-alert,.cmp-note{margin-top:10px;padding:8px 12px;
+  border:1px solid var(--amber-line);border-radius:4px;background:var(--amber-soft);
+  font-size:14.5px;line-height:1.65;color:var(--ink)}
+.core-warn b,.method-alert b{color:var(--amber)}
+.field-error{padding:8px 12px;border:1px solid var(--error-line);border-radius:4px;
+  font-size:14.5px;line-height:1.6}
+
+/* the other accordions get the same inline toggle, no floating pill */
+details.disclose>summary,details.m>summary{min-height:44px;padding:6px 2px;
+  font-size:15.5px;font-weight:600}
+details.m>summary{padding:0}
+details.disclose>summary::after,details.m>summary::after{content:"عرض ▾";
+  padding:0;border:0;background:none;border-radius:0;white-space:nowrap;
+  font-size:13px;font-weight:700;color:var(--primary);
+  text-decoration:underline;text-underline-offset:3px}
+details.disclose[open]>summary::after,details.m[open]>summary::after{content:"إخفاء ▴"}
+details.disclose>summary:hover::after,details.m>summary:hover::after{text-decoration-thickness:2px}
+
+/* ===== source notes, data-journalism style =====
+   One quiet grey line (source / base / limit) with a plain text toggle;
+   the long explanation stays in a simple text accordion that ends with
+   a link to the methodology section. No colored boxes, no floating pills. */
+details.note.acc{margin-top:14px;border:0;border-top:1px solid var(--line);
+  border-radius:0;background:none;box-shadow:none}
+details.note.acc.warn{background:none;border-top-color:var(--line)}
+details.note.acc>summary{min-height:44px;padding:10px 0 6px;font-size:14px;
+  line-height:1.7;color:var(--muted)}
+details.note.acc>summary:hover{background:none}
+details.note.acc>summary::before{content:none}
+details.note.acc>summary .lead b,
+details.note.acc.warn>summary .lead b{color:var(--ink-soft);font-weight:700}
+details.note.acc>summary::after{content:"الشرح الكامل";color:var(--primary);font-size:13.5px}
+details.note.acc.warn>summary::after{color:var(--primary)}
+details.note.acc[open]>summary::after{content:"إخفاء الشرح"}
+details.note.acc .note-body,
+details.note.acc.warn .note-body{margin:0;padding:2px 0 4px;border:0;
+  font-size:14px;line-height:1.75;color:var(--muted);max-width:72ch}
+details.note.acc .note-body b{color:var(--ink-soft)}
+.note-method{margin-top:6px}
+.note-method a{color:var(--primary);font-weight:600;
+  text-decoration:underline;text-underline-offset:3px}
+.note-method a:hover{text-decoration-thickness:2px}
+.core-warn,.cmp-note{margin-top:14px;padding:10px 0 2px;border:0;
+  border-top:1px solid var(--line);border-radius:0;background:none;
+  font-size:14px;line-height:1.7;color:var(--muted)}
+.core-warn b{color:var(--ink-soft)}
+.cmp-note{color:var(--amber);font-weight:600}
+.base-note,.delta-note{font-size:14px;line-height:1.7}
+details.disclose>summary{font-size:14.5px;color:var(--muted)}
+details.disclose>summary:hover{color:var(--ink)}
+
+/* ===== balanced spacing and grids =====
+   Section notes span the full width under the title/intro row instead of
+   stacking in one column and leaving the other half empty; cards keep
+   their natural height instead of stretching to the tallest neighbour. */
+section{padding:46px 0 4px}
+.sec-head{padding-top:14px}
+.sec-head details.note.acc{max-width:none}
+.method,.policy,.companies{margin-top:16px;align-items:start}
+.radar,.themes{align-items:start}
+@media(min-width:1024px){
+  .sec-head{row-gap:4px}
+  .sec-head>p:not(.core-warn){grid-column:2}
+  .sec-head>.core-warn,.sec-head>details.note.acc{grid-column:1/-1;max-width:none}
+  .themes{grid-template-columns:repeat(4,1fr)}
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}
+}
+@media(min-width:640px) and (max-width:1023px){
+  .method,.policy,.companies,.radar{grid-template-columns:1fr 1fr}
+  .themes{grid-template-columns:1fr 1fr}
+  .themes .theme:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:720px){section{padding-top:34px}}
+@media(max-width:639px){
+  .wrap{padding:0 16px}
+  .method{grid-template-columns:1fr 1fr;gap:10px}
+  .method .m{padding:14px}
+  .method h3{font-size:20px}
+  details.m>summary{flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:2px;min-height:66px}
+  .method details.m[open]{grid-column:1/-1}
+  .policy{gap:10px}
+  .policy .m{padding:16px}
+  .companies{gap:10px}
+  .company{padding:16px}
+  .radar{grid-template-columns:1fr 1fr;gap:10px}
+  .radar .r{padding:14px}
+  .radar .r .n{font-size:34px}
+  .themes{grid-template-columns:1fr 1fr;gap:10px}
+  .theme{padding:14px}
+  .themes .theme:last-child:nth-child(odd){grid-column:1/-1}
+  .bigstats{grid-template-columns:1fr 1fr;gap:10px}
+}
+
+/* ===== footer: balanced columns on desktop, one full-width column on mobile =====
+   Selectors carry the .wrap class so they outrank the older
+   `footer .wrap{display:block}` rule, which silently disabled this grid
+   and left every footer area stacked in a narrow measure. */
+footer{margin-top:56px;border-top:4px solid var(--primary);background:var(--footer-bg);
+  padding:40px 0 0;color:var(--footer-ink);font-size:15px;line-height:1.75}
+footer .wrap.foot-grid{display:grid;align-items:start;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,1.05fr) minmax(0,1.05fr);
+  gap:28px 44px}
+@media(min-width:1024px){
+  /* six links in two columns, so this column ends level with its neighbours
+     instead of towering over them and leaving empty space underneath */
+  .footlinks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 22px}
+}
+.foot-brand,.foot-col{min-width:0}
+.foot-brand .brand{min-height:0}
+.foot-brand p{margin-top:14px}
+.foot-col h2{font-size:22px;color:var(--footer-head);margin-bottom:10px}
+.footlinks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.footlinks li{min-width:0}
+.footlinks a{display:flex;align-items:center;width:100%;min-height:44px;padding:8px 0;
+  color:var(--footer-link);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.footlinks a:hover{color:var(--footer-hover)}
+.foot-facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-facts li{overflow-wrap:break-word}
+.foot-facts b{color:var(--footer-head)}
+.foot-policy-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;
+  color:var(--footer-hover);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.foot-policy-link:hover{text-decoration-thickness:2px}
+footer .wrap.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;
+  margin-top:34px;padding-top:14px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  border-top:1px solid var(--footer-line);font-size:14px}
+.foot-bottom a{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;
+  padding:6px 2px;color:var(--footer-link);font-weight:700;
+  text-decoration:underline;text-underline-offset:4px}
+.foot-bottom a:hover{color:var(--footer-hover)}
+
+/* tablet: brand row, links + facts side by side, policy full width —
+   no lone half-row left empty */
+@media(min-width:641px) and (max-width:1023px){
+  footer .wrap.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 40px}
+  .foot-brand{grid-column:1/-1}
+  .foot-brand p{max-width:62ch}
+  .foot-col:last-child{grid-column:1/-1}
+  .foot-col:last-child p{max-width:72ch}
+  .footlinks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 24px}
+}
+
+/* mobile: a single column at the full page width; each area separated by a
+   hairline, quick links in two comfortable columns of full-cell rows */
+@media(max-width:640px){
+  footer{margin-top:44px;padding-top:30px}
+  footer .wrap.foot-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .foot-brand{padding-bottom:22px}
+  .foot-brand .brand{flex-direction:column;align-items:flex-start;gap:0;min-height:0}
+  .foot-brand .brand-sub{display:block}
+  .foot-brand p{max-width:none}
+  .foot-col{padding:20px 0 22px;border-top:1px solid var(--footer-line)}
+  .foot-col p{max-width:none}
+  .footlinks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px}
+  .footlinks a{min-height:48px;padding:10px 2px;border-bottom:1px solid var(--footer-line)}
+  footer .wrap.foot-bottom{flex-direction:column;align-items:flex-start;gap:2px;margin-top:0}
+  .foot-bottom a{margin-inline-start:0}
+}
+
+/* ===== grid review: no orphan rows, no track forced wider than the page =====
+   Report stats: 4 across on desktop, 2x2 below it (auto-fit left a 3+1 row
+   at tablet widths). Every other grid already lands on whole rows at both
+   widths — radar 4/2, themes 5-or-4/2, companies/method/policy 3/2-or-1,
+   quarter table 2/1 — and minmax(0,…) keeps long words from stretching a
+   track past the viewport. */
+@media(max-width:1023px){
+  .bigstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.compare-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto}
+@media(max-width:640px){
+  .compare-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+}
+.navlinks{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:1024px){
+  .radar{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .companies,.method,.policy{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bigstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .qtable{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* ===== responsive pass 320–1920 + deeper sandy beige =====
+   The old breakpoints jumped from "stretched mobile" (641–1023: two very
+   wide columns, stacked hero, full-width search) straight to desktop at
+   1024, so desktop-mode-on-mobile (~980) looked broken, the nav wrapped
+   an orphan link at 761–940, and at 1024–1279 the search/compare halves
+   were too narrow (126px selects). Now: desktop structure from 900,
+   three-column card grids from 800, radar four-across from 761, the
+   search/compare split only from 1280 where each half is wide enough,
+   and the compare controls stack on small phones instead of squeezing.
+   Palette: deeper sandy beige ground, cards stay warm-white so they lift
+   off it; every text pair >= 5.0:1, controls/charts >= 3.2:1 (AA):
+   ink/bg 11.0, ink-soft/bg 7.8, muted/bg 5.6, muted/surface2 5.1,
+   primary/bg 5.9, amber/bg 5.7, focus/bg 4.2, control/bg 3.9,
+   chart/track 3.9, neutral-bar/track 3.3. */
+:root{
+  --bg:#e9dcbd; --surface2:#e3d2ab; --surface-hover:#fbf3df;
+  --muted:#47584e; --line:#c8b384; --nav-bg:#f2e8cf;
+  --track:#dfcfa9; --hatch-a:#ab9668; --hatch-b:#d9c69c;
+  --tape:rgba(224,186,96,.7); --selection:#ecc97e;
+}
+
+/* long words never stretch a card or a grid track past the page */
+.card,.report,.searchbox,.company,.theme,.method .m,.policy .m,
+.radar .r,.bigstat,.qrow,.foot-col{overflow-wrap:break-word}
+.company .name{flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+/* compare labels live inside .searchbox but are not its headline label */
+.searchbox .compare-row label{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:15px;font-weight:600}
+.compare-row select{font-size:17px}
+
+/* compare table: fixed columns, capped measure so value cells do not
+   stretch empty across a full-width card */
+.cmp-table{table-layout:fixed;max-width:780px}
+.cmp-table th:first-child{width:34%}
+.cmp-table th,.cmp-table td{overflow-wrap:break-word}
+
+/* small phones: compare controls stack full-width, table tightens */
+@media(max-width:560px){
+  .compare-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .compare-row .vs{padding-top:0;text-align:center}
+  .compare-row button{width:100%}
+  .cmp-table{font-size:14px}
+  .cmp-table th,.cmp-table td{padding:8px 7px}
+  .cmp-table thead th{font-size:19px}
+}
+
+/* readable measure while hero/sections are still stacked */
+@media(max-width:899px){
+  .hero .lead{max-width:36em}
+  .sec-head p{max-width:40em}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* nav: one row at every width — compact labels 761–899, tighter
+   padding 900–1150, full size above that */
+@media(min-width:761px) and (max-width:899px){
+  .mainnav .wrap{gap:14px}
+  .brand-name{font-size:26px}
+  .brand-sub{font-size:12.5px}
+  .navlinks{gap:4px}
+  .navlinks a{min-height:46px;padding:9px 11px;font-size:15px}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+}
+@media(min-width:900px) and (max-width:1150px){
+  .navlinks a{padding:10px 12px;font-size:16px}
+}
+
+/* card grids step up as soon as the columns are honestly wide enough */
+@media(min-width:761px){
+  .radar{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:800px){
+  .companies,.method,.policy{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bigstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .themes .theme:last-child:nth-child(odd){grid-column:auto}
+}
+/* five themes: 3-over-2 balanced spans until five-across fits */
+@media(min-width:800px) and (max-width:1099px){
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .themes:has(>.theme:nth-child(5):last-child)>.theme{grid-column:span 2}
+  .themes:has(>.theme:nth-child(5):last-child)>.theme:nth-child(4),
+  .themes:has(>.theme:nth-child(5):last-child)>.theme:nth-child(5){grid-column:span 3}
+}
+@media(min-width:1100px){
+  .themes:has(>.theme:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .themes:has(>.theme:nth-child(5):last-child)>.theme{grid-column:auto}
+}
+
+/* desktop structure from 900 (covers desktop-mode-on-mobile ~980):
+   hero and section heads share the row, quarter table pairs up */
+@media(min-width:900px) and (max-width:1023px){
+  .wrap{padding:0 28px}
+  .meta .wrap{justify-content:space-between}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    column-gap:56px;align-items:end}
+  .hero h1{grid-column:1;max-width:none}
+  .hero .lead{grid-column:2;max-width:none;margin-top:0;padding-bottom:10px}
+  .hero .searchbox,.hero .report{grid-column:1/-1}
+  .sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    column-gap:56px;row-gap:4px;align-items:start}
+  .sec-head h2{grid-column:1}
+  .sec-head h2:only-child{grid-column:1/-1}
+  .sec-head>p:not(.core-warn){grid-column:2;max-width:none;margin-top:6px}
+  .sec-head>.core-warn,.sec-head>details.note.acc{grid-column:1/-1;max-width:none}
+  .qtable{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .interpret{max-width:58em}
+  .bars .bar-row{grid-template-columns:200px minmax(0,1fr) 92px}
+}
+
+/* 1024–1279: search and compare stack full-width (the side-by-side
+   split returns at 1280, where each half is ~530px); footer quick
+   links stay one column until their column can hold two */
+@media(min-width:1024px) and (max-width:1279px){
+  .searchbox{display:block}
+  .searchbox .compare{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .searchbox .compare::before{content:none}
+  .footlinks{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== user-review palette: calm off-white, one deep green =====
+   Ground #F7F5F0, cards #FFFEFA, ink #1F2933, secondary #52606D,
+   primary #0B6B4F, card borders #E3DED2, footer #16211C / #E8EDEA.
+   Derivatives stay in the same families: warm neutrals for inset
+   panels and tracks, slate-blue for info, muted amber for warnings,
+   muted brick for errors — always paired with text, never color alone.
+   Computed contrast (WCAG 2.1 AA): ink/bg 13.5, ink/card 14.6,
+   muted/bg 5.9, muted/card 6.4, muted/inset 5.6, primary/bg 6.0,
+   white/primary 6.5, primary/soft-green 5.5, meta 5.5, footer 14.0,
+   info 5.9, warning 6.1, error 5.9, focus/bg 4.6; controls 3.4+,
+   chart bars on their track 3.5+. Hard offset shadows survive only
+   on the two primary buttons (search + compare). */
+:root{
+  --bg:#F7F5F0; --surface:#FFFEFA; --surface2:#F1EEE5; --surface-hover:#FBF9F3;
+  --ink:#1F2933; --ink-soft:#33424F; --muted:#52606D;
+  --line:#E3DED2; --primary:#0B6B4F; --primary-hover:#08573F; --on-primary:#FFFFFF;
+  --teal:#0B6B4F; --teal-soft:#E0EFE8; --navy:#2F5D7C; --amber:#7A4D00;
+  --amber-soft:#F6EBCB; --amber-line:#D8C08A; --red:#9C3327; --red-soft:#F7E4DE;
+  --blue-soft:#E3EBF0; --error-line:#DFB3AA;
+  --shadow:none; --focus:#A85B12; --error:#9C3327;
+  --chart:#0B6B4F; --chart-pos:#1E7A4C; --chart-neg:#B04A3A; --chart-neu:#6B7B88;
+  --track:#EAE5D9; --rule:#1F2933; --control-line:#7C8791;
+  --nav-bg:#FFFEFA; --meta-ink:#E8EDEA; --selection:#CFE6DA;
+  --tape:rgba(216,199,160,.55); --hatch-a:#9A8F74; --hatch-b:#E7E1D3;
+  --footer-bg:#16211C; --footer-ink:#E8EDEA; --footer-head:#FFFEFA;
+  --footer-link:#E8EDEA; --footer-hover:#9FD3BC; --footer-line:rgba(232,237,234,.18);
+}
+body{background-image:none}
+a{color:var(--primary)}
+
+/* nav + meta strip */
+.mainnav{background:var(--nav-bg);border-bottom:1px solid var(--line);
+  box-shadow:0 4px 16px rgba(31,41,51,.06)}
+.meta{background:var(--primary);color:var(--meta-ink);border-bottom:0}
+.meta b{color:#FFFFFF}
+.brand{border-inline-start-color:var(--primary)}
+.navlinks a[aria-current="true"]{background:var(--primary);
+  border-color:var(--primary);color:var(--on-primary);box-shadow:none}
+.navlinks a[aria-current="true"]:hover{background:var(--primary-hover);
+  border-color:var(--primary-hover);color:var(--on-primary)}
+
+/* section rules + chart axis: ink, slimmer than the old heavy black */
+.sec-head{border-top:2px solid var(--ink)}
+.qchart{border-bottom:2px solid var(--ink-soft)}
+.sec-head h2::before{color:var(--primary)}
+.squiggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7' viewBox='0 0 22 7'%3E%3Cpath d='M1 5 Q 6 1 11 4 T 21 3' fill='none' stroke='%230B6B4F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* cards: warm-white on the off-white ground, quiet border, no shadow */
+.searchbox,.report,.card{border:1px solid var(--line);border-top:1px solid var(--line);
+  box-shadow:none}
+.radar .r,.theme,.company,.method .m,.policy .m,.bigstat,.summary3,.qrow{
+  border:1px solid var(--line);box-shadow:none}
+.bigstat.primary{border-color:var(--primary);background:var(--teal-soft);box-shadow:none}
+.company{transition:border-color .15s,background .15s}
+.company:hover{transform:none;border-color:var(--primary);
+  background:var(--surface-hover);box-shadow:none}
+.company[aria-pressed="true"]{border-color:var(--primary);background:var(--teal-soft);
+  box-shadow:inset 0 0 0 1px var(--primary)}
+.searchbox::before,.report::before{border-inline:1px dashed rgba(82,96,109,.35)}
+.cmp-table{border:1px solid var(--line);box-shadow:none}
+details.note{border:1px solid var(--line);box-shadow:none}
+details.warn.note{border-color:var(--amber-line)}
+.skip{border:1px solid var(--control-line);box-shadow:none}
+
+/* primary buttons keep the one hard shadow; everything else is flat */
+.searchrow button,.compare-row button{background:var(--primary);color:var(--on-primary);
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.searchrow button:hover,.compare-row button:hover{background:var(--primary-hover);
+  transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.searchrow button:active,.compare-row button:active{transform:translate(2px,2px);
+  box-shadow:1px 1px 0 var(--ink)}
+.searchrow button[disabled]{transform:none;box-shadow:1px 1px 0 var(--ink)}
+.chip,.clearbtn{border:1px solid var(--control-line);background:var(--surface);
+  color:var(--ink);box-shadow:none}
+.chip:hover,.clearbtn:hover{transform:none;border-color:var(--primary);
+  color:var(--primary);background:var(--teal-soft);box-shadow:none}
+.chip:active,.clearbtn:active{transform:none;box-shadow:none}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--primary);
+  color:var(--primary);box-shadow:none}
+.searchrow input,.compare-row select{border:1.5px solid var(--control-line);
+  background:var(--surface);color:var(--ink)}
+.searchrow input:focus{border-color:var(--primary);
+  box-shadow:inset 0 0 0 1px var(--primary)}
+.suggest{border:1px solid var(--control-line);
+  box-shadow:0 12px 32px rgba(31,41,51,.14)}
+.suggest [role="option"]:hover,.suggest [role="option"].active{background:var(--surface2)}
+.suggest [role="option"][aria-selected="true"]{box-shadow:inset 3px 0 0 var(--primary)}
+
+/* badges + tags: soft semantic fills, matching soft edges, explicit text */
+.badge,.tag,.nchip,.delta{border:1px solid var(--line);box-shadow:none}
+.badge.med{background:var(--blue-soft);color:var(--navy);border-color:#B9CBD8}
+.badge.weak,.tag.thin{background:var(--amber-soft);color:var(--amber);
+  border-color:var(--amber-line)}
+.badge.none{background:var(--red-soft);color:var(--red);border-color:var(--error-line)}
+.tag.ok,.delta{background:var(--teal-soft);color:var(--primary);border-color:#A9CDBD}
+.nchip{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+details.note>summary::after,details.disclose>summary::after,details.m>summary::after{
+  border-color:var(--control-line)}
+
+/* charts on the warm track, primary green leading */
+.bar-row .track{background:var(--track);border:1px solid var(--line)}
+.bar-row .fill{background:var(--chart)}
+.bar-row .fill.pos{background:var(--chart-pos)}
+.bar-row .fill.neg{background:var(--chart-neg)}
+.bar-row .fill.neu{background:var(--chart-neu)}
+.threshold .track{background:var(--track);border:1px solid var(--line)}
+.threshold .fill{background:var(--primary)}
+.qcol .bar{background:var(--chart)}
+.qcol.thin .bar{background:repeating-linear-gradient(45deg,var(--hatch-a) 0 5px,var(--hatch-b) 5px 10px)}
+.legend .solid{background:var(--chart)}
+.legend .hatch{background:repeating-linear-gradient(45deg,var(--hatch-a) 0 4px,var(--hatch-b) 4px 8px)}
+.legend i{border:1px solid var(--line)}
+.radar .r .n{border-bottom-color:var(--chart)}
+.spinner{border-color:var(--line);border-top-color:var(--primary)}
+
+/* footer: deep green-black, calm light text */
+footer{background:var(--footer-bg);color:var(--footer-ink);
+  border-top:4px solid var(--primary)}
+
+/* ===== footer redesigned: calm, light, simple =====
+   One wide brand block beside ordered quick links, a single soft-green
+   strip for update / period / sample, then the publishing policy and a
+   quiet bottom line. No narrow columns: two areas on desktop, one
+   full-width stack on mobile. Colors are the current palette only:
+   warm-white surface, ink, muted slate, deep green primary. */
+footer.site-footer{margin-top:64px;padding:0;background:var(--surface);
+  color:var(--ink);border-top:2px solid var(--ink);font-size:16px;line-height:1.75}
+footer.site-footer .wrap.foot-wrap{display:block;padding-top:44px;
+  padding-bottom:max(26px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.foot-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:36px 72px;align-items:start}
+.foot-id,.foot-nav{min-width:0}
+footer.site-footer .brand{border-inline-start:6px solid var(--primary);
+  color:var(--ink);min-height:0}
+footer.site-footer .brand-name{color:var(--ink);font-size:44px;line-height:1.2}
+footer.site-footer .brand-sub{color:var(--muted);font-size:15px}
+footer.site-footer .brand:hover .brand-name{color:var(--primary)}
+.foot-id p{margin-top:16px;color:var(--ink-soft);font-size:17px;max-width:34em}
+.foot-label{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:15.5px;font-weight:700;color:var(--primary);margin-bottom:14px}
+.foot-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.foot-nav li{min-width:0}
+.foot-nav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;
+  border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  color:var(--ink);font-weight:600;text-decoration:none;
+  transition:border-color .15s,color .15s,background .15s}
+.foot-nav a:hover{border-color:var(--primary);color:var(--primary);background:var(--teal-soft)}
+
+.foot-facts2{list-style:none;margin:40px 0 0;padding:22px 26px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr);
+  gap:18px 40px;background:var(--teal-soft);border:1px solid #A9CDBD;border-radius:4px}
+.foot-facts2 li{min-width:0;overflow-wrap:break-word}
+.foot-facts2 li+li{border-inline-start:1px solid #A9CDBD;padding-inline-start:40px}
+.foot-facts2 .fl{display:block;color:var(--primary);font-size:14.5px;font-weight:700}
+.foot-facts2 .fv{display:block;color:var(--ink);font-size:17.5px;font-weight:700;margin-top:2px}
+.foot-facts2 .fv.normal{font-weight:400;color:var(--ink-soft)}
+.foot-facts2 .fv.normal b{color:var(--ink)}
+
+.foot-policy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:10px 36px;align-items:center;margin-top:36px}
+.foot-policy .foot-label{margin:0;white-space:nowrap}
+.foot-policy p{color:var(--muted);max-width:62em}
+.foot-policy p b{color:var(--ink-soft)}
+.foot-policy a{display:inline-flex;align-items:center;min-height:48px;padding:10px 4px;
+  color:var(--primary);font-weight:700;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px}
+.foot-policy a:hover{text-decoration-thickness:2px}
+
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;
+  margin-top:32px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:14.5px}
+.foot-end .en{font-weight:600;color:var(--ink-soft)}
+.foot-end a{margin-inline-start:auto;display:inline-flex;align-items:center;
+  min-height:44px;padding:8px 2px;color:var(--primary);font-weight:700;
+  text-decoration:underline;text-underline-offset:4px}
+.foot-end a:hover{text-decoration-thickness:2px}
+
+/* tablet + desktop-mode-on-mobile (~980): brand and links stay side by
+   side, facts keep three balanced areas */
+@media(min-width:761px) and (max-width:1023px){
+  .foot-main{gap:32px 48px}
+  .foot-facts2{gap:16px 28px;padding:20px 22px}
+  .foot-facts2 li+li{padding-inline-start:28px}
+  .foot-policy{grid-template-columns:auto minmax(0,1fr);gap:8px 28px}
+  .foot-policy a{grid-column:2;justify-self:start;padding-top:2px}
+}
+
+/* mobile: one full-width stack, links in two comfortable columns,
+   facts as separated rows, nothing squeezed */
+@media(max-width:760px){
+  footer.site-footer{margin-top:48px}
+  footer.site-footer .wrap.foot-wrap{padding-top:34px}
+  .foot-main{grid-template-columns:minmax(0,1fr);gap:30px}
+  footer.site-footer .brand{flex-direction:column;align-items:flex-start;gap:0}
+  footer.site-footer .brand-name{font-size:38px}
+  footer.site-footer .brand-sub{display:block}
+  .foot-id p{max-width:none}
+  .foot-nav ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .foot-nav a{display:flex;justify-content:center;width:100%;padding:10px 8px;text-align:center}
+  .foot-facts2{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px;padding:8px 20px}
+  .foot-facts2 li{padding:14px 0}
+  .foot-facts2 li+li{border-inline-start:0;border-top:1px solid #A9CDBD;padding-inline-start:0}
+  .foot-policy{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:28px}
+  .foot-policy a{justify-self:start}
+  .foot-end{flex-direction:column;align-items:flex-start;gap:2px;margin-top:24px}
+  .foot-end a{margin-inline-start:0}
+}
+@media(max-width:380px){
+  .foot-nav a{font-size:15px;padding:10px 4px}
+  .foot-facts2{padding:6px 16px}
+}
+
+/* all 89 companies: suggestions scroll, weak-data companies in a compact grid */
+.suggest{max-height:min(360px,62vh);overflow-y:auto;overscroll-behavior:contain}
+.weak-head{margin-top:34px;font-size:27px}
+.weak-sub{color:var(--muted);margin-top:4px;max-width:52em}
+.companies-weak{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;margin-top:16px;align-items:start}
+.company.company-weak{padding:14px 16px}
+.company-weak .name{font-size:21px;flex-wrap:wrap}
+.company-weak .badge{font-size:12.5px;padding:2px 10px}
+.company-weak .nums{margin-top:6px}
+.company-weak .nums b{font-size:20px}
+@media(min-width:1024px){.companies-weak{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:639px){
+  .companies-weak{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .company.company-weak{padding:12px}
+  .company-weak .name{font-size:19px}
+}
+
+/* company name in Arabic and English, everywhere it appears */
+.names{min-width:0}
+.name-en{color:var(--muted);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:.62em;font-weight:600;overflow-wrap:anywhere}
+.company .name{align-items:flex-start}
+.company .names{display:grid;gap:1px;line-height:1.35}
+.company .name-en{display:block;font-size:15px}
+.company-weak .name-en{font-size:13.5px}
+.chip .name-en,.suggest .name-en{font-size:14px}
+.report-head h2 .name-en{font-size:22px}
+.cmp-table thead th .name-en{display:block;font-size:14px}
+@media(max-width:639px){.report-head h2 .name-en{font-size:18px}}
+
+/* companies preview: first row only at every width, rest behind a toggle */
+.companies-collapsed .companies>.company:nth-child(n+2){display:none}
+@media(min-width:522px){
+  .companies-collapsed .companies>.company:nth-child(n+3){display:none}
+  .companies-collapsed .companies>.company:nth-child(2){display:block}
+}
+@media(min-width:800px){
+  .companies-collapsed .companies>.company:nth-child(n+4){display:none}
+  .companies-collapsed .companies>.company:nth-child(3){display:block}
+}
+.companies-collapsed #companies-rest{display:none}
+.companies-toggle{display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:56px;margin-top:16px;padding:12px 20px;
+  background:var(--surface);border:1.5px solid var(--primary);border-radius:4px;
+  color:var(--primary);font-size:17px;font-weight:700;text-align:center;
+  transition:background .15s,color .15s}
+.companies-toggle:hover{background:var(--teal-soft)}
+.companies-toggle .chev{font-size:15px;line-height:1}
+#companies-rest .companies-toggle{margin-top:20px}
+@media print{
+  .companies-collapsed .companies>.company:nth-child(n+1){display:block}
+  .companies-collapsed #companies-rest{display:block}
+  .companies-toggle{display:none}
+}
+
+/* publishing policy: equal cards in every row, nothing spills out */
+.policy{grid-template-columns:minmax(0,1fr);align-items:stretch}
+.policy .m{min-width:0;height:100%;overflow-wrap:break-word}
+.policy p,.policy li{min-width:0;overflow-wrap:break-word}
+.policy [dir="ltr"]{overflow-wrap:anywhere}
+@media(min-width:640px){
+  .policy{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:800px){
+  .policy{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#search">تخطي لبحث الشركة</a>
@@ -21,22 +1296,19 @@
   </a>
   <ul class="navlinks">
     <li><a class="nav-search" href="#company-search" data-nav="company-search"><span class="lbl-full">ابحث عن شركة</span><span class="lbl-short">ابحث</span></a></li>
-    <li><a href="#featured-companies" data-nav="featured-companies"><span class="lbl-full">الأكتر ذكرًا</span><span class="lbl-short">الذكر</span></a></li>
-    <li><a href="#key-findings" data-nav="key-findings"><span class="lbl-full">أرقام سريعة</span><span class="lbl-short">أرقام</span></a></li>
     <li><a href="#econ" data-nav="econ">الاقتصاد</a></li>
     <li><a href="#market" data-nav="market"><span class="lbl-full">سوق الشغل</span><span class="lbl-short">السوق</span></a></li>
     <li><a href="#companies-sec" data-nav="companies-sec">الشركات</a></li>
-    <li><a href="#radar" data-nav="radar"><span class="lbl-full">إزاي بنقرأ الأرقام</span><span class="lbl-short">القراءة</span></a></li>
-    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية</span><span class="lbl-short">المنهجية</span></a></li>
-    <li><a href="#policy" data-nav="policy"><span class="lbl-full">سياسة النشر</span><span class="lbl-short">النشر</span></a></li>
+    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية والنشر</span><span class="lbl-short">المنهجية</span></a></li>
   </ul>
 </div></nav>
 
 <div class="meta"><div class="wrap">
-  <span class="meta-chip meta-updated"><span class="meta-label">آخر تحديث</span> <b>16 ديسمبر 2026</b> <span class="meta-extra">— النسخة النهائية بعد اكتمال السحب</span></span>
-  <span class="meta-chip meta-period"><span class="meta-label">فترة البيانات</span> <b>8 فبراير 2025 – 15 ديسمبر 2026</b></span>
-  <span class="meta-chip meta-sample"><span class="meta-label">العينة وقاعدة النسبة</span> <bdi dir="ltr">621</bdi> بوست اتجمع و<bdi dir="ltr">1,967</bdi> كومنت. كل الـ<b class="num">621</b> بوست متصنفين، وهم قاعدة نسب البوستات.</span>
-  <span class="meta-chip meta-source"><span class="meta-label">المصدر الوحيد</span> جروب <bdi dir="ltr">Don't work there (Tech ONLY)</bdi></span>
+  <span>آخر تحديث: <b>16 ديسمبر 2026</b> — النسخة النهائية بعد اكتمال السحب</span>
+  <span>فترة البيانات: <b>8 فبراير 2025 – 15 ديسمبر 2026</b></span>
+  <span>العينة: <b class="num">621</b> بوست اتجمع و<b class="num">1,967</b> كومنت</span>
+  <span>كل الـ<b class="num">621</b> بوست متصنفين، وهم قاعدة نسب البوستات</span>
+  <span>المصدر الوحيد: جروب <b dir="ltr">Don't work there (Tech ONLY)</b></span>
 </div></div>
 
 <header class="hero"><div class="wrap">
@@ -47,203 +1319,47 @@
 
   <form class="searchbox" id="company-search" role="search" novalidate>
     <label for="search">ابحث عن شركة</label>
-    <p class="field-error" id="search-error" role="alert"></p>
+    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — اكتب الاسم بالعربي أو بالإنجليزي، زي «فودافون» أو <span dir="ltr">Vodafone</span>، والهمزات والتاء المربوطة مش هتفرق. واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
+    تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
+    <p class="field-error" id="search-error" role="alert" style="margin-top:12px"></p>
     <div class="searchwrap"><div class="searchrow">
       <input id="search" type="search" autocomplete="off" enterkeyhint="search"
         role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
         aria-describedby="search-hint search-error" aria-invalid="false"
-        placeholder="فودافون أو Vodafone">
-      <button id="go" type="submit">شوف بيانات الشركة</button>
+        placeholder="مثال: فودافون أو Vodafone أو طلبات">
+      <button id="go" type="submit">شوف التقرير</button>
     </div>
-    <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div>
-    <p class="sr-only" id="search-results-live" role="status" aria-live="polite" aria-atomic="true"></p></div>
-    <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — اكتب الاسم بالعربي أو بالإنجليزي، زي «فودافون» أو <span dir="ltr">Vodafone</span>، والهمزات والتاء المربوطة مش هتفرق. واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
-    تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
-    <details class="warn note acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> ذكر الشركة مش تجربة شغل، وعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
-    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف. اكتشاف الأسماء ممكن يلقط ذكر مش حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p></div></details>
-    <div class="search-status">
-      <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
-      <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
-      <a class="search-alt" href="#compare">أو قارن شركتين جنب بعض ←</a>
-    </div>
-  </form>
-
-  <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
-
-  <section id="compare" class="compare-section" aria-labelledby="compare-h">
-    <div class="compare-head">
-      <h2 id="compare-h">قارن شركتين جنب بعض</h2>
-      <p>اختار شركتين وشوف بيانات الذكر والكومنتات والتفاصيل المتاحة جنب بعض. المقارنة وصفية، من غير حكم جودة أو فائز.</p>
-    </div>
-    <div class="card compare-card">
+    <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
+    <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — عدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
+    <div class="note-body"><p>البوست ممكن يكون سؤال أو إعلان وظيفة أو كلام عن منصة توظيف،
+    فعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور لأي شركة. وعدد الذكر نفسه تقريبي:
+    في عينة التحقق كان اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span>
+    داخل قاموس الشركات، يعني في ذكر مكتشف بيطلع مش ذكر حقيقي، وشركات بره القاموس ممكن تفوتنا أصلًا.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <div class="chips" id="chips"><span>الأكتر ذكرًا دلوقتي:</span></div>
+    <div class="compare" id="compare">
+      <h2>قارن شركتين جنب بعض</h2>
       <div class="compare-row">
         <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
         <span class="vs" aria-hidden="true">مقابل</span>
         <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
-        <button type="button" id="compare-go">قارن بيانات الشركتين</button>
+        <button type="button" id="compare-go">قارن</button>
       </div>
-      <div class="compare-result" id="compare-result" aria-live="polite">
-        <p class="cmp-idle">دوس «قارن بيانات الشركتين» تشوف المتاح — أو غيّرهم الأول. المقارنة وصفية، من غير فائز.</p>
-      </div>
-      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية لبيانات الشركتين المتاحة</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p></div></details>
+      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية للذكر والكومنتات بس</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
+      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+      <div class="compare-result" id="compare-result" aria-live="polite"></div>
     </div>
-  </section>
+    <div class="search-status">
+      <p id="search-status" role="status" aria-live="polite">لسه ما اخترتش شركة — اكتب اسم أو دوس على واحدة من اللي فوق.</p>
+      <button class="clearbtn" id="clear" type="button" hidden>امسح البحث</button>
+    </div>
+  </form>
+
+  <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
 </div></header>
 
 <main class="wrap">
 
-<section id="featured-companies" class="featured-companies" aria-labelledby="featured-companies-h">
-  <h2 id="featured-companies-h">الأكتر ذكرًا</h2>
-  <div class="chips" id="chips"></div>
-</section>
-
-<section id="key-findings" class="key-findings" aria-labelledby="key-findings-h">
-  <h2 id="key-findings-h">أرقام من العينة</h2>
-  <div class="finding-grid" id="key-finding-cards"></div>
-</section>
-
-<section id="econ" aria-labelledby="econ-h">
-  <div class="sec-head">
-    <h2 id="econ-h">الناس بتتكلم عن الاقتصاد قد إيه؟</h2>
-    <p>قلب الصفحة هو الإحصائيات: كلام من الأرض عن الغلاء والدولار والتسريح والهجرة والريموت بالدولار، ربع بربع على مدار سنتين تقريبًا. أرقام التصنيف إشارات تقريبية، مش قياس مضبوط.</p>
-  </div>
-
-  <div class="card">
-    <h3>التصنيف بالكلمات بيقدّر إن بوست من كل 8 تقريبًا بيلمس الاقتصاد <span class="confidence-slot" data-confidence="economy"></span><span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست متصنف</span></h3>
-    <div class="bignum low-confidence"><span class="v num low-confidence-number">~12.1%</span>
-      <span class="of">تقريبًا <span class="num">75</span> بوست اقتصادي من أصل <span class="num">621</span></span></div>
-    <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح.</p>
-    <details class="note plain acc"><summary>ليه الرقم ده تقريبي؟</summary><div class="note-body"><p>دقة التصنيف موضحة في قسم المنهجية؛ النسبة ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p></div></details>
-    <p class="base-note">القاعدة: <bdi dir="ltr">~75 ÷ 621</bdi>.</p>
-    <details class="warn note acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> فرق <span class="num">+3.9</span> نقطة بين ربعين كافيين مش دليل اتجاه.</span></summary>
-    <div class="note-body"><p>ملحوظة بحذر: الربعين الكافيين بس كانوا <span class="num">10.6%</span> في 2025-Q2
-      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3 (<span class="num">21 ÷ 145</span>)،
-      فرق <span class="num">+3.9</span> نقطة. أي خط بين ربعين شكله اتجاه وهو مش دليل،
-      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p></div></details>
-
-    <h3 class="card-subhead">نسبة البوستات الاقتصادية من كل بوستات الربع</h3>
-    <details class="note plain acc note-tight"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> الأرباع الأقل من <span class="num">100</span> بوست أرقام رقيقة.</span></summary>
-    <div class="note-body"><p>الترند بيترسم بس للأرباع اللي فيها <span class="num">100</span> بوست أو أكتر — ودول ربعين بس لحد دلوقتي.
-    باقي الأرباع أرقام خام «رقيقة»، تتقري بحذر ومش دليل على اتجاه. حجم عينة كل ربع مكتوب تحته.</p></div></details>
-    <div class="qchart" id="qchart" role="img"
-      aria-label="نسب تقريبية للبوستات الاقتصادية بالربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113، 2025-Q3 ‏13.3% من 60، 2025-Q4 ‏7.7% من 26، 2026-Q1 ‏13.4% من 67، 2026-Q2 ‏12.2% من 90، 2026-Q3 ‏14.5% من 145، 2026-Q4 ‏6.2% من 48. الأرباع أقل من 100 بوست رقيقة ومخططة."></div>
-    <div class="legend">
-      <span><i class="solid"></i>ربع كافي للترند (<bdi dir="ltr">100+</bdi> بوست)</span>
-      <span><i class="hatch"></i>ربع رقيق (أقل من 100) — رقم خام بس</span>
-    </div>
-    <p class="base-note">القاعدة: بوستات الاقتصاد ÷ كل بوستات الربع.</p>
-    <details class="disclose"><summary>جدول الأرباع بالتفصيل — عدد البوستات وحجم العينة لكل ربع</summary><div class="qtable" id="qtable"></div></details>
-  </div>
-
-  <div class="card">
-    <h3>إيه اللي ظهر أكتر في تصنيف الكلمات الاقتصادي؟ <span class="confidence-slot" data-confidence="economy"></span><span class="confidence-slot" data-confidence="topics"></span><span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
-    <div class="bignum low-confidence"><span class="v num low-confidence-number">~34</span>
-      <span class="of">تقريبًا بوست عن التسريح وندرة الشغل (<span class="num">5.5%</span> من كل البوستات)</span></div>
-    <p class="interpret">اللي التصنيف بيقترحه — من غير جزم — إن الكلام الاقتصادي أقرب لكلام عن <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة، وترتيب المواضيع والفروق الصغيرة ممكن يتبدلوا مع تصنيف أدق.</p>
-    <p class="base-note">القاعدة: العدد ÷ <span class="num">621</span>.</p>
-    <details class="note plain acc note-spaced"><summary>ليه الرقم ده تقريبي؟</summary>
-      <div class="note-body"><p>البوست الواحد ممكن يلمس أكتر من موضوع، فالنسب ما بتتجمعش لـ<span class="num">100%</span>.</p></div></details>
-    <div class="themes">
-      <div class="theme low-confidence"><div class="v">~<span class="num">34</span> <small>~<span class="num">5.5%</span></small></div><div class="l">تسريح وندرة شغل</div>
-        <p>الأعلى في التصنيف الحالي، بس الفارق عن اللي بعده مش مضمون بدقة التصنيف دي.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">23</span> <small>~<span class="num">3.7%</span></small></div><div class="l">هجرة وسفر وريموت بالدولار</div>
-        <p>الكلام عن الشغل بره أو بالدولار من جوه مصر.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">13</span> <small>~<span class="num">2.1%</span></small></div><div class="l">فريلانس كمهرب</div>
-        <p>الفريلانس كبديل أو دخل إضافي جنب الوظيفة.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">10</span> <small>~<span class="num">1.6%</span></small></div><div class="l">دولار وجنيه وتعويم</div>
-        <p>سعر الصرف وقيمة الجنيه وتأثيرهم على المرتب.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">1</span> <small>~<span class="num">0.2%</span></small></div><div class="l">غلاء ومعيشة صريحة</div>
-        <p>ذكر صريح للغلاء وتكلفة المعيشة — قليل كتصنيف مباشر، وده حد من حدود التصنيف بالكلمات.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="market" aria-labelledby="market-h">
-  <div class="sec-head">
-    <h2 id="market-h">سوق الشغل بيقول إيه في الجروب؟</h2>
-  </div>
-
-  <div class="card">
-    <h3>التصنيف بيقول إن الأسئلة هي الأكبر <span class="confidence-slot" data-confidence="postType"></span><span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست متصنف</span></h3>
-    <div class="bignum low-confidence"><span class="v num low-confidence-number">~39.5%</span>
-      <span class="of">تقريبًا <span class="num">245</span> بوست اتصنف سؤال عن معلومة من أصل <span class="num">621</span></span></div>
-    <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة تقريبًا <span class="num">5</span> بس (<span class="num">0.8%</span>). الأسئلة حاضرة بقوة على الأرجح، لكن النسب دي مش قياس موثوق.</p>
-    <details class="note plain acc"><summary>ليه الرقم ده تقريبي؟</summary><div class="note-body"><p>دقة نوع البوست موضحة في قسم المنهجية، وعدد التجارب السلبية الحقيقي ممكن يكون مختلف تمامًا عن اللي التصنيف رصده.</p></div></details>
-    <h3 class="card-subhead">المواضيع زي ما التصنيف رصدها <span class="confidence-slot" data-confidence="topics"></span></h3>
-    <p class="base-note">القاعدة: العدد ÷ <span class="num">621</span> للبوستات، و<span class="num">245 ÷ 621</span> للأسئلة.</p>
-    <details class="note plain acc"><summary>ليه الرقم ده تقريبي؟</summary>
-      <div class="note-body"><p>البوست الواحد ممكن يبقى في أكتر من موضوع، والفروق الصغيرة في التصنيف مش مضمونة.</p></div></details>
-    <div class="bars" id="postThemes"></div>
-  </div>
-
-  <div class="grid2 grid2-flush">
-    <div class="card">
-      <h3>الانترفيو والانتظار <span class="confidence-slot" data-confidence="topics"></span><span class="nchip"><bdi dir="ltr">n = <span class="num">1,967</span></bdi> كومنت</span></h3>
-      <div class="bignum medium-confidence"><span class="v num medium-confidence-number">~74</span>
-        <span class="of">تقريبًا بوست اتصنف عن الـ ghosting والانتظار (<span class="num">11.9%</span> من البوستات)</span></div>
-      <p class="interpret">الانتظار بعد الانترفيو ظاهر في التصنيف، ودي إشارة للحضور مش عدّ مضبوط.</p>
-      <p class="base-note">القاعدة: <span class="num">~74 ÷ 621</span> للبوستات · <span class="num">~35 ÷ 1,967</span> للكومنتات.</p>
-      <div class="bars" id="interview"></div>
-    </div>
-    <div class="card">
-      <h3>الأدوار اللي الكلام عليها أكتر <span class="confidence-slot" data-confidence="roles"></span><span class="nchip"><bdi dir="ltr">n = <span class="num">621</span></bdi> بوست</span></h3>
-      <div class="bignum"><span class="v num strong-confidence-number">79</span>
-        <span class="of">بوست ذكر Data / AI (<span class="num">12.7%</span>) — الأعلى بين الأدوار</span></div>
-      <p class="interpret">تصنيف الأدوار هو الأقوى بين التصنيفات في عينة التحقق — وبرضه بيعكس مين بيتكلم في الجروب أكتر ما بيعكس السوق كله.</p>
-      <p class="base-note">ذكر الدور في البوستات. القاعدة: العدد ÷ <span class="num">621</span>.</p>
-      <div class="bars" id="roles"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>المرتبات: أرقام مرصودة بدقة ضعيفة، ومش كفاية للحكم <span class="confidence-slot" data-confidence="salaryDetection"></span><span class="nchip"><bdi dir="ltr">n ≈ <span class="num">30</span></bdi> رقم مرتب</span></h3>
-    <div class="bignum"><span class="v num">0</span>
-      <span class="of">نطاقات مرتبات منشورة لحد دلوقتي</span></div>
-    <details class="note plain acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> الأرقام لسه مش منسوبة بثقة لشركة أو دور.</span></summary>
-    <div class="note-body"><p>التصنيف رصد تقريبًا <span class="num">30</span> رقم مرتب في العينة كلها
-    (حوالي <span class="num">12</span> بوست و<span class="num">13</span> كومنت، وبعضها فيه أكتر من رقم)،
-    ومش منسوبة بثقة لشركة أو دور معين، ودقة رصد المرتبات ضعيفة؛ جزء من اللي اترصد كرقم مرتب ممكن ما يكونش رقم مرتب أصلًا، فحتى العدد نفسه تقريبي. عشان كده <b>مفيش median ولا range معروض لأي شركة أو دور</b> —
-    الرقم الواحد المضلل أخطر من مفيش رقم. النطاق هيظهر بس لما شريحة (شركة أو دور ومستوى) توصل
-    <span class="num">5</span> أرقام منسوبة على الأقل، وهنعرضه كنطاق مش رقم واحد، مع عدد الأرقام ودرجة تحققها.</p></div></details>
-    <p class="base-note">القاعدة: العدد ÷ <span class="num">30</span> رقم مرتب.</p>
-    <div class="themes">
-      <div class="theme low-confidence"><div class="v">~<span class="num">3</span> <small>~<span class="num">10%</span></small></div><div class="l">درجة A — تجربة أو عرض حقيقي</div>
-        <p>رقم من صاحبه أو من offer فعلي.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">11</span> <small>~<span class="num">36.7%</span></small></div><div class="l">درجة B — اتكرر في أكتر من بوست</div>
-        <p>نفس الرقم ظهر في بوستين مختلفين على الأقل.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">11</span> <small>~<span class="num">36.7%</span></small></div><div class="l">درجة C — سؤال أو سمع</div>
-        <p>رقم في سؤال أو كلام منقول، مش متأكد منه.</p></div>
-      <div class="theme low-confidence"><div class="v">~<span class="num">5</span></div><div class="l">غير متحقق — ذكر منفرد مش من صاحبه</div>
-        <p>ظهر مرة واحدة من غير نسبة لتجربة مباشرة أو عرض.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="companies-sec" aria-labelledby="companies-h">
-  <div class="sec-head">
-    <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">89</span> شركة <span class="confidence-slot" data-confidence="companyDetection"></span></h2>
-    <p>دول كل اللي اترصد ذكرهم في العينة — بما فيهم الذكر بالعربي والشركات الصغيرة والمحلية — مرتبين بعدد مرات الذكر. الرقم تقريبي، واكتشاف الأسماء ممكن يلقط ذكر مش حقيقي ويفوّت أسماء بره القاموس. اللي اتذكرت أقل من <span class="num">5</span> مرات
-    عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، ومفيش سكور ولا اتجاه لأي شركة لحد دلوقتي.
-    دوس على أي شركة تشوف بياناتها، أو ابحث عنها وقارن بياناتها من فوق.</p>
-  </div>
-  <div class="companies" id="companies"></div>
-  <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر (<span class="num">82</span> شركة)</h3>
-  <p class="weak-sub">عدد مرات الذكر بس هو اللي معروض هنا، من غير سكور ولا اتجاه ولا مقارنة جودة —
-  بوست أو اتنين ما يعملوش سمعة لشركة، فخد الرقم على إنه «اتذكرت» مش «اتقيّمت».</p>
-  <details class="weak-companies-disclosure" id="weak-companies">
-    <summary><span class="weak-summary-open">اعرض الكل</span><span class="weak-summary-close">إخفاء القائمة</span><span class="weak-count"><span class="num">82</span> شركة</span></summary>
-    <div class="weak-filter">
-      <label for="weak-company-filter">فلتر الشركات الضعيفة</label>
-      <input id="weak-company-filter" type="search" autocomplete="off" placeholder="اكتب اسم شركة بالعربي أو بالإنجليزي">
-      <p id="weak-filter-status" role="status" aria-live="polite">82 شركة</p>
-      <p id="weak-filter-empty" hidden>مفيش شركة بالاسم ده في مجموعة البيانات الضعيفة.</p>
-    </div>
-    <div class="companies-weak" id="companies-weak"></div>
-  </details>
-</section>
-
-<section id="radar" aria-labelledby="radar-h">
+<section aria-labelledby="radar-h">
   <div class="sec-head">
     <h2 id="radar-h">إزاي بنقرأ الأرقام من غير ما نكذب عليك؟</h2>
     <p>الرقم الأساسي عندنا هو عدد التجارب المستقلة المؤكدة، وعدد مرات الذكر والكومنتات أرقام ثانوية. لحد دلوقتي التجارب المؤكدة لسه مش محسوبة لأي شركة، فمفيش اتجاه لأي حد.
@@ -255,15 +1371,165 @@
     <div class="r"><div class="n num">50+</div><p><b>ترتيب</b> — بس هنا يبقى في ترتيب أو سكور. لحد دلوقتي مفيش شركة وصلت، فمفيش ترتيب.</p></div>
     <div class="r"><div class="n num">5+</div><p><b>مرتبات</b> — مفيش median ولا range لأي شركة أو دور غير لما يبقى عندنا 5 أرقام منسوبة على الأقل.</p></div>
   </div>
-  <details class="warn note acc"><summary><span class="lead"><b>العتبات بتتحسب من التجارب المستقلة المؤكدة</b> — مش بعدد مرات الذكر.</span></summary>
-  <div class="note-body"><p>أي سكور مستقبلي هيتظبط بـ Bayesian shrinkage (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب)
-  عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p></div></details>
+  <details class="warn note acc"><summary><span class="lead"><b>ذكر الشركة مش تجربة شغل</b> — حتى اللي عدّوا <span class="num">10</span> مرات ذكر لسه من غير اتجاه أو سكور.</span></summary>
+  <div class="note-body"><p>البوست ممكن يكون سؤال، إعلان وظيفة، أو كلام عن منصة توظيف. عشان كده حتى الشركتين اللي عدّوا
+  <span class="num">10</span> مرات ذكر لسه من غير اتجاه أو سكور، لحد ما نتأكد إن الذكر ده تجارب حقيقية مستقلة.</p>
+  <p>وأي سكور مستقبلي هيتظبط بـ Bayesian shrinkage (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب)
+  عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+</section>
+
+<section id="econ" aria-labelledby="econ-h">
+  <div class="sec-head">
+    <h2 id="econ-h">الناس بتتكلم عن الاقتصاد قد إيه؟</h2>
+    <p>قلب الصفحة هو الإحصائيات: كلام من الأرض عن الغلاء والدولار والتسريح والهجرة والريموت بالدولار،
+    ربع بربع على مدار سنتين تقريبًا — بس دي تقديرات تصنيف بالكلمات، ودقة تصنيف الاقتصاد في عينة التحقق
+    F1 <span class="num">0.53</span> بس، فالأرقام دي إشارة تقريبية مش قياس مضبوط.</p>
+  </div>
+
+  <div class="card">
+    <h3>التصنيف بالكلمات بيقدّر إن بوست من كل 8 تقريبًا بيلمس الاقتصاد <span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
+    <div class="bignum"><span class="v num">12.1%</span>
+      <span class="of"><span class="num">75</span> بوست اقتصادي من أصل <span class="num">621</span></span></div>
+    <p class="interpret">القراءة الحذرة: الكلام الاقتصادي حاضر، بس مش هو أغلب الجروب على الأرجح. وبدقة تصنيف F1 <span class="num">0.53</span> النسبة دي ممكن تكون أعلى أو أقل من الحقيقة بفرق معتبر، فما تتاخدش كرقم نهائي.</p>
+    <details class="note plain acc"><summary><span class="lead"><b>قاعدة النسبة:</b> <span class="num">75 ÷ 621</span> بوست متصنف.</span></summary>
+    <div class="note-body"><p>كل البوستات اللي اتجمعت (<span class="num">621</span>) متصنفة، وهي مقام النسبة.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <details class="warn note acc"><summary><span class="lead"><b>نقطتين مش ترند</b> — فرق <span class="num">+3.9</span> نقطة بين ربعين كافيين مش دليل اتجاه.</span></summary>
+    <div class="note-body"><p>ملحوظة بحذر: الربعين الكافيين بس كانوا <span class="num">10.6%</span> في 2025-Q2
+      (<span class="num">12 ÷ 113</span>) و<span class="num">14.5%</span> في 2026-Q3 (<span class="num">21 ÷ 145</span>)،
+      فرق <span class="num">+3.9</span> نقطة. أي خط بين ربعين شكله اتجاه وهو مش دليل،
+      والفرق ده في حجم تذبذب عينة بالحجم ده، وفوقه خطأ تصنيف الاقتصاد نفسه (F1 <span class="num">0.53</span>)، فممكن يختفي أو يعكس مع ربع كافي تالت، ومش هنبني عليه حكم لحد ما يبقى عندنا أرباع كافية أكتر وتصنيف أدق.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+
+    <h3 style="margin-top:26px">نسبة البوستات الاقتصادية من كل بوستات الربع</h3>
+    <details class="note plain acc" style="margin-top:10px;margin-bottom:14px"><summary><span class="lead"><b>الترند للأرباع الكافية بس</b> (<span class="num">100</span>+ بوست) — الباقي أرقام رقيقة تتقري بحذر.</span></summary>
+    <div class="note-body"><p>الترند بيترسم بس للأرباع اللي فيها <span class="num">100</span> بوست أو أكتر — ودول ربعين بس لحد دلوقتي.
+    باقي الأرباع أرقام خام «رقيقة»، تتقري بحذر ومش دليل على اتجاه. حجم عينة كل ربع مكتوب تحته.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <div class="qchart" id="qchart" role="img"
+      aria-label="نسبة البوستات الاقتصادية بالربع: 2025-Q1 ‏12.5% من 72 بوست، 2025-Q2 ‏10.6% من 113، 2025-Q3 ‏13.3% من 60، 2025-Q4 ‏7.7% من 26، 2026-Q1 ‏13.4% من 67، 2026-Q2 ‏12.2% من 90، 2026-Q3 ‏14.5% من 145، 2026-Q4 ‏6.2% من 48. الأرباع أقل من 100 بوست رقيقة ومخططة."></div>
+    <div class="legend">
+      <span><i class="solid"></i>ربع كافي للترند (100+ بوست)</span>
+      <span><i class="hatch"></i>ربع رقيق (أقل من 100) — رقم خام بس</span>
+    </div>
+    <details class="note plain acc"><summary><span class="lead"><b>قاعدة نسبة كل ربع:</b> بوستاته الاقتصادية ÷ كل بوستات الربع نفسه.</span></summary>
+    <div class="note-body"><p>n مكتوب تحت كل عمود، ومجموع بوستات الأرباع <span class="num">621</span> وهو نفس قاعدة نسب البوستات.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <details class="disclose"><summary>جدول الأرباع بالتفصيل — عدد البوستات وحجم العينة لكل ربع</summary><div class="qtable" id="qtable"></div></details>
+  </div>
+
+  <div class="card">
+    <h3>إيه اللي ظهر أكتر في تصنيف الكلمات الاقتصادي؟ <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+    <div class="bignum"><span class="v num">34</span>
+      <span class="of">بوست عن التسريح وندرة الشغل (<span class="num">5.5%</span> من كل البوستات)</span></div>
+    <p class="interpret">اللي التصنيف بيقترحه — من غير جزم، لأن دقة المواضيع F1 <span class="num">0.58</span>
+    والاقتصاد F1 <span class="num">0.53</span> — إن الكلام الاقتصادي أقرب لكلام عن
+    <b>الأمان الوظيفي والمخرج</b> منه لشكوى عامة، وترتيب المواضيع تحت ممكن يتبدل مع تصنيف أدق.</p>
+    <details class="note plain acc" style="margin-top:14px"><summary><span class="lead"><b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">621</span> بوست متصنف.</span></summary>
+    <div class="note-body"><p>عدد البوستات اللي لمست كل موضوع على مدار الفترة كلها، والبوست الواحد ممكن يلمس أكتر من موضوع فالنسب ما بتتجمعش لـ<span class="num">100%</span>.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <div class="themes">
+      <div class="theme"><div class="v"><span class="num">34</span> <small><span class="num">5.5%</span></small></div><div class="l">تسريح وندرة شغل</div>
+        <p>الأعلى في التصنيف الحالي، بس الفارق عن اللي بعده مش مضمون بدقة التصنيف دي.</p></div>
+      <div class="theme"><div class="v"><span class="num">23</span> <small><span class="num">3.7%</span></small></div><div class="l">هجرة وسفر وريموت بالدولار</div>
+        <p>الكلام عن الشغل بره أو بالدولار من جوه مصر.</p></div>
+      <div class="theme"><div class="v"><span class="num">13</span> <small><span class="num">2.1%</span></small></div><div class="l">فريلانس كمهرب</div>
+        <p>الفريلانس كبديل أو دخل إضافي جنب الوظيفة.</p></div>
+      <div class="theme"><div class="v"><span class="num">10</span> <small><span class="num">1.6%</span></small></div><div class="l">دولار وجنيه وتعويم</div>
+        <p>سعر الصرف وقيمة الجنيه وتأثيرهم على المرتب.</p></div>
+      <div class="theme"><div class="v"><span class="num">1</span> <small><span class="num">0.2%</span></small></div><div class="l">غلاء ومعيشة صريحة</div>
+        <p>ذكر صريح للغلاء وتكلفة المعيشة — قليل كتصنيف مباشر، وده حد من حدود التصنيف بالكلمات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="market" aria-labelledby="market-h">
+  <div class="sec-head">
+    <h2 id="market-h">سوق الشغل بيقول إيه في الجروب؟</h2>
+  </div>
+
+  <div class="card">
+    <h3>التصنيف بيقول إن الأسئلة هي الأكبر — بس دقته ضعيفة <span class="nchip">n = <span class="num">621</span> بوست متصنف</span></h3>
+    <div class="bignum"><span class="v num">39.5%</span>
+      <span class="of"><span class="num">245</span> بوست اتصنف سؤال عن معلومة من أصل <span class="num">621</span></span></div>
+    <p class="interpret">والبوستات اللي اتصنفت تجارب سلبية صريحة <span class="num">5</span> بس (<span class="num">0.8%</span>).
+    بس خد بالك: دقة تصنيف نوع البوست في عينة التحقق <span class="num">49.5%</span> بس،
+    فالنسب دي والترتيب ده <b>مش موثوقين كقياس</b> — أقصى ما يقولوه إن الأسئلة حاضرة بقوة على الأرجح،
+    وإن عدد التجارب السلبية الحقيقي ممكن يكون مختلف تمامًا عن اللي التصنيف رصده.</p>
+    <h3 style="margin-top:26px">المواضيع زي ما التصنيف رصدها (F1 <span class="num">0.58</span> — ترتيب تقريبي)</h3>
+    <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">621</span> بوست متصنف.</span></summary>
+    <div class="note-body"><p>مواضيع البوستات، والبوست ممكن يبقى في أكتر من موضوع. ونسبة الأسئلة فوق بنفس القاعدة: <span class="num">245 ÷ 621</span>. دقة تصنيف المواضيع F1 <span class="num">0.58</span>، فالأعداد والترتيب تقريبيين والفروق الصغيرة بين موضوع والتاني مش ذات معنى.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <div class="bars" id="postThemes"></div>
+  </div>
+
+  <div class="grid2" style="margin-top:0">
+    <div class="card" style="margin-top:22px">
+      <h3>الانترفيو والانتظار <span class="nchip">n = <span class="num">1,967</span> كومنت</span></h3>
+      <div class="bignum"><span class="v num">74</span>
+        <span class="of">بوست اتصنف عن الـ ghosting والانتظار (<span class="num">11.9%</span> من البوستات)</span></div>
+      <p class="interpret">الانتظار بعد الانترفيو بيظهر كتير في التصنيف، واتصنف كمان في
+      <span class="num">35</span> كومنت (<span class="num">1.8%</span>) — ودي أعداد موضوعات بدقة F1 <span class="num">0.58</span>،
+      فهي إشارة على الحضور مش عدّ مضبوط.</p>
+      <details class="note plain acc" style="margin-top:14px"><summary><span class="lead"><b>قاعدة كل نسبة هنا:</b> العدد ÷ <span class="num">1,967</span> كومنت — غير قاعدة البوستات.</span></summary>
+      <div class="note-body"><p>ذكر مراحل الانترفيو في الكومنتات. ونسبة الانتظار فوق: <span class="num">74 ÷ 621</span> بوست، و<span class="num">35 ÷ 1,967</span> كومنت.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+      <div class="bars" id="interview"></div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>الأدوار اللي الكلام عليها أكتر <span class="nchip">n = <span class="num">621</span> بوست</span></h3>
+      <div class="bignum"><span class="v num">79</span>
+        <span class="of">بوست ذكر Data / AI (<span class="num">12.7%</span>) — الأعلى بين الأدوار</span></div>
+      <p class="interpret">بعده Junior وبعدين Backend. تصنيف الأدوار هو الأقوى في عينة التحقق
+      (F1 <span class="num">0.82</span>)، فده أمتن قسم تصنيفي في الصفحة — وبرضه بيعكس مين بيتكلم في الجروب أكتر ما بيعكس السوق كله.</p>
+      <p class="sub" style="margin-top:14px">ذكر الدور في البوستات. <b>قاعدة كل نسبة:</b> العدد ÷ <span class="num">621</span> بوست متصنف.</p>
+      <div class="bars" id="roles"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>المرتبات: أرقام مرصودة بدقة ضعيفة، ومش كفاية للحكم <span class="nchip">n = <span class="num">30</span> رقم مرتب</span></h3>
+    <div class="bignum"><span class="v num">0</span>
+      <span class="of">نطاقات مرتبات منشورة لحد دلوقتي</span></div>
+    <details class="note plain acc"><summary><span class="lead"><b>مفيش نطاق مرتبات لسه</b> — الأرقام اللي عندنا مش منسوبة بثقة لشركة أو دور.</span></summary>
+    <div class="note-body"><p>التصنيف رصد <span class="num">30</span> رقم مرتب في العينة كلها
+    (<span class="num">12</span> بوست و<span class="num">13</span> كومنت، وبعضها فيه أكتر من رقم)،
+    ومش منسوبة بثقة لشركة أو دور معين، وفوق كده دقة رصد المرتبات في عينة التحقق precision <span class="num">0.47</span> بس، يعني جزء كبير من اللي اترصد كرقم مرتب ممكن ما يكونش رقم مرتب أصلًا، فحتى العدد نفسه تقريبي. عشان كده <b>مفيش median ولا range معروض لأي شركة أو دور</b> —
+    الرقم الواحد المضلل أخطر من مفيش رقم. النطاق هيظهر بس لما شريحة (شركة أو دور ومستوى) توصل
+    <span class="num">5</span> أرقام منسوبة على الأقل، وهنعرضه كنطاق مش رقم واحد، مع عدد الأرقام ودرجة تحققها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
+    <p class="base-note"><b>قاعدة نسب درجات التحقق:</b> العدد ÷ <span class="num">30</span> رقم مرتب رصده التصنيف (precision <span class="num">0.47</span> في عينة التحقق، فالقاعدة نفسها تقريبية). <a href="#method">المنهجية</a></p>
+    <div class="themes">
+      <div class="theme"><div class="v"><span class="num">3</span> <small><span class="num">10%</span></small></div><div class="l">درجة A — تجربة أو عرض حقيقي</div>
+        <p>رقم من صاحبه أو من offer فعلي.</p></div>
+      <div class="theme"><div class="v"><span class="num">11</span> <small><span class="num">36.7%</span></small></div><div class="l">درجة B — اتكرر في أكتر من بوست</div>
+        <p>نفس الرقم ظهر في بوستين مختلفين على الأقل.</p></div>
+      <div class="theme"><div class="v"><span class="num">11</span> <small><span class="num">36.7%</span></small></div><div class="l">درجة C — سؤال أو سمع</div>
+        <p>رقم في سؤال أو كلام منقول، مش متأكد منه.</p></div>
+      <div class="theme"><div class="v"><span class="num">0</span></div><div class="l">نطاقات مرتبات منشورة</div>
+        <p>مفيش شريحة وصلت 5 أرقام منسوبة لسه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="companies-sec" class="companies-collapsed" aria-labelledby="companies-h">
+  <div class="sec-head">
+    <h2 id="companies-h">كل الشركات اللي اتذكرت — <span class="num">89</span> شركة</h2>
+    <p>دول كل اللي اترصد ذكرهم في العينة — بما فيهم الذكر بالعربي والشركات الصغيرة والمحلية — مرتبين بعدد مرات الذكر، وعدد الذكر تقريبي
+    (اكتشاف الشركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس،
+    وشركات بره القاموس ممكن تكون فايتة). اللي اتذكرت أقل من <span class="num">5</span> مرات
+    عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، ومفيش سكور ولا اتجاه لأي شركة لحد دلوقتي.
+    دوس على أي شركة تشوف تقريرها، أو ابحث عنها وقارنها من فوق.</p>
+  </div>
+  <div class="companies" id="companies"></div>
+  <button type="button" class="companies-toggle" id="companies-toggle"
+    aria-expanded="false" aria-controls="companies companies-rest">اعرض باقي الشركات — <span class="num">86</span> شركة، منهم <span class="num">82</span> بيانات ضعيفة <span class="chev" aria-hidden="true">▾</span></button>
+  <div id="companies-rest">
+    <h3 class="weak-head">بيانات ضعيفة — أقل من <span class="num">5</span> مرات ذكر (<span class="num">82</span> شركة)</h3>
+    <p class="weak-sub">عدد مرات الذكر بس هو اللي معروض هنا، من غير سكور ولا اتجاه ولا مقارنة جودة —
+    بوست أو اتنين ما يعملوش سمعة لشركة، فخد الرقم على إنه «اتذكرت» مش «اتقيّمت».</p>
+    <div class="companies-weak" id="companies-weak"></div>
+    <button type="button" class="companies-toggle" id="companies-toggle-bottom"
+      aria-expanded="false" aria-controls="companies companies-rest">اخفي باقي الشركات <span class="chev" aria-hidden="true">▴</span></button>
+  </div>
 </section>
 
 <section id="method" aria-labelledby="method-h">
   <div class="sec-head">
     <h2 id="method-h">المنهجية، بصراحة كاملة</h2>
-    <p>دي إحصائيات من عينة مش من تعداد. <b>ذكر الشركة مش تجربة شغل</b>، والإفصاح المنهجي هنا منظم وفق مبادئ AAPOR: المصدر، العينة، التصنيف، والقيود — عشان تعرف تثق في إيه وتشك في إيه.</p>
+    <p>دي إحصائيات من عينة مش من تعداد، والإفصاح المنهجي هنا منظم وفق مبادئ AAPOR: المصدر، العينة، التصنيف، والقيود — عشان تعرف تثق في إيه وتشك في إيه.</p>
     <p class="core-warn"><b>عينة تحقق التصنيف خلصت:</b> تصنيف يدوي أعمى لـ<span class="num">200</span> بوست —
     نوع البوست <span class="num">49.5%</span> والمشاعر <span class="num">66.5%</span>،
     فمشاعر الشركات <b>مش هتتنشر من الكلمات لوحدها</b>، وباقي أرقام الصفحة تقريبية بدرجات مختلفة.</p>
@@ -271,15 +1537,19 @@
     <div class="note-body">
     <p>قارنا تصنيف الكلمات بتصنيف يدوي أعمى لـ<span class="num">200</span> بوست، ودي النتيجة بصراحة:</p>
     <p><b>نوع البوست:</b> دقة <span class="num">49.5%</span> — ضعيفة، فنسب الأنواع (أسئلة، تجارب) مش قياس موثوق.</p>
-    <p><b>المشاعر:</b> دقة <span class="num">66.5%</span>، بس الإيجابي <bdi dir="ltr">precision <span class="num">0.07</span></bdi>
-    والسلبي <bdi dir="ltr">recall <span class="num">0.15</span></bdi> — يعني أغلب اللي بيتصنف إيجابي مش إيجابي فعلًا،
+    <p><b>المشاعر:</b> دقة <span class="num">66.5%</span>، بس الإيجابي precision <span class="num">0.07</span>
+    والسلبي recall <span class="num">0.15</span> — يعني أغلب اللي بيتصنف إيجابي مش إيجابي فعلًا،
     وأغلب السلبي الحقيقي بيفوت التصنيف. عشان كده <b>مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها</b> وشلناها من تقارير الشركات والمقارنة.</p>
-    <p><b>المواضيع:</b> <bdi dir="ltr">F1 <span class="num">0.58</span></bdi>، و<b>الاقتصاد:</b> <bdi dir="ltr">F1 <span class="num">0.53</span></bdi> — إشارات تقريبية، والترتيب والفروق الصغيرة مش مضمونة.</p>
-    <p><b>الأدوار:</b> <bdi dir="ltr">F1 <span class="num">0.82</span></bdi> — الأقوى في التحقق، فهو أمتن تصنيف في الصفحة.</p>
-    <p><b>الشركات:</b> <bdi dir="ltr">precision <span class="num">0.67</span></bdi> و<bdi dir="ltr">recall <span class="num">0.94</span></bdi> داخل قاموس الشركات —
+    <p><b>المواضيع:</b> F1 <span class="num">0.58</span>، و<b>الاقتصاد:</b> F1 <span class="num">0.53</span> — إشارات تقريبية، والترتيب والفروق الصغيرة مش مضمونة.</p>
+    <p><b>الأدوار:</b> F1 <span class="num">0.82</span> — الأقوى في التحقق، فهو أمتن تصنيف في الصفحة.</p>
+    <p><b>الشركات:</b> precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل قاموس الشركات —
     أعداد الذكر تقريبية، وشركات بره القاموس ممكن تفوتنا.</p>
-    <p><b>المرتبات:</b> <bdi dir="ltr">precision <span class="num">0.47</span></bdi> — رصد أرقام المرتبات ضعيف، فحتى عدد الأرقام المرصودة تقريبي.</p>
+    <p><b>المرتبات:</b> precision <span class="num">0.47</span> — رصد أرقام المرتبات ضعيف، فحتى عدد الأرقام المرصودة تقريبي.</p>
     </div></details>
+    <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة مكتوبة جنبها</b> بعددها ومقامها في مكانها.</span></summary>
+    <div class="note-body"><p>نسب البوستات مقامها <span class="num">621</span> بوست متصنف
+    (كل اللي اتجمع متصنف)، ونسب الكومنتات مقامها <span class="num">1,967</span> كومنت،
+    ونسبة كل ربع مقامها بوستات الربع نفسه، ونسب درجات المرتبات مقامها <span class="num">30</span> رقم مرتب.</p></div></details>
   </div>
   <div class="method">
     <details class="m"><summary><h3>المصدر والعينة</h3></summary>
@@ -297,10 +1567,10 @@
     <details class="m"><summary><h3>التصنيف وحدوده</h3></summary>
       <p>المواضيع والمشاعر متصنفة بقواعد كلمات عربي وإنجليزي، ودقتها اتقاست بتصنيف يدوي أعمى
       لـ<span class="num">200</span> بوست: نوع البوست <span class="num">49.5%</span>، المشاعر <span class="num">66.5%</span>
-      (إيجابي <bdi dir="ltr">precision <span class="num">0.07</span></bdi> وسلبي <bdi dir="ltr">recall <span class="num">0.15</span></bdi>)،
-      المواضيع <bdi dir="ltr">F1 <span class="num">0.58</span></bdi>، الاقتصاد <bdi dir="ltr">F1 <span class="num">0.53</span></bdi>،
-      الأدوار <bdi dir="ltr">F1 <span class="num">0.82</span></bdi> وهي الأقوى، الشركات <bdi dir="ltr">precision <span class="num">0.67</span></bdi>
-      و<bdi dir="ltr">recall <span class="num">0.94</span></bdi> داخل القاموس، والمرتبات <bdi dir="ltr">precision <span class="num">0.47</span></bdi>.
+      (إيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>)،
+      المواضيع F1 <span class="num">0.58</span>، الاقتصاد F1 <span class="num">0.53</span>،
+      الأدوار F1 <span class="num">0.82</span> وهي الأقوى، الشركات precision <span class="num">0.67</span>
+      وrecall <span class="num">0.94</span> داخل القاموس، والمرتبات precision <span class="num">0.47</span>.
       عشان كده مشاعر الشركات مش معروضة أصلًا، وباقي النسب تقريبية على قد دقة كل تصنيف.
       الردود على الكومنتات مش متاحة، والكومنتات أغلبها قصير.</p></details>
     <details class="m"><summary><h3>الاستقلالية والتغطية</h3></summary>
@@ -326,8 +1596,7 @@
       <p>أرقام <b>مجمعة ومجهلة بس</b>: أعداد ونسب ومواضيع. مفيش نصوص بوستات أو كومنتات حرفية،
       مفيش أسماء، ومفيش أي معلومة تدل على شخص. اسم الشركة وعدد مرات ذكرها بيظهروا لكل الـ<span class="num">89</span> شركة
       اللي اتذكرت، واللي أقل من <span class="num">5</span> مرات ذكر عليها بادج «بيانات ضعيفة — مش كفاية لحكم»
-      من غير أي سكور أو اتجاه، وأي شريحة تانية أقل من <span class="num">5</span> بوستات بتتخفي أصلًا.</p>
-      <p>إذن إدارة الجروب مش بديل عن موافقة كل صاحب بوست على إعادة النشر، وعشان كده الصفحة دي أرقام مجمعة بس ومش بتنقل كلام حد.</p></div>
+      من غير أي سكور أو اتجاه، وأي شريحة تانية أقل من <span class="num">5</span> بوستات بتتخفي أصلًا.</p></div>
     <div class="m"><h3>إمتى بيتنشر؟</h3>
       <ul>
         <li><b>اتجاه</b> لشركة: من <span class="num">10</span> تجارب مستقلة مؤكدة.</li>
@@ -345,6 +1614,11 @@
     <div class="m"><h3>حق الحذف</h3>
       <p>صاحب بوست أو شركة مذكورة يقدر يطلب حذف أي رقم يخصه، والطلب بيتنفذ في التحديث اللي بعده —
       الحذف عندنا حق مش منّة، ومش محتاج تبرير. ولو الحذف غيّر عدد ذكر شركة، الرقم والبادج بيتحدثوا في النسخة اللي بعدها، وأي شريحة تانية نزلت تحت حد العرض بتتخفي خالص.</p></div>
+    <div class="m"><h3>قناة التواصل والإذن</h3>
+      <p>قناة التواصل الحالية هي <b>إدارة جروب <span dir="ltr">Don't work there (Tech ONLY)</span></b>:
+      ابعت طلب الرد أو التصحيح أو الحذف للإدارة وهي توصله، وأي قناة تواصل مباشرة هتتعلن هنا قبل أول سكور.
+      وبصراحة: إذن إدارة الجروب مش بديل عن موافقة كل صاحب بوست على إعادة النشر،
+      وعشان كده الصفحة دي أرقام مجمعة بس ومش بتنقل كلام حد.</p></div>
   </div>
 </section>
 
@@ -365,13 +1639,9 @@
         <h2 class="foot-label">روابط سريعة</h2>
         <ul>
           <li><a href="#company-search">ابحث عن شركة</a></li>
-          <li><a href="#compare">قارن بيانات الشركتين</a></li>
-          <li><a href="#featured-companies">الأكتر ذكرًا</a></li>
-          <li><a href="#key-findings">أرقام سريعة</a></li>
           <li><a href="#econ">الاقتصاد</a></li>
           <li><a href="#market">سوق الشغل</a></li>
           <li><a href="#companies-sec">الشركات</a></li>
-          <li><a href="#radar">إزاي بنقرأ الأرقام</a></li>
           <li><a href="#method">المنهجية</a></li>
           <li><a href="#policy">سياسة النشر</a></li>
         </ul>
@@ -403,7 +1673,665 @@
   </div>
 </footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+var companies = [
+ {name:"Wuzzuf", posts:13, comments:76, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"دي منصة توظيف، فأغلب الذكر عن استخدام المنصة مش تجربة شغل جواها.",
+  dims:{compensation:6,workLifeBalance:4,growth:4,environment:1,management:1},
+  recency:{last6m:4,"6to12m":6,older:3}},
+ {name:"Google", posts:12, comments:26, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"الذكر أغلبه أسئلة وكلام عام على الأرجح، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
+  dims:{management:1,growth:1},
+  recency:{last6m:6,"6to12m":4,older:1}},
+ {name:"VOIS", posts:9, comments:35, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"من أكتر الشركات ذكرًا في العينة حسب التصنيف، ومشاعر كومنتاتها مش معروضة لأن تصنيف المشاعر بالكلمات غير قابل للنشر.",
+  dims:{compensation:2,workLifeBalance:1},
+  recency:{last6m:2,"6to12m":5,older:2}},
+ {name:"Talabat", posts:7, comments:8, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"كومنتات قليلة جدًا، فالصورة ناقصة مهما بدت واضحة.",
+  dims:{growth:1},
+  recency:{last6m:3,"6to12m":3,older:1}},
+ {name:"Vodafone", posts:6, comments:20, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"مفيش أبعاد فرعية ظهرت في الكومنتات لحد دلوقتي.",
+  dims:{},
+  recency:{last6m:1,"6to12m":2,older:3}},
+ {name:"Etisalat", posts:6, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"6 مرات ذكر بعد إضافة الذكر بالعربي («اتصالات») — لسه أقل بكتير من عتبة الاتجاه، وتفصيلة الكومنتات والأبعاد مش متاحة هنا."},
+ {name:"Noon", posts:5, comments:22, conf:"weak", confLabel:"غير كافية للاتجاه",
+  note:"5 مرات ذكر بس — لسه أقل بكتير من اللي يسمح باتجاه أو حكم.",
+  dims:{compensation:2,workLifeBalance:1},
+  recency:{last6m:2,"6to12m":2,older:1}},
+ {name:"PwC", posts:4},
+ {name:"NIX", posts:4},
+ {name:"Oracle", posts:3},
+ {name:"Microsoft", posts:3},
+ {name:"CIB", posts:3},
+ {name:"IBM", posts:3},
+ {name:"THIQAH", posts:3},
+ {name:"Siemens", posts:3},
+ {name:"Advansys", posts:3},
+ {name:"Banque Misr", posts:3},
+ {name:"HP", posts:3},
+ {name:"WE", posts:3},
+ {name:"Instabug", posts:3},
+ {name:"Capgemini", posts:2},
+ {name:"Halan", posts:2},
+ {name:"SAP", posts:2},
+ {name:"Deloitte", posts:2},
+ {name:"Paymob", posts:2},
+ {name:"EPL House", posts:2},
+ {name:"Amazon", posts:2},
+ {name:"Cyshield", posts:2},
+ {name:"ISchool", posts:2},
+ {name:"Flaketech", posts:2},
+ {name:"Kony", posts:2},
+ {name:"Egabi FSI", posts:1},
+ {name:"Digital Hub", posts:1},
+ {name:"Ericsson", posts:1},
+ {name:"SWVL", posts:1},
+ {name:"Teleperformance", posts:1},
+ {name:"Fawry", posts:1},
+ {name:"Fixed Solutions", posts:1},
+ {name:"Vezeeta", posts:1},
+ {name:"Careem", posts:1},
+ {name:"Preply", posts:1},
+ {name:"Uber", posts:1},
+ {name:"Giza Systems", posts:1},
+ {name:"Valeo", posts:1},
+ {name:"Otlob", posts:1},
+ {name:"QNB", posts:1},
+ {name:"ITS", posts:1},
+ {name:"Samsung", posts:1},
+ {name:"Huawei", posts:1},
+ {name:"Tqnia", posts:1},
+ {name:"EIM", posts:1},
+ {name:"ABG", posts:1},
+ {name:"Orion Digital Solutions", posts:1},
+ {name:"Classera", posts:1},
+ {name:"Grand Minds Technology", posts:1},
+ {name:"Agility", posts:1},
+ {name:"BVS", posts:1},
+ {name:"STC Bank", posts:1},
+ {name:"Suiiz App", posts:1},
+ {name:"Innovation Team", posts:1},
+ {name:"Tailorline", posts:1},
+ {name:"Route", posts:1},
+ {name:"EVA Pharma", posts:1},
+ {name:"EVA Cosmetics", posts:1},
+ {name:"Boutiqaat", posts:1},
+ {name:"SwiftAct", posts:1},
+ {name:"Megamind IT Solutions", posts:1},
+ {name:"Rasan", posts:1},
+ {name:"Triangle Z", posts:1},
+ {name:"Prime Source", posts:1},
+ {name:"Digital Defense Group", posts:1},
+ {name:"Bayzat", posts:1},
+ {name:"Flairs Tech", posts:1},
+ {name:"ZAmerican English", posts:1},
+ {name:"Innovers", posts:1},
+ {name:"Vertex", posts:1},
+ {name:"Appgain.io", posts:1},
+ {name:"Orderking", posts:1},
+ {name:"Tempo", posts:1},
+ {name:"Cellula Technologies", posts:1},
+ {name:"Technoraft", posts:1},
+ {name:"Itech Pro", posts:1},
+ {name:"Elaraby Group", posts:1},
+ {name:"Talaat Moustafa", posts:1},
+ {name:"NTG Egypt", posts:1},
+ {name:"B-Yond Digital Technologies", posts:1},
+ {name:"A1softech", posts:1},
+ {name:"Tech Pioneers Hub", posts:1},
+ {name:"Xerox", posts:1}
+];
+/* every company carries its name in Arabic and English, so search works
+   in both; aliases are the other spellings people actually type */
+var arabicNames={
+ "Wuzzuf":"وظف","Google":"جوجل","VOIS":"فويس","Talabat":"طلبات","Vodafone":"فودافون",
+ "Etisalat":"اتصالات","Noon":"نون","PwC":"بي دبليو سي","NIX":"نيكس","Oracle":"أوراكل",
+ "Microsoft":"مايكروسوفت","CIB":"البنك التجاري الدولي","IBM":"آي بي إم","THIQAH":"ثقة",
+ "Siemens":"سيمنز","Advansys":"أدفانسيس","Banque Misr":"بنك مصر","HP":"إتش بي",
+ "WE":"وي","Instabug":"انستابج","Capgemini":"كابجيميني","Halan":"حالا","SAP":"ساب",
+ "Deloitte":"ديلويت","Paymob":"باي موب","EPL House":"إي بي إل هاوس","Amazon":"أمازون",
+ "Cyshield":"ساي شيلد","ISchool":"آي سكول","Flaketech":"فليك تك","Kony":"كوني",
+ "Egabi FSI":"إيجابي إف إس آي","Digital Hub":"ديجيتال هب","Ericsson":"إريكسون",
+ "SWVL":"سويفل","Teleperformance":"تيلي بيرفورمانس","Fawry":"فوري",
+ "Fixed Solutions":"فيكسد سوليوشنز","Vezeeta":"فيزيتا","Careem":"كريم","Preply":"بريبلي",
+ "Uber":"أوبر","Giza Systems":"جيزة سيستمز","Valeo":"فاليو","Otlob":"اطلب",
+ "QNB":"بنك قطر الوطني","ITS":"آي تي إس","Samsung":"سامسونج","Huawei":"هواوي",
+ "Tqnia":"تقنية","EIM":"إي آي إم","ABG":"إيه بي جي",
+ "Orion Digital Solutions":"أوريون ديجيتال سوليوشنز","Classera":"كلاسيرا",
+ "Grand Minds Technology":"جراند مايندز تكنولوجي","Agility":"أجيليتي","BVS":"بي في إس",
+ "STC Bank":"بنك إس تي سي","Suiiz App":"سويز","Innovation Team":"إنوفيشن تيم",
+ "Tailorline":"تيلورلاين","Route":"روت","EVA Pharma":"إيفا فارما",
+ "EVA Cosmetics":"إيفا كوزمتيكس","Boutiqaat":"بوتيقات","SwiftAct":"سويفت أكت",
+ "Megamind IT Solutions":"ميجا مايند آي تي سوليوشنز","Rasan":"رسن",
+ "Triangle Z":"تراينجل زد","Prime Source":"برايم سورس",
+ "Digital Defense Group":"ديجيتال ديفينس جروب","Bayzat":"بيزات","Flairs Tech":"فليرز تك",
+ "ZAmerican English":"زد أمريكان إنجليش","Innovers":"إنوفرز","Vertex":"فيرتكس",
+ "Appgain.io":"آب جين","Orderking":"أوردر كينج","Tempo":"تيمبو",
+ "Cellula Technologies":"سيلولا تكنولوجيز","Technoraft":"تكنورافت","Itech Pro":"آي تك برو",
+ "Elaraby Group":"مجموعة العربي","Talaat Moustafa":"طلعت مصطفى","NTG Egypt":"إن تي جي مصر",
+ "B-Yond Digital Technologies":"بي يوند ديجيتال تكنولوجيز","A1softech":"إيه ون سوفتك",
+ "Tech Pioneers Hub":"تك بايونيرز هب","Xerox":"زيروكس"
+};
+var searchAliases={
+ "Wuzzuf":["وظف دوت كوم"],"Google":["غوغل"],"VOIS":["فويز"],
+ "Vodafone":["فودافون مصر"],"Etisalat":["اتصالات مصر","إتصالات"],"PwC":["برايس ووترهاوس كوبرز"],
+ "CIB":["سي آي بي"],"WE":["المصرية للاتصالات"],"Instabug":["إنستابج","انستابغ","إنستابغ"],
+ "SAP":["إس إيه بي"],"Paymob":["بايموب"],"Amazon":["امازون مصر"],
+ "Giza Systems":["الجيزة للأنظمة"],"Otlob":["أطلب"],"QNB":["كيو إن بي"],
+ "STC Bank":["إس تي سي بنك"],"Elaraby Group":["العربي جروب","العربي"],
+ "Talaat Moustafa":["مجموعة طلعت مصطفى"],"Appgain.io":["آبجين"]
+};
+companies.forEach(function(c){
+  c.nameAr=arabicNames[c.name]||c.name;
+  c.aliases=searchAliases[c.name]||[];
+});
+/* normalize Arabic spelling so hamza, ta marbuta, diacritics and spacing
+   never block a match: أمازون = امازون, ثقة = ثقه, حالا = حالاً, باي موب = بايموب */
+function normalizeSearch(s){
+  return String(s||"").toLowerCase()
+    .replace(/[ً-ٰٟـ]/g,"")
+    .replace(/[إأآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ء/g,"")
+    .replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ک/g,"ك").replace(/ی/g,"ي")
+    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
+    .replace(/[^a-z0-9؀-ۿ]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function compactSearch(s){return normalizeSearch(s).replace(/ /g,"")}
+function searchTerms(c){return [c.name,c.nameAr].concat(c.aliases||[])}
+function termRank(c,q){
+  var qc=q.replace(/ /g,""), best=-1;
+  searchTerms(c).forEach(function(t,i){
+    var n=normalizeSearch(t), nc=n.replace(/ /g,""), r=-1;
+    if(n===q||nc===qc)r=0;
+    else if(n.indexOf(q)===0||nc.indexOf(qc)===0)r=1;
+    else if(n.indexOf(q)>-1||nc.indexOf(qc)>-1)r=2;
+    /* the two real names outrank aliases at the same match quality,
+       so فودا lands on فودافون, not on an alias that starts with it */
+    if(r>-1)r=r*2+(i>1?1:0);
+    if(r>-1&&(best===-1||r<best))best=r;
+  });
+  return best;
+}
+function displayName(c){return c.nameAr+" · "+c.name}
+function displayNameHtml(c){
+  return '<span class="names"><bdi>'+esc(c.nameAr)+'</bdi> <span class="name-en" dir="ltr">'+esc(c.name)+'</span></span>';
+}
+/* companies under 5 mentions carry only their mention count here:
+   no comments/dimensions/recency breakdown is published for them */
+function mentionText(n){return n===1?"مرة واحدة":n===2?"مرتين":n+" مرات"}
+function isWeak(c){return c.posts<5}
+function badgeLabel(c){return isWeak(c)?"بيانات ضعيفة — مش كفاية لحكم":(c.confLabel||"غير كافية للاتجاه")}
+companies.forEach(function(c){
+  if(!c.conf)c.conf="weak";
+  if(c.comments===undefined)c.comments=null;
+  if(!c.dims)c.dims={};
+  if(!c.recency)c.recency=null;
+  if(!c.note)c.note=isWeak(c)
+    ? "اتذكرت "+mentionText(c.posts)+" بس في العينة — أقل من 5 مرات، فدي بيانات ضعيفة ومش كفاية لحكم ولا اتجاه ولا سكور."
+    : "اتذكرت "+mentionText(c.posts)+" في العينة — لسه من غير اتجاه ولا سكور، وتفصيلة الكومنتات والأبعاد مش متاحة هنا.";
+});
+var dimLabels={growth:"نمو وتعلم",compensation:"مرتب ومقابل",workLifeBalance:"توازن شغل وحياة",
+  environment:"بيئة وثقافة",management:"إدارة"};
+
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pctOf(count,base){return base?(count/base*100).toFixed(1)+"%":""}
+function barRow(label,count,max,cls,base){
+  var w=max?Math.max(3,Math.round(count/max*100)):0;
+  var c=base?'<b class="num">'+count+'</b> · <span class="num">'+pctOf(count,base)+'</span>'
+            :'<span class="num">'+count+'</span>';
+  return '<div class="bar-row"><span>'+label+'</span><span class="track" aria-hidden="true"><span class="fill '+(cls||"")+
+    '" style="display:block;width:'+w+'%"></span></span><span class="c">'+c+'</span></div>';
+}
+
+var input=document.getElementById("search"), suggest=document.getElementById("suggest"),
+    reportEl=document.getElementById("report"), statusEl=document.getElementById("search-status"),
+    errorEl=document.getElementById("search-error"), clearBtn=document.getElementById("clear"),
+    goBtn=document.getElementById("go"), form=document.getElementById("company-search");
+var activeIndex=-1, currentMatches=[], selectedName="", loadTimer=null, suppressSuggest=false;
+
+function setStatus(html){statusEl.innerHTML=html}
+function setError(msg){
+  if(msg){errorEl.textContent="⚠ "+msg;errorEl.className="field-error show";input.setAttribute("aria-invalid","true")}
+  else{errorEl.textContent="";errorEl.className="field-error";input.setAttribute("aria-invalid","false")}
+}
+function markSelected(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-company]"),function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-company")===selectedName ? "true" : "false");
+  });
+  clearBtn.hidden=!selectedName && !input.value.trim();
+}
+function recoveryButtons(){
+  return '<div class="empty-actions"><span style="align-self:center;color:var(--muted)">جرّب واحدة من الأكتر ذكرًا:</span>'+
+    companies.filter(function(c){return !isWeak(c)}).map(function(c){
+      return '<button type="button" class="chip" data-recover="'+esc(c.name)+'">'+displayNameHtml(c)+'</button>';
+    }).join("")+'</div>';
+}
+function bindRecovery(){
+  Array.prototype.forEach.call(reportEl.querySelectorAll("[data-recover]"),function(b){
+    b.addEventListener("click",function(){
+      input.value=b.getAttribute("data-recover");
+      runSearch(findCompany(input.value), true);
+    });
+  });
+}
+function renderEmptyInitial(){
+  selectedName="";markSelected();
+  reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">تقرير الشركة هيظهر هنا</h2>'+
+    '<span class="badge med">لسه ما اخترتش</span></div>'+
+    '<div class="summary3"><p>اكتب اسم الشركة فوق بالعربي أو بالإنجليزي — البحث بيغطي الـ89 شركة كلهم — أو اختار واحدة من الأكتر ذكرًا.</p>'+
+    '<p>التقرير هيقولك اتذكرت كام مرة، واللي أقل من 5 مرات ذكر هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، وليه لسه مفيش اتجاه أو سكور أو ترتيب لأي شركة.</p></div>'+
+    recoveryButtons();
+  bindRecovery();
+}
+function renderNotFound(q){
+  selectedName="";markSelected();
+  reportEl.innerHTML='<div class="report-head"><h2 id="report-title" tabindex="-1">مش لقينا «'+esc(q)+'» في العينة</h2>'+
+    '<span class="badge none">مش في العينة</span></div>'+
+    '<div class="summary3"><p>البحث بيغطي الـ89 شركة اللي اترصد ذكرهم في العينة، والاسم ده مش منهم.</p>'+
+    '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلًا — اكتشاف الشركات recall <span class="num">0.94</span> داخل القاموس بس.</p>'+
+    '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
+    '<details class="warn note acc"><summary><span class="lead"><b>كل الـ89 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
+    '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم». الاتجاه من <span class="num">10</span>، المقارنة العادلة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر، ومفيش سكور لأي شركة لحد دلوقتي.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
+    recoveryButtons();
+  bindRecovery();
+}
+function renderReport(c){
+  selectedName=c.name;markSelected();
+  var weak=isWeak(c);
+  var dimKeys=Object.keys(dimLabels);
+  var dimMax=Math.max.apply(null,dimKeys.map(function(k){return c.dims[k]||0}).concat([1]));
+  var dimHtml=dimKeys.map(function(k){return barRow(dimLabels[k],c.dims[k]||0,dimMax)}).join("");
+  var verdict=weak
+    ? "مفيش اتجاه ولا مقارنة جودة ولا ترتيب ولا سكور على الرقم ده — هو بيقول «اتذكرت» بس."
+    : "لسه من غير اتجاه ولا مقارنة ولا ترتيب: عدد التجارب المستقلة المؤكدة مش محسوب بعد، والذكر لوحده مش تجربة شغل.";
+  var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
+    (c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
+    ' في العينة — وعدد الذكر تقريبي (precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس).'+
+    (c.comments===null?' المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر.':'');
+  var commentsStat=c.comments===null
+    ? '<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">مش متاحة</div><div class="l">تفصيلة الكومنتات — للشركات قليلة الذكر بنعرض عدد مرات الذكر بس</div></div>'
+    : '<div class="bigstat"><div class="v num">'+c.comments+'</div><div class="l">كومنت على البوستات دي — رقم ثانوي</div></div>';
+  var detailsHtml=c.recency
+    ? '<details class="disclose"><summary>تفاصيل إضافية: الأبعاد وحداثة الذكر — وليه المشاعر مش معروضة</summary>'+
+      '<p class="empty-note" style="margin-top:10px"><b>مشاعر الشركة مش معروضة:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت دقة مشاعر <span class="num">66.5%</span> وإيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>، فمشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
+      '<div style="margin-top:18px"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
+      '<p class="empty-note" style="margin-top:8px">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع F1 <span class="num">0.58</span> فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div></div>'+
+      '<p style="margin-top:18px;color:var(--muted)">حداثة الذكر: <span class="num">'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
+      '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
+      'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></details>'
+    : '<details class="disclose"><summary>ليه مفيش تفاصيل أكتر من عدد الذكر؟</summary>'+
+      (weak
+        ? '<p class="empty-note" style="margin-top:10px">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر وبادج «بيانات ضعيفة — مش كفاية لحكم» بس، من غير سكور.</p>'
+        : '<p class="empty-note" style="margin-top:10px">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل، فمفيش اتجاه ولا سكور على الرقم ده.</p>')+
+      '<p class="empty-note" style="margin-top:8px"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></details>';
+  reportEl.innerHTML=
+   '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
+   '<div class="summary3"><p>'+mentionLine+'</p>'+
+   '<p>'+esc(c.note)+'</p><p>'+verdict+'</p></div>'+
+   '<div class="bigstats">'+
+     '<div class="bigstat primary"><div class="v" style="font-size:26px;padding-top:6px">لسه مش محسوبة</div><div class="l">تجارب مستقلة مؤكدة — الرقم الأساسي، والعتبات بتتحسب منه</div></div>'+
+     '<div class="bigstat"><div class="v num">'+c.posts+'</div><div class="l">بوست مختلف ذكرها — رقم ثانوي</div></div>'+
+     commentsStat+
+     (weak
+       ? '<div class="bigstat"><div class="v" style="font-size:26px;padding-top:6px">بيانات ضعيفة</div><div class="l">أقل من 5 مرات ذكر — مش كفاية لحكم ولا اتجاه ولا سكور</div></div>'
+       : '<div class="bigstat"><div class="v num">0</div><div class="l">أسابيع انفجار (4+ بوستات في أسبوع) — مفيش علامة حملة</div></div>')+
+   '</div>'+
+   '<div class="threshold"><div class="track" aria-hidden="true"><div class="fill" style="width:0%"></div></div>'+
+    '<div class="marks"><span>الاتجاه 10 تجارب مؤكدة</span><span>المقارنة 30</span><span>الترتيب 50</span></div>'+
+    '<p class="cap">شريط التقدم فاضي لأن التجارب المؤكدة لسه مش محسوبة — مش لأنها صفر.</p></div>'+
+   detailsHtml;
+}
+function renderLoading(name){
+  reportEl.setAttribute("aria-busy","true");
+  goBtn.disabled=true;goBtn.textContent="بنجهز التقرير…";
+  setStatus('<span class="spinner" aria-hidden="true"></span> بنجهز تقرير <b><bdi>'+esc(name)+'</bdi></b>…');
+  reportEl.innerHTML='<h2 id="report-title" class="sr-only">بنجهز التقرير</h2>'+
+    '<div class="skeleton" aria-hidden="true"><div class="sk big"></div><div class="sk"></div>'+
+    '<div class="sk mid"></div><div class="sk"></div></div>';
+}
+function finishLoading(){
+  reportEl.setAttribute("aria-busy","false");
+  goBtn.disabled=false;goBtn.textContent="شوف التقرير";
+}
+function runSearch(c, moveFocus){
+  var q=input.value.trim();
+  closeSuggest();setError("");
+  if(loadTimer)clearTimeout(loadTimer);
+  renderLoading(c?displayName(c):q);
+  loadTimer=setTimeout(function(){
+    finishLoading();
+    if(c){
+      renderReport(c);
+      setStatus('✓ ده تقرير <b>'+displayNameHtml(c)+'</b> — اتذكرت في <span class="num">'+c.posts+
+        '</span> بوست'+(c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
+        '، و'+badgeLabel(c)+'.');
+    }else{
+      renderNotFound(q);
+      setStatus('مفيش تقرير لـ<b>'+esc(q)+'</b> في العينة الحالية — جرّب اسم من الاقتراحات اللي تحت التقرير.');
+    }
+    clearBtn.hidden=false;
+    if(moveFocus){
+      var t=document.getElementById("report-title");
+      if(t)t.focus({preventScroll:true});
+      var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reportEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    }
+  },320);
+}
+function findCompany(q){
+  q=normalizeSearch(q); if(!q) return null;
+  var ranked=companies.map(function(c,i){return {c:c,i:i,r:termRank(c,q)}})
+    .filter(function(x){return x.r>-1})
+    .sort(function(a,b){return a.r-b.r||a.i-b.i});
+  if(!ranked.length) return null;
+  /* an exact or prefix match wins outright; a lone substring match is
+     unambiguous too, but several substring matches need the suggestions */
+  if(ranked[0].r<4||ranked.length===1) return ranked[0].c;
+  return null;
+}
+function selectedCompany(){
+  for(var i=0;i<companies.length;i++) if(companies[i].name===selectedName) return companies[i];
+  return null;
+}
+function closeSuggest(){
+  suggest.className="suggest";suggest.innerHTML="";
+  input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
+  activeIndex=-1;currentMatches=[];
+}
+function paintActive(){
+  Array.prototype.forEach.call(suggest.children,function(el,i){
+    el.className=i===activeIndex?"active":"";
+    el.setAttribute("aria-selected",i===activeIndex?"true":"false");
+  });
+  if(activeIndex>-1){
+    input.setAttribute("aria-activedescendant","suggest-"+activeIndex);
+    suggest.children[activeIndex].scrollIntoView({block:"nearest"});
+  }else input.removeAttribute("aria-activedescendant");
+}
+function showSuggest(){
+  var q=normalizeSearch(input.value);
+  currentMatches=!q?companies.slice():companies
+    .map(function(c,i){return {c:c,i:i,r:termRank(c,q)}})
+    .filter(function(x){return x.r>-1})
+    .sort(function(a,b){return a.r-b.r||a.i-b.i})
+    .map(function(x){return x.c});
+  activeIndex=-1;
+  if(!currentMatches.length){
+    suggest.innerHTML='<div role="option" aria-selected="false" aria-disabled="true" id="suggest-none">'+
+      '<span>مفيش شركة بالاسم ده في الـ89 شركة اللي اتذكرت</span><span class="hint">دوس Enter تشوف ليه</span></div>';
+    suggest.className="suggest open";input.setAttribute("aria-expanded","true");return;
+  }
+  suggest.innerHTML=currentMatches.map(function(c,i){
+    return '<div role="option" aria-selected="false" id="suggest-'+i+'" data-name="'+esc(c.name)+'">'+
+      displayNameHtml(c)+
+      '<span class="hint"><span class="num">'+c.posts+'</span> بوست · '+badgeLabel(c)+'</span></div>';
+  }).join("");
+  suggest.className="suggest open";input.setAttribute("aria-expanded","true");
+  Array.prototype.forEach.call(suggest.children,function(el){
+    el.addEventListener("mousedown",function(e){
+      e.preventDefault();
+      input.value=el.getAttribute("data-name");
+      runSearch(findCompany(input.value),true);
+    });
+  });
+}
+input.addEventListener("input",function(){
+  setError("");
+  clearBtn.hidden=!input.value.trim()&&!selectedName;
+  if(selectedName){
+    var sel=selectedCompany(), nq=normalizeSearch(input.value);
+    var matches=!!sel&&searchTerms(sel).some(function(term){return normalizeSearch(term)===nq||compactSearch(term)===nq.replace(/ /g,"")});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-company]"),function(b){
+      b.setAttribute("aria-pressed",matches&&b.getAttribute("data-company")===selectedName?"true":"false");
+    });
+    if(!matches)setStatus('التقرير اللي تحت لسه بتاع <b>'+(sel?displayNameHtml(sel):esc(selectedName))+'</b> — عدّلت الاسم، دوس «شوف التقرير» عشان نحدّثه.');
+  }
+  showSuggest();
+});
+input.addEventListener("focus",function(){if(suppressSuggest){suppressSuggest=false;return}showSuggest()});
+input.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    if(!currentMatches.length){showSuggest();if(!currentMatches.length)return}
+    activeIndex=e.key==="ArrowDown"
+      ?(activeIndex+1)%currentMatches.length
+      :(activeIndex-1+currentMatches.length)%currentMatches.length;
+    paintActive();
+  }else if(e.key==="Enter"&&activeIndex>-1&&currentMatches[activeIndex]){
+    e.preventDefault();
+    input.value=currentMatches[activeIndex].name;
+    runSearch(currentMatches[activeIndex],true);
+  }else if(e.key==="Escape"){
+    if(suggest.className.indexOf("open")>-1){closeSuggest()}
+    else if(input.value){input.value="";setError("");clearBtn.hidden=!selectedName;
+      var sel2=selectedCompany();
+      setStatus(selectedName?'اتمسح الاسم — التقرير اللي تحت لسه بتاع <b>'+(sel2?displayNameHtml(sel2):esc(selectedName))+'</b>.'
+                             :"اتمسح الاسم — اكتب اسم شركة أو اختار واحدة من اللي فوق.");}
+  }else if(e.key==="Home"&&currentMatches.length){
+    e.preventDefault();activeIndex=0;paintActive();
+  }else if(e.key==="End"&&currentMatches.length){
+    e.preventDefault();activeIndex=currentMatches.length-1;paintActive();
+  }
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".searchbox")) closeSuggest();
+});
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!input.value.trim()){
+    closeSuggest();
+    setError("اكتب اسم الشركة الأول، أو اختار واحدة من الأكتر ذكرًا.");
+    setStatus("البحث فاضي — اكتب اسم شركة عشان نعرض تقريرها.");
+    suppressSuggest=true;input.focus();
+    return;
+  }
+  runSearch(findCompany(input.value),true);
+});
+clearBtn.addEventListener("click",function(){
+  if(loadTimer)clearTimeout(loadTimer);
+  finishLoading();closeSuggest();setError("");
+  input.value="";renderEmptyInitial();
+  setStatus("اتمسح البحث — اختار شركة جديدة لما تكون جاهز.");
+  clearBtn.hidden=true;suppressSuggest=true;input.focus();
+});
+
+/* chips (most-mentioned) + company cards: all 89, weak ones compact */
+var chips=document.getElementById("chips"), compEl=document.getElementById("companies"),
+    weakEl=document.getElementById("companies-weak");
+companies.forEach(function(c){
+  if(!isWeak(c)){
+    var chip=document.createElement("button");
+    chip.className="chip";chip.type="button";
+    chip.setAttribute("data-company",c.name);chip.setAttribute("aria-pressed","false");
+    chip.innerHTML=displayNameHtml(c);
+    chip.addEventListener("click",function(){input.value=c.name;runSearch(c,true)});
+    chips.appendChild(chip);
+  }
+
+  var card=document.createElement("button");
+  card.className="company"+(isWeak(c)?" company-weak":"");card.type="button";
+  card.setAttribute("data-company",c.name);card.setAttribute("aria-pressed","false");
+  card.setAttribute("aria-label","شوف تقرير "+displayName(c));
+  card.innerHTML='<span class="name">'+displayNameHtml(c)+
+    '<span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></span>'+
+    (isWeak(c)
+      ? '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> '+
+        (c.posts<=2?'مرة ذكر':'مرات ذكر')+' في العينة</span>'
+      : '<span class="nums" style="display:block"><b class="num">'+c.posts+'</b> بوست مختلف'+
+        (c.comments===null?'':' · <span class="num">'+c.comments+'</span> كومنت')+
+        '<br>'+esc(c.note)+'</span>');
+  card.addEventListener("click",function(){input.value=c.name;runSearch(c,true)});
+  (isWeak(c)?weakEl:compEl).appendChild(card);
+});
+
+var companiesSec=document.getElementById("companies-sec"),
+    companiesToggle=document.getElementById("companies-toggle"),
+    companiesToggleBottom=document.getElementById("companies-toggle-bottom");
+function companiesPreviewCount(){
+  if(window.matchMedia("(min-width:800px)").matches) return 3;
+  if(window.matchMedia("(min-width:522px)").matches) return 2;
+  return 1;
+}
+function setCompaniesExpanded(expanded,focusToggle){
+  companiesSec.classList.toggle("companies-collapsed",!expanded);
+  companiesToggle.setAttribute("aria-expanded",expanded?"true":"false");
+  companiesToggleBottom.setAttribute("aria-expanded",expanded?"true":"false");
+  companiesToggle.innerHTML=expanded
+    ? 'اخفي باقي الشركات <span class="chev" aria-hidden="true">▴</span>'
+    : 'اعرض باقي الشركات — <span class="num">'+(89-companiesPreviewCount())+'</span> شركة، منهم <span class="num">82</span> بيانات ضعيفة <span class="chev" aria-hidden="true">▾</span>';
+  if(focusToggle) companiesToggle.focus();
+}
+setCompaniesExpanded(false,false);
+["(min-width:522px)","(min-width:800px)"].forEach(function(query){
+  window.matchMedia(query).addEventListener("change",function(){
+    if(companiesSec.classList.contains("companies-collapsed")) setCompaniesExpanded(false,false);
+  });
+});
+companiesToggle.addEventListener("click",function(){
+  setCompaniesExpanded(companiesSec.classList.contains("companies-collapsed"),false);
+});
+companiesToggleBottom.addEventListener("click",function(){
+  setCompaniesExpanded(false,true);
+});
+
+/* compare two companies */
+var cmpA=document.getElementById("compare-a"), cmpB=document.getElementById("compare-b"),
+    cmpGo=document.getElementById("compare-go"), cmpResult=document.getElementById("compare-result");
+companies.forEach(function(c){
+  [cmpA,cmpB].forEach(function(sel){
+    var o=document.createElement("option");o.value=c.name;o.textContent=displayName(c);sel.appendChild(o);
+  });
+});
+cmpA.value=companies[2].name; cmpB.value=companies[3].name;
+function syncCompareOptions(){
+  Array.prototype.forEach.call(cmpA.options,function(o){o.disabled=o.value===cmpB.value});
+  Array.prototype.forEach.call(cmpB.options,function(o){o.disabled=o.value===cmpA.value});
+}
+function renderCompare(){
+  var a=findCompany(cmpA.value), b=findCompany(cmpB.value);
+  if(!a||!b) return;
+  if(a.name===b.name){
+    cmpResult.innerHTML='<p class="cmp-note">اخترت نفس الشركة مرتين — اختار شركتين مختلفتين عشان المقارنة تبقى لها معنى.</p>';
+    return;
+  }
+  function numOrNA(v,suffix){return v===null||v===undefined?"مش متاحة":'<span class="num">'+v+'</span>'+(suffix||"")}
+  var rows=[
+    ["بوست مختلف ذكرها",'<span class="num">'+a.posts+'</span>','<span class="num">'+b.posts+'</span>'],
+    ["كومنت على بوستاتها",numOrNA(a.comments),numOrNA(b.comments)],
+    ["تجارب مستقلة مؤكدة","لسه مش محسوبة","لسه مش محسوبة"],
+    ["شارة البيانات",badgeLabel(a),badgeLabel(b)],
+    ["ذكر آخر 6 شهور",numOrNA(a.recency?a.recency.last6m:null," بوست"),numOrNA(b.recency?b.recency.last6m:null," بوست")]
+  ];
+  Object.keys(dimLabels).forEach(function(k){
+    rows.push(["ظهر في الكومنتات: "+dimLabels[k],
+      a.comments===null?"مش متاحة":'<span class="num">'+(a.dims[k]||0)+'</span>',
+      b.comments===null?"مش متاحة":'<span class="num">'+(b.dims[k]||0)+'</span>']);
+  });
+  cmpResult.innerHTML='<p class="cmp-status" style="margin-bottom:12px">✓ دي مقارنة <b>'+displayNameHtml(a)+'</b> و<b>'+displayNameHtml(b)+'</b> — ذكر وكومنتات بس، ومفيش فائز.'+
+    ((isWeak(a)||isWeak(b))?' وفيه شركة بياناتها ضعيفة (أقل من 5 مرات ذكر) — المقارنة دي عدد ذكر بس ومش كفاية لحكم.':'')+'</p>'+
+    '<table class="cmp-table"><caption class="sr-only">مقارنة وصفية بين '+esc(displayName(a))+' و'+esc(displayName(b))+': عدد مرات الذكر والكومنتات وحداثتها</caption>'+
+    '<thead><tr><th scope="col">وجه المقارنة</th><th scope="col">'+displayNameHtml(a)+'</th>'+
+    '<th scope="col">'+displayNameHtml(b)+'</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
+    '</tbody></table>'+
+    '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة ذكر وكلام، وذكر الشركة مش تجربة شغل.</span></summary>'+
+    '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها (إيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>). وأعداد الذكر تقريبية (شركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس). '+
+    'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>';
+}
+cmpGo.addEventListener("click",renderCompare);
+cmpA.addEventListener("change",function(){syncCompareOptions();renderCompare()});
+cmpB.addEventListener("change",function(){syncCompareOptions();renderCompare()});
+syncCompareOptions();
+renderCompare();
+
+renderEmptyInitial();
+
+/* economic quarters */
+var quarters=[
+ {q:"2025-Q1",posts:72,comments:378,econ:9,pct:12.5,thin:true,detail:"تسريح 2 · هجرة/ريموت دولار 3 · فريلانس 2 · عملة 2"},
+ {q:"2025-Q2",posts:113,comments:502,econ:12,pct:10.6,thin:false,detail:"تسريح 6 · هجرة/ريموت دولار 4 · فريلانس 2 · عملة 1"},
+ {q:"2025-Q3",posts:60,comments:107,econ:8,pct:13.3,thin:true,detail:"تسريح 3 · هجرة/ريموت دولار 3 · فريلانس 1 · عملة 1"},
+ {q:"2025-Q4",posts:26,comments:90,econ:2,pct:7.7,thin:true,detail:"تسريح 1 · هجرة/ريموت دولار 1"},
+ {q:"2026-Q1",posts:67,comments:191,econ:9,pct:13.4,thin:true,detail:"تسريح 5 · عملة 3 · هجرة/ريموت دولار 2 · فريلانس 1"},
+ {q:"2026-Q2",posts:90,comments:219,econ:11,pct:12.2,thin:true,detail:"تسريح 7 · هجرة/ريموت دولار 2 · فريلانس 2 · غلاء 1"},
+ {q:"2026-Q3",posts:145,comments:334,econ:21,pct:14.5,thin:false,detail:"هجرة/ريموت دولار 8 · تسريح 7 · فريلانس 5 · عملة 3"},
+ {q:"2026-Q4",posts:48,comments:146,econ:3,pct:6.2,thin:true,detail:"تسريح 3"}
+];
+var maxPct=15;
+document.getElementById("qchart").innerHTML=quarters.map(function(x){
+  return '<div class="qcol'+(x.thin?" thin":"")+'"><span class="pct num">'+x.pct+'%</span>'+
+    '<div class="bar" style="height:'+Math.round(x.pct/maxPct*150)+'px"></div>'+
+    '<span class="ql num">'+x.q+'</span><span class="qn num">n='+x.posts+'</span></div>';
+}).join("");
+document.getElementById("qtable").innerHTML=quarters.map(function(x){
+  return '<div class="qrow"><span class="q num">'+x.q+'</span>'+
+    '<span class="d"><b class="num">'+x.posts+'</b> بوست (n) · <span class="num">'+x.comments+'</span> كومنت · '+
+    '<b class="num">'+x.econ+'</b> بوست اقتصادي (<span class="num">'+x.pct+'%</span>) — '+x.detail+'</span>'+
+    '<span class="tag '+(x.thin?"thin":"ok")+'">'+(x.thin?"رقيق":"كافي للترند")+'</span></div>';
+}).join("");
+
+/* bars: count + % of base n */
+function fillBars(id,rows,base){
+  var max=Math.max.apply(null,rows.map(function(r){return r[1]}));
+  document.getElementById(id).innerHTML=rows.map(function(r){return barRow(r[0],r[1],max,"",base)}).join("");
+}
+fillBars("postThemes",[
+ ["تعلم ونمو",121],["مرتب ومقابل",107],["CV وبورتفوليو",93],["تدريب Internship",81],
+ ["انترفيو وGhosting",74],["ريموت وهايبرد",33],["بيئة وثقافة",29],["Referral",28],
+ ["إدارة",28],["تسريح وأمان وظيفي",24],["عقود وتأمينات",17],["ضغط وشغل إضافي",5],["تحذيرات",4]
+],621);
+fillBars("interview",[
+ ["مرحلة HR",26],["مرحلة Offer",25],["رفض",10],["Task / Assessment",7],["انتظار ومواعيد",4]
+],1967);
+fillBars("roles",[
+ ["Data / AI",79],["Junior",66],["Backend",57],["Senior",48],["Frontend",44],
+ ["Mobile",35],["Full-stack",29],["DevOps / Cloud",19],["QA",18],["Product / Design",16]
+],621);
+
+/* nav scrollspy: highlight the section being read (policy counts as methodology) */
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".navlinks a[data-nav]"));
+  var nav=document.querySelector(".mainnav");
+  var targets=[
+    {id:"company-search",key:"company-search"},
+    {id:"econ",key:"econ"},
+    {id:"market",key:"market"},
+    {id:"companies-sec",key:"companies-sec"},
+    {id:"method",key:"method"},
+    {id:"policy",key:"method"}
+  ].map(function(t){t.el=document.getElementById(t.id);return t}).filter(function(t){return t.el});
+  if(!links.length||!targets.length)return;
+  function setActive(key){
+    links.forEach(function(a){
+      if(a.getAttribute("data-nav")===key)a.setAttribute("aria-current","true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function update(){
+    var probe=window.scrollY+(nav?nav.offsetHeight:0)+48;
+    var current=targets[0].key;
+    targets.forEach(function(t){
+      if(t.el.getBoundingClientRect().top+window.scrollY<=probe)current=t.key;
+    });
+    setActive(current);
+  }
+  var ticking=false;
+  function requestUpdate(){
+    if(ticking)return;
+    ticking=true;
+    window.requestAnimationFrame(function(){ticking=false;update()});
+  }
+  links.forEach(function(a){
+    a.addEventListener("click",function(){setActive(a.getAttribute("data-nav"))});
+  });
+  window.addEventListener("scroll",requestUpdate,{passive:true});
+  window.addEventListener("resize",requestUpdate);
+  window.addEventListener("hashchange",requestUpdate);
+  update();
+})();
+</script>
 </body>
 </html>
