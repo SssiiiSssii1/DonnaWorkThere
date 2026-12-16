@@ -138,7 +138,7 @@ function renderNotFound(q){
     '<p>ممكن تكون بره قاموس الشركات اللي التصنيف بيدوّر فيه، أو الجروب لسه ما ذكرهاش أصلًا — اكتشاف الشركات recall <span class="num">0.94</span> داخل القاموس بس.</p>'+
     '<p>غياب الشركة من هنا مش معناه إنها كويسة ولا وحشة — معناه إن الجروب لسه ما اتكلمش عنها كفاية.</p></div>'+
     '<details class="warn note acc"><summary><span class="lead"><b>كل الـ89 شركة في البحث</b> — واللي أقل من 5 مرات ذكر عليها بادج بيانات ضعيفة.</span></summary>'+
-    '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم». الاتجاه من <span class="num">10</span>، المقارنة العادلة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر، ومفيش سكور لأي شركة لحد دلوقتي.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>'+
+    '<div class="note-body"><p>عدد مرات الذكر بيظهر لكل شركة اتذكرت، واللي أقل من <span class="num">5</span> مرات عليها بادج «بيانات ضعيفة — مش كفاية لحكم». الاتجاه من <span class="num">10</span>، المقارنة العادلة من <span class="num">30</span>، والترتيب من <span class="num">50</span> — وكلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر، ومفيش سكور لأي شركة لحد دلوقتي.</p></div></details>'+
     recoveryButtons();
   bindRecovery();
 }
@@ -150,7 +150,7 @@ function renderReport(c){
   var dimHtml=dimKeys.map(function(k){return barRow(dimLabels[k],c.dims[k]||0,dimMax)}).join("");
   var verdict=weak
     ? "مفيش اتجاه ولا مقارنة جودة ولا ترتيب ولا سكور على الرقم ده — هو بيقول «اتذكرت» بس."
-    : "لسه من غير اتجاه ولا مقارنة ولا ترتيب: عدد التجارب المستقلة المؤكدة مش محسوب بعد، والذكر لوحده مش تجربة شغل.";
+    : "لسه من غير اتجاه ولا مقارنة ولا ترتيب: عدد التجارب المستقلة المؤكدة مش محسوب بعد.";
   var mentionLine='<b>'+displayNameHtml(c)+'</b> اتذكرت حسب التصنيف في <span class="num">'+c.posts+'</span> بوست مختلف'+
     (c.comments===null?'':' و<span class="num">'+c.comments+'</span> كومنت')+
     ' في العينة — وعدد الذكر تقريبي (precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس).'+
@@ -159,17 +159,17 @@ function renderReport(c){
     ? '<div class="bigstat"><div class="v is-text">مش متاحة</div><div class="l">تفصيلة الكومنتات — للشركات قليلة الذكر بنعرض عدد مرات الذكر بس</div></div>'
     : '<div class="bigstat"><div class="v num">'+c.comments+'</div><div class="l">كومنت على البوستات دي — رقم ثانوي</div></div>';
   var detailsHtml=c.recency
-    ? '<details class="disclose"><summary>تفاصيل إضافية: الأبعاد وحداثة الذكر — وليه المشاعر مش معروضة</summary>'+
+    ? '<details class="disclose"><summary>ليه الرقم ده تقريبي؟ تفاصيل الأبعاد وحداثة الذكر — وليه المشاعر مش معروضة</summary>'+
       '<p class="empty-note empty-note-tight"><b>مشاعر الشركة مش معروضة:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت دقة مشاعر <span class="num">66.5%</span> وإيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>، فمشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p>'+
       '<div class="dimension-block"><div><h3>الأبعاد اللي رصدها التصنيف في الكومنتات</h3>'+dimHtml+
       '<p class="empty-note empty-note-snug">كل بُعد بعدده لوحده، مفيش رقم واحد مخلوط، ودقة تصنيف المواضيع F1 <span class="num">0.58</span> فالأعداد تقريبية. الصفر معناه «ما ظهرش في التصنيف»، مش «وحش».</p></div></div>'+
       '<p class="muted-block">حداثة الذكر: <span class="num">'+c.recency.last6m+'</span> بوست آخر 6 شهور، '+
       '<span class="num">'+c.recency["6to12m"]+'</span> من 6 لـ12 شهر، <span class="num">'+c.recency.older+'</span> أقدم من سنة. '+
       'الكلام القديم وزنه أقل في أي قراءة مستقبلية.</p></details>'
-    : '<details class="disclose"><summary>ليه مفيش تفاصيل أكتر من عدد الذكر؟</summary>'+
+    : '<details class="disclose"><summary>ليه الرقم ده تقريبي؟ وليه مفيش تفاصيل أكتر من عدد الذكر؟</summary>'+
       (weak
         ? '<p class="empty-note empty-note-tight">الشركة دي اتذكرت '+mentionText(c.posts)+' بس، فأي تفصيلة كومنتات أو أبعاد أو حداثة ذكر هتبقى مبنية على بوست أو اتنين وتعمل انطباع مش حقيقي. عشان كده بنعرض عدد مرات الذكر وبادج «بيانات ضعيفة — مش كفاية لحكم» بس، من غير سكور.</p>'
-        : '<p class="empty-note empty-note-tight">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — وعدد الذكر لوحده مش تجربة شغل، فمفيش اتجاه ولا سكور على الرقم ده.</p>')+
+        : '<p class="empty-note empty-note-tight">المتاح هنا عدد مرات الذكر بس، من غير تفصيلة كومنتات أو أبعاد أو حداثة ذكر — فمفيش اتجاه ولا سكور على الرقم ده.</p>')+
       '<p class="empty-note empty-note-snug"><b>ومشاعر الشركة مش معروضة أصلًا:</b> عينة تحقق أعمى على <span class="num">200</span> بوست أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها.</p></details>';
   reportEl.innerHTML=
    '<div class="report-head"><h2 id="report-title" tabindex="-1">'+displayNameHtml(c)+'</h2><span class="badge '+c.conf+'">'+badgeLabel(c)+'</span></div>'+
@@ -421,9 +421,9 @@ function renderCompare(scrollToResult){
     '<th scope="col">'+displayNameHtml(b)+'</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+
     '</tbody></table>'+
-    '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة ذكر وكلام، وذكر الشركة مش تجربة شغل.</span></summary>'+
+    '<details class="warn note acc"><summary><span class="lead"><b>مفيش فائز هنا</b> — دي مقارنة وصفية للذكر والكومنتات، من غير حكم جودة.</span></summary>'+
     '<div class="note-body"><p>مشاعر الشركتين مش معروضة: عينة التحقق أظهرت إن مشاعر الشركات غير قابلة للنشر من الكلمات لوحدها (إيجابي precision <span class="num">0.07</span> وسلبي recall <span class="num">0.15</span>). وأعداد الذكر تقريبية (شركات precision <span class="num">0.67</span> وrecall <span class="num">0.94</span> داخل القاموس). '+
-    'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>';
+    'المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، والاتنين لسه تحتها.</p></div></details>';
   if(scrollToResult){
     var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     cmpResult.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
