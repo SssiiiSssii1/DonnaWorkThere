@@ -1404,6 +1404,8 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   .meta-primary .meta-label{flex-wrap:wrap}
   .meta-primary .meta-label>span{white-space:nowrap}
 }
+/* footer: one small correction/deletion line */
+.foot-note{margin-top:28px;color:var(--muted);font-size:14px}
 /* desktop: headline sits closer to the meta strip */
 @media(min-width:900px){
   .hero{padding-top:24px}
@@ -1423,7 +1425,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <li><a href="#econ" data-nav="econ">الاقتصاد</a></li>
     <li><a href="#market" data-nav="market"><span class="lbl-full">سوق الشغل</span><span class="lbl-short">السوق</span></a></li>
     <li><a href="#companies-sec" data-nav="companies-sec">الشركات</a></li>
-    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية والنشر</span><span class="lbl-short">المنهجية</span></a></li>
+    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية</span><span class="lbl-short">المنهجية</span></a></li>
   </ul>
 </div></nav>
 
@@ -1647,28 +1649,6 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     </div>
   </div>
 
-  <div class="card">
-    <h3>المرتبات: أرقام مرصودة بدقة ضعيفة، ومش كفاية للحكم <span class="nchip">n = <span class="num">30</span> رقم مرتب</span></h3>
-    <div class="bignum"><span class="v num">0</span>
-      <span class="of">نطاقات مرتبات منشورة لحد دلوقتي</span></div>
-    <details class="note plain acc"><summary><span class="lead"><b>مفيش نطاق مرتبات لسه</b> — الأرقام اللي عندنا مش منسوبة بثقة لشركة أو دور.</span></summary>
-    <div class="note-body"><p>التصنيف رصد <span class="num">30</span> رقم مرتب في العينة كلها
-    (<span class="num">12</span> بوست و<span class="num">13</span> كومنت، وبعضها فيه أكتر من رقم)،
-    ومش منسوبة بثقة لشركة أو دور معين، وفوق كده دقة رصد المرتبات ضعيفة، يعني جزء كبير من اللي اترصد كرقم مرتب ممكن ما يكونش رقم مرتب أصلًا، فحتى العدد نفسه تقريبي. عشان كده <b>مفيش median ولا range معروض لأي شركة أو دور</b> —
-    الرقم الواحد المضلل أخطر من مفيش رقم. النطاق هيظهر بس لما شريحة (شركة أو دور ومستوى) توصل
-    <span class="num">5</span> أرقام منسوبة على الأقل، وهنعرضه كنطاق مش رقم واحد، مع عدد الأرقام ودرجة تحققها.</p><p class="note-method"><a href="#method">المنهجية والحدود بالتفصيل</a></p></div></details>
-    <p class="base-note"><b>قاعدة نسب درجات التحقق:</b> العدد ÷ <span class="num">30</span> رقم مرتب رصده التصنيف (والقاعدة نفسها تقريبية لأن رصد المرتبات ضعيف). <a href="#method">المنهجية</a></p>
-    <div class="themes">
-      <div class="theme"><div class="v"><span class="num">3</span> <small><span class="num">10%</span></small></div><div class="l">درجة A — تجربة أو عرض حقيقي</div>
-        <p>رقم من صاحبه أو من offer فعلي.</p></div>
-      <div class="theme"><div class="v"><span class="num">11</span> <small><span class="num">36.7%</span></small></div><div class="l">درجة B — اتكرر في أكتر من بوست</div>
-        <p>نفس الرقم ظهر في بوستين مختلفين على الأقل.</p></div>
-      <div class="theme"><div class="v"><span class="num">11</span> <small><span class="num">36.7%</span></small></div><div class="l">درجة C — سؤال أو سمع</div>
-        <p>رقم في سؤال أو كلام منقول، مش متأكد منه.</p></div>
-      <div class="theme"><div class="v"><span class="num">0</span></div><div class="l">نطاقات مرتبات منشورة</div>
-        <p>مفيش شريحة وصلت 5 أرقام منسوبة لسه.</p></div>
-    </div>
-  </div>
 </section>
 
 <section id="companies-sec" class="companies-collapsed" aria-labelledby="companies-h">
@@ -1698,6 +1678,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <div class="method-lead">
       <p>دي عينة من جروب واحد، مش السوق كله — فالأرقام بتعكس كلام اللي بيكتبوا في الجروب، مش كل شركات التيك في مصر.</p>
       <p>والتصنيف بالكلمات تقريبي، فالنسب والترتيب إشارات مش قياسات مضبوطة.</p>
+      <p>ومفيش أرقام مرتبات كفاية للنشر، فمش معروض أي نطاق مرتبات لأي شركة أو دور.</p>
     </div>
     <details class="warn note acc"><summary><span class="lead"><b>نتائج عينة التحقق كاملة</b> — إيه اللي يتصدق وإيه اللي لأ.</span></summary>
     <div class="note-body">
@@ -1715,7 +1696,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
     <details class="note plain acc"><summary><span class="lead"><b>قاعدة كل نسبة مكتوبة جنبها</b> بعددها ومقامها في مكانها.</span></summary>
     <div class="note-body"><p>نسب البوستات مقامها <span class="num">621</span> بوست متصنف
     (كل اللي اتجمع متصنف)، ونسب الكومنتات مقامها <span class="num">1,967</span> كومنت،
-    ونسبة كل ربع مقامها بوستات الربع نفسه، ونسب درجات المرتبات مقامها <span class="num">30</span> رقم مرتب.</p></div></details>
+    ونسبة كل ربع مقامها بوستات الربع نفسه.</p></div></details>
   </div>
   <div class="method">
     <details class="m"><summary><h3>المصدر والعينة</h3></summary>
@@ -1732,8 +1713,7 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
       الشارة بتقول «الكلام ده مبني على قد إيه»، مش «الشركة دي حلوة ولا وحشة».</p>
       <p>والعتبات كلها بتجارب مستقلة مؤكدة، مش بعدد مرات الذكر: <b>اتجاه عام</b> من
       <span class="num">10</span> تجارب، <b>مقارنة عادلة</b> من <span class="num">30</span> لكل شركة،
-      <b>ترتيب أو سكور</b> من <span class="num">50</span> بس، و<b>نطاق مرتبات</b> من
-      <span class="num">5</span> أرقام منسوبة لشريحة واحدة. ذكر الشركة مش تجربة شغل — البوست ممكن يكون
+      <b>ترتيب أو سكور</b> من <span class="num">50</span> بس. ذكر الشركة مش تجربة شغل — البوست ممكن يكون
       سؤال أو إعلان وظيفة أو كلام عن منصة توظيف — فحتى اللي عدّوا <span class="num">10</span> مرات ذكر
       لسه من غير اتجاه أو سكور. وأي سكور مستقبلي هيتظبط بـ Bayesian shrinkage
       (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب) عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p></details>
@@ -1754,42 +1734,6 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
   </div>
 </section>
 
-<section id="policy" aria-labelledby="policy-h">
-  <div class="sec-head">
-    <h2 id="policy-h">سياسة النشر — مكتوبة قبل أي سكور</h2>
-    <p>السياسة دي معلنة من دلوقتي، قبل ما أي شركة تاخد اتجاه أو مقارنة أو ترتيب أو سكور،
-    عشان قواعد النشر والرد والتصحيح والحذف تبقى معروفة قبل أول حكم مش بعده.</p>
-  </div>
-  <div class="policy">
-    <div class="m"><h3>إيه اللي بيتنشر؟</h3>
-      <p>أرقام <b>مجمعة ومجهلة بس</b>: أعداد ونسب ومواضيع. مفيش نصوص بوستات أو كومنتات حرفية،
-      مفيش أسماء، ومفيش أي معلومة تدل على شخص. اسم الشركة وعدد مرات ذكرها بيظهروا لكل الـ<span class="num">89</span> شركة
-      اللي اتذكرت، واللي أقل من <span class="num">5</span> مرات ذكر عليها بادج «بيانات ضعيفة — مش كفاية لحكم»
-      من غير أي سكور أو اتجاه، وأي شريحة تانية أقل من <span class="num">5</span> بوستات بتتخفي أصلًا.</p></div>
-    <div class="m"><h3>إمتى بيتنشر؟</h3>
-      <ul>
-        <li><b>اتجاه</b> لشركة: من <span class="num">10</span> تجارب مستقلة مؤكدة.</li>
-        <li><b>مقارنة</b> عادلة بين شركتين: من <span class="num">30</span> تجربة مؤكدة لكل واحدة.</li>
-        <li><b>ترتيب أو سكور</b>: من <span class="num">50</span> تجربة مؤكدة — ودقة التصنيف اتنشرت خلاص، وأظهرت إن مشاعر الكلمات لوحدها غير قابلة للنشر، فمفيش سكور هيتبني عليها.</li>
-        <li><b>نطاق مرتبات</b>: من <span class="num">5</span> أرقام منسوبة لشريحة واحدة، ويتنشر كنطاق مع عدد الأرقام ودرجة تحققها.</li>
-        <li>كل نسخة موسومة بتاريخها وحجم عينتها فوق الصفحة.</li>
-      </ul></div>
-    <div class="m"><h3>حق الرد</h3>
-      <p>أي شركة مذكورة أو صاحب بوست له حق الرد على أي رقم يخصه. الرد بيتنشر ملخصه جنب الرقم
-      في أقرب تحديث موسوم بالتاريخ، من غير ما نغيّر مضمونه، وبيفضل ظاهر طول ما الرقم ظاهر.</p></div>
-    <div class="m"><h3>حق التصحيح</h3>
-      <p>لو في خطأ تصنيف أو نسبة أو نسبة لشركة غلط، بيتصحح في أقرب تحديث موسوم،
-      وبيتذكر إن حصل تصحيح وإيه اللي اتغيّر، بدل ما الرقم يتبدل في صمت.</p></div>
-    <div class="m"><h3>حق الحذف</h3>
-      <p>صاحب بوست أو شركة مذكورة يقدر يطلب حذف أي رقم يخصه، والطلب بيتنفذ في التحديث اللي بعده —
-      الحذف عندنا حق مش منّة، ومش محتاج تبرير. ولو الحذف غيّر عدد ذكر شركة، الرقم والبادج بيتحدثوا في النسخة اللي بعدها، وأي شريحة تانية نزلت تحت حد العرض بتتخفي خالص.</p></div>
-    <div class="m"><h3>قناة التواصل والإذن</h3>
-      <p>قناة التواصل الحالية هي <b>إدارة جروب <span dir="ltr">Don't work there (Tech ONLY)</span></b>:
-      ابعت طلب الرد أو التصحيح أو الحذف للإدارة وهي توصله، وأي قناة تواصل مباشرة هتتعلن هنا قبل أول سكور.
-      وبصراحة: إذن إدارة الجروب مش بديل عن موافقة كل صاحب بوست على إعادة النشر،
-      وعشان كده الصفحة دي أرقام مجمعة بس ومش بتنقل كلام حد.</p></div>
-  </div>
-</section>
 
 </main>
 
@@ -1812,17 +1756,11 @@ footer.site-footer .brand:hover .brand-name{color:var(--primary)}
           <li><a href="#market">سوق الشغل</a></li>
           <li><a href="#companies-sec">الشركات</a></li>
           <li><a href="#method">المنهجية</a></li>
-          <li><a href="#policy">سياسة النشر</a></li>
         </ul>
       </nav>
     </div>
 
-    <div class="foot-policy">
-      <h2 class="foot-label">سياسة النشر</h2>
-      <p>أرقام مجمعة ومجهلة بس، من غير نصوص حرفية أو أسماء، ومفيش تقييمات أو مرتبات
-      لحد ما البيانات تدعمها. وحق الرد والتصحيح والحذف مكفول قبل أي سكور.</p>
-      <a href="#policy">اقرأ سياسة النشر كاملة ←</a>
-    </div>
+    <p class="foot-note">لو في رقم يخصك وعايز تصحيح أو حذف، ابعت لإدارة جروب <span dir="ltr">Don't work there (Tech ONLY)</span> وهي توصله.</p>
 
     <div class="foot-end">
       <span class="en" dir="ltr">Egypt Tech Companies Intelligence Platform</span>
@@ -2450,7 +2388,7 @@ fillBars("roles",[
  ["Mobile",35],["Full-stack",29],["DevOps / Cloud",19],["QA",18],["Product / Design",16]
 ],621);
 
-/* nav scrollspy: highlight the section being read (policy counts as methodology) */
+/* nav scrollspy: highlight the section being read */
 (function(){
   var links=[].slice.call(document.querySelectorAll(".navlinks a[data-nav]"));
   var nav=document.querySelector(".mainnav");
@@ -2459,8 +2397,7 @@ fillBars("roles",[
     {id:"econ",key:"econ"},
     {id:"market",key:"market"},
     {id:"companies-sec",key:"companies-sec"},
-    {id:"method",key:"method"},
-    {id:"policy",key:"method"}
+    {id:"method",key:"method"}
   ].map(function(t){t.el=document.getElementById(t.id);return t}).filter(function(t){return t.el});
   if(!links.length||!targets.length)return;
   function setActive(key){
