@@ -25,10 +25,9 @@
    Palette: warm paper ground, warm-white cards, deep green accent, with
    amber = warning, red = error, blue = info. Every text pair is >= 4.5:1
    and every control/chart pair >= 3:1 (WCAG 2.1 AA). The default palette is light;
-   a system dark theme is supported with semantic tokens.
    ============================================================================ */
 :root{
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #F7F5F0; /* page ground */
   --surface: #FFFEFA; /* cards */
   --surface2: #F1EEE5; /* inset panels, tracks */
@@ -4636,78 +4635,5 @@ details.note.acc.note-spaced{
 @media (max-width:340px){
   .meta .wrap{
     grid-template-columns: minmax(0,1fr);
-  }
-}
-
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme: dark;
-    --bg: #111816;
-    --surface: #1A2420;
-    --surface2: #26322C;
-    --surface-hover: #222E28;
-    --ink: #EEF4F0;
-    --ink-soft: #D0DDD5;
-    --muted: #B4C2B9;
-    --line: #47564D;
-    --blue-line: #506A7C;
-    --teal-line: #456C58;
-    --decorative-border: rgba(180,194,185,.38);
-    --meta-border: rgba(255,255,255,.24);
-    --primary: #71D3AA;
-    --primary-hover: #84DDB6;
-    --on-primary: #10231A;
-    --teal: #71D3AA;
-    --teal-soft: #203A2E;
-    --navy: #A9C9E6;
-    --blue-soft: #283947;
-    --amber: #F4C56D;
-    --amber-soft: #3B311E;
-    --amber-line: #806B42;
-    --red: #FF978A;
-    --red-soft: #402825;
-    --error-line: #87554C;
-    --focus: #FFD17D;
-    --error: #FF978A;
-    --chart: #71D3AA;
-    --chart-pos: #76D9A2;
-    --chart-neg: #FF9283;
-    --chart-neu: #A9BBC4;
-    --track: #38453E;
-    --rule: #E6EEE8;
-    --control-line: #9EAEA4;
-    --nav-bg: #1A2420;
-    --meta-bg: #203B30;
-    --meta-chip-bg: #2B4B3D;
-    --meta-ink: #EAF3EE;
-    --meta-strong: #F4FFF8;
-    --selection: #345A44;
-    --tape: rgba(155,205,177,.35);
-    --hatch-a: #B8AA83;
-    --hatch-b: #504832;
-    --footer-bg: #0D1411;
-    --footer-ink: #DCE7E0;
-    --footer-head: #F4F8F5;
-    --footer-link: #DCE7E0;
-    --footer-hover: #9FE4C3;
-    --footer-line: rgba(220,231,224,.22);
-  }
-
-  .meta{
-    background: var(--meta-bg);
-  }
-
-  .mainnav{
-    box-shadow: 0 4px 16px rgba(0,0,0,.24);
-  }
-
-  .searchbox::before,
-  .report::before{
-    opacity: .7;
-  }
-
-  .meta-chip b,
-  .meta-label{
-    color: var(--meta-strong);
   }
 }
