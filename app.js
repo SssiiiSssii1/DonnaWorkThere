@@ -503,11 +503,14 @@ renderKeyFindings();
   var nav=document.querySelector(".mainnav");
   var targets=[
     {id:"company-search",key:"company-search"},
+    {id:"featured-companies",key:"featured-companies"},
+    {id:"key-findings",key:"key-findings"},
     {id:"econ",key:"econ"},
     {id:"market",key:"market"},
     {id:"companies-sec",key:"companies-sec"},
+    {id:"radar",key:"radar"},
     {id:"method",key:"method"},
-    {id:"policy",key:"method"}
+    {id:"policy",key:"policy"}
   ].map(function(t){t.el=document.getElementById(t.id);return t}).filter(function(t){return t.el});
   if(!links.length||!targets.length)return;
   function setActive(key){

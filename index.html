@@ -21,10 +21,14 @@
   </a>
   <ul class="navlinks">
     <li><a class="nav-search" href="#company-search" data-nav="company-search"><span class="lbl-full">ابحث عن شركة</span><span class="lbl-short">ابحث</span></a></li>
+    <li><a href="#featured-companies" data-nav="featured-companies"><span class="lbl-full">الأكتر ذكرًا</span><span class="lbl-short">الذكر</span></a></li>
+    <li><a href="#key-findings" data-nav="key-findings"><span class="lbl-full">أرقام سريعة</span><span class="lbl-short">أرقام</span></a></li>
     <li><a href="#econ" data-nav="econ">الاقتصاد</a></li>
     <li><a href="#market" data-nav="market"><span class="lbl-full">سوق الشغل</span><span class="lbl-short">السوق</span></a></li>
     <li><a href="#companies-sec" data-nav="companies-sec">الشركات</a></li>
-    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية والنشر</span><span class="lbl-short">المنهجية</span></a></li>
+    <li><a href="#radar" data-nav="radar"><span class="lbl-full">إزاي بنقرأ الأرقام</span><span class="lbl-short">القراءة</span></a></li>
+    <li><a href="#method" data-nav="method"><span class="lbl-full">المنهجية</span><span class="lbl-short">المنهجية</span></a></li>
+    <li><a href="#policy" data-nav="policy"><span class="lbl-full">سياسة النشر</span><span class="lbl-short">النشر</span></a></li>
   </ul>
 </div></nav>
 
@@ -53,7 +57,6 @@
       <button id="go" type="submit">شوف بيانات الشركة</button>
     </div>
     <div class="suggest" id="suggest" role="listbox" aria-label="شركات مقترحة"></div></div>
-    <div class="chips" id="chips"><span>الأكتر ذكرًا دلوقتي:</span></div>
     <p class="hintline" id="search-hint">ابحث في <span class="num">89</span> شركة اتذكرت في العينة ويطلعلك تقريرها على طول — اكتب الاسم بالعربي أو بالإنجليزي، زي «فودافون» أو <span dir="ltr">Vodafone</span>، والهمزات والتاء المربوطة مش هتفرق. واللي اتذكرت أقل من <span class="num">5</span> مرات هيبان عليها بادج «بيانات ضعيفة — مش كفاية لحكم»، من غير أي سكور.
     تقدر تتحرك في الاقتراحات بالأسهم وتختار بـ Enter.</p>
     <details class="warn note acc"><summary><span class="lead"><b>ليه الرقم ده تقريبي؟</b> ذكر الشركة مش تجربة شغل، وعدد مرات الذكر لوحده ما يعملش اتجاه ولا سكور.</span></summary>
@@ -66,50 +69,38 @@
   </form>
 
   <article class="report" id="report" aria-busy="false" aria-labelledby="report-title"></article>
+
+  <section id="compare" class="compare-section" aria-labelledby="compare-h">
+    <div class="compare-head">
+      <h2 id="compare-h">قارن شركتين جنب بعض</h2>
+      <p>اختار شركتين وشوف بيانات الذكر والكومنتات والتفاصيل المتاحة جنب بعض. المقارنة وصفية، من غير حكم جودة أو فائز.</p>
+    </div>
+    <div class="card compare-card">
+      <div class="compare-row">
+        <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
+        <span class="vs" aria-hidden="true">مقابل</span>
+        <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
+        <button type="button" id="compare-go">قارن بيانات الشركتين</button>
+      </div>
+      <div class="compare-result" id="compare-result" aria-live="polite">
+        <p class="cmp-idle">دوس «قارن بيانات الشركتين» تشوف المتاح — أو غيّرهم الأول. المقارنة وصفية، من غير فائز.</p>
+      </div>
+      <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية لبيانات الشركتين المتاحة</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
+      <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p></div></details>
+    </div>
+  </section>
 </div></header>
 
 <main class="wrap">
 
+<section id="featured-companies" class="featured-companies" aria-labelledby="featured-companies-h">
+  <h2 id="featured-companies-h">الأكتر ذكرًا</h2>
+  <div class="chips" id="chips"></div>
+</section>
+
 <section id="key-findings" class="key-findings" aria-labelledby="key-findings-h">
   <h2 id="key-findings-h">أرقام من العينة</h2>
   <div class="finding-grid" id="key-finding-cards"></div>
-</section>
-
-<section id="compare" class="compare-section" aria-labelledby="compare-h">
-  <div class="compare-head">
-    <h2 id="compare-h">قارن شركتين جنب بعض</h2>
-    <p>اختار شركتين وشوف بيانات الذكر والكومنتات والتفاصيل المتاحة جنب بعض. المقارنة وصفية، من غير حكم جودة أو فائز.</p>
-  </div>
-  <div class="card compare-card">
-    <div class="compare-row">
-      <label>الشركة الأولى<select id="compare-a" aria-label="الشركة الأولى للمقارنة"></select></label>
-      <span class="vs" aria-hidden="true">مقابل</span>
-      <label>الشركة التانية<select id="compare-b" aria-label="الشركة التانية للمقارنة"></select></label>
-      <button type="button" id="compare-go">قارن بيانات الشركتين</button>
-    </div>
-    <div class="compare-result" id="compare-result" aria-live="polite">
-      <p class="cmp-idle">دوس «قارن بيانات الشركتين» تشوف المتاح — أو غيّرهم الأول. المقارنة وصفية، من غير فائز.</p>
-    </div>
-    <details class="note plain acc"><summary><span class="lead"><b>مقارنة وصفية لبيانات الشركتين المتاحة</b> — مش مقارنة جودة، ومفيش فائز.</span></summary>
-    <div class="note-body"><p>المقارنة العادلة محتاجة <span class="num">30</span> تجربة مستقلة مؤكدة لكل شركة، ولسه محدش وصلها. ومشاعر الشركات مش معروضة هنا: عينة التحقق أظهرت إنها غير قابلة للنشر من الكلمات لوحدها.</p></div></details>
-  </div>
-</section>
-
-<section aria-labelledby="radar-h">
-  <div class="sec-head">
-    <h2 id="radar-h">إزاي بنقرأ الأرقام من غير ما نكذب عليك؟</h2>
-    <p>الرقم الأساسي عندنا هو عدد التجارب المستقلة المؤكدة، وعدد مرات الذكر والكومنتات أرقام ثانوية. لحد دلوقتي التجارب المؤكدة لسه مش محسوبة لأي شركة، فمفيش اتجاه لأي حد.
-    وكل ما العينة تكبر، الكلام اللي نقدر نقوله بيزيد — بالعتبات دي:</p>
-  </div>
-  <div class="radar">
-    <div class="r"><div class="n num">10+</div><p><b>اتجاه عام</b> — نقدر نقول الكلام رايح فين، مع هامش عدم يقين واضح. أقل من كده: «لسه مفيش بيانات كفاية».</p></div>
-    <div class="r"><div class="n num">30+</div><p><b>مقارنة</b> — نقدر نقارن شركة بشركة مقارنة عادلة.</p></div>
-    <div class="r"><div class="n num">50+</div><p><b>ترتيب</b> — بس هنا يبقى في ترتيب أو سكور. لحد دلوقتي مفيش شركة وصلت، فمفيش ترتيب.</p></div>
-    <div class="r"><div class="n num">5+</div><p><b>مرتبات</b> — مفيش median ولا range لأي شركة أو دور غير لما يبقى عندنا 5 أرقام منسوبة على الأقل.</p></div>
-  </div>
-  <details class="warn note acc"><summary><span class="lead"><b>العتبات بتتحسب من التجارب المستقلة المؤكدة</b> — مش بعدد مرات الذكر.</span></summary>
-  <div class="note-body"><p>أي سكور مستقبلي هيتظبط بـ Bayesian shrinkage (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب)
-  عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p></div></details>
 </section>
 
 <section id="econ" aria-labelledby="econ-h">
@@ -243,6 +234,23 @@
   <div class="companies-weak" id="companies-weak"></div>
 </section>
 
+<section id="radar" aria-labelledby="radar-h">
+  <div class="sec-head">
+    <h2 id="radar-h">إزاي بنقرأ الأرقام من غير ما نكذب عليك؟</h2>
+    <p>الرقم الأساسي عندنا هو عدد التجارب المستقلة المؤكدة، وعدد مرات الذكر والكومنتات أرقام ثانوية. لحد دلوقتي التجارب المؤكدة لسه مش محسوبة لأي شركة، فمفيش اتجاه لأي حد.
+    وكل ما العينة تكبر، الكلام اللي نقدر نقوله بيزيد — بالعتبات دي:</p>
+  </div>
+  <div class="radar">
+    <div class="r"><div class="n num">10+</div><p><b>اتجاه عام</b> — نقدر نقول الكلام رايح فين، مع هامش عدم يقين واضح. أقل من كده: «لسه مفيش بيانات كفاية».</p></div>
+    <div class="r"><div class="n num">30+</div><p><b>مقارنة</b> — نقدر نقارن شركة بشركة مقارنة عادلة.</p></div>
+    <div class="r"><div class="n num">50+</div><p><b>ترتيب</b> — بس هنا يبقى في ترتيب أو سكور. لحد دلوقتي مفيش شركة وصلت، فمفيش ترتيب.</p></div>
+    <div class="r"><div class="n num">5+</div><p><b>مرتبات</b> — مفيش median ولا range لأي شركة أو دور غير لما يبقى عندنا 5 أرقام منسوبة على الأقل.</p></div>
+  </div>
+  <details class="warn note acc"><summary><span class="lead"><b>العتبات بتتحسب من التجارب المستقلة المؤكدة</b> — مش بعدد مرات الذكر.</span></summary>
+  <div class="note-body"><p>أي سكور مستقبلي هيتظبط بـ Bayesian shrinkage (وزن مبدئي <span class="num">10</span> ناحية متوسط الجروب)
+  عشان عينة صغيرة ما تعملش نتيجة متطرفة.</p></div></details>
+</section>
+
 <section id="method" aria-labelledby="method-h">
   <div class="sec-head">
     <h2 id="method-h">المنهجية، بصراحة كاملة</h2>
@@ -352,9 +360,13 @@
         <h2 class="foot-label">روابط سريعة</h2>
         <ul>
           <li><a href="#company-search">ابحث عن شركة</a></li>
+          <li><a href="#compare">قارن بيانات الشركتين</a></li>
+          <li><a href="#featured-companies">الأكتر ذكرًا</a></li>
+          <li><a href="#key-findings">أرقام سريعة</a></li>
           <li><a href="#econ">الاقتصاد</a></li>
           <li><a href="#market">سوق الشغل</a></li>
           <li><a href="#companies-sec">الشركات</a></li>
+          <li><a href="#radar">إزاي بنقرأ الأرقام</a></li>
           <li><a href="#method">المنهجية</a></li>
           <li><a href="#policy">سياسة النشر</a></li>
         </ul>

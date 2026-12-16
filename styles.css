@@ -1839,7 +1839,7 @@ section,
   section,
   #company-search,
   #report{
-    scroll-margin-top: 132px;
+    scroll-margin-top: 180px;
   }
 
 }
@@ -4403,4 +4403,20 @@ details.note.acc.note-spaced{
     grid-template-columns: minmax(70px,auto) 1fr;
     padding: 14px 16px;
   }
+}
+
+.hero .compare-section{
+  grid-column: 1/-1;
+}
+
+.featured-companies{
+  margin-block: 22px 12px;
+}
+
+.featured-companies h2{
+  margin-bottom: 8px;
+}
+
+.featured-companies .chips{
+  margin-top: 0;
 }

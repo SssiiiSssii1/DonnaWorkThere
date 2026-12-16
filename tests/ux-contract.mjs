@@ -59,6 +59,19 @@ check('report and compare actions name the data they actually show', () => {
   assert.ok(!/شوف التقرير|id="compare-go">قارن<\//.test(html + app), 'an ambiguous action label remains');
 });
 
+check('sections follow the requested order and top links match their sections', () => {
+  const orderedIds = ['featured-companies', 'key-findings', 'econ', 'market', 'companies-sec', 'radar', 'method', 'policy'];
+  const positions = orderedIds.map(id => html.indexOf(`id="${id}"`));
+  assert.ok(positions.every(position => position >= 0), 'a requested section anchor is missing');
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b), 'page sections are out of order');
+  const headerEnd = html.indexOf('</header>');
+  assert.ok(html.indexOf('id="compare"') < headerEnd, 'compare controls should stay with the hero/search flow');
+  const formEnd = html.indexOf('</form>');
+  const chipsAt = html.indexOf('id="chips"');
+  assert.ok(chipsAt > formEnd && chipsAt < html.indexOf('</section>', html.indexOf('id="featured-companies"')), 'most-mentioned shortcuts are not in their own section');
+  for (const id of orderedIds) assert.ok(html.includes(`href="#${id}"`), `navigation/quick link missing for #${id}`);
+});
+
 check('key findings strip uses only the existing high-validation groups', () => {
   assert.ok(html.includes('id="key-findings"'), 'key-findings section is missing');
   assert.ok(html.includes('id="key-finding-cards"'), 'key-finding-cards target is missing');
