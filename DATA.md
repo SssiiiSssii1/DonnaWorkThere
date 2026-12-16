@@ -83,7 +83,7 @@ Confidence badge by distinct posts: weak <10, medium 10–29, strong 30+. Direct
 ## Salary
 
 - Posts with a plausible numeric figure: 12; comments: 13. Figures (EGP/month, unattributed reliably to role/company): [2000, 3000, 5000, 5000, 6000, 6000, 6000, 7000, 10000, 11000, 12000, 13000, 20000, 25000, 28000, 35000, 37000, 40000, 50000, 50000, 60000, 60000, 61131, 70000, 100000, 100000, 100000, 120000, 130000, 200000].
-- Verification tiers: {'C': 11, 'B': 11, 'A': 3} (A=first-person/offer, B=figure repeated across 2+ distinct posts, C=question/hearsay, unverified_single=single non-first-person mention).
+- Verification tiers: {'C': 11, 'B': 11, 'A': 3, 'unverified_single': 5} (the fifth count is derived as 30 total figures minus 25 in A/B/C; A=first-person/offer, B=figure repeated across 2+ distinct posts, C=question/hearsay, unverified_single=single non-first-person mention).
 - No salary range/median is publishable for any company/role slice (needs 5+ attributable figures per slice).
 
 ## Methodology disclosure (AAPOR-style, for the workspace)
@@ -689,7 +689,8 @@ Top confusions (gold -> predicted): negative->neutral x21, neutral->positive x17
     "tiers": {
       "C": 11,
       "B": 11,
-      "A": 3
+      "A": 3,
+      "unverified_single": 5
     },
     "publishableRanges": 0
   },

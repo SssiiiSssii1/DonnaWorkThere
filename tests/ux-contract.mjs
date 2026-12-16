@@ -9,6 +9,7 @@ const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const data = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
 const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 const smoke = fs.readFileSync(path.join(ROOT, 'tests/smoke.mjs'), 'utf8');
+const sourceData = fs.readFileSync(path.join(ROOT, 'DATA.md'), 'utf8');
 
 function check(name, fn) {
   try {
@@ -94,6 +95,16 @@ check('weak-data directory is collapsed, labelled, and filterable without repeat
   assert.ok(html.includes('id="weak-company-filter"'), 'weak list filter is missing');
   assert.ok(html.includes('id="weak-filter-status" role="status" aria-live="polite"'), 'filter results are not announced');
   assert.ok(app.includes('data-search'), 'company names are not searchable');
+});
+
+check('salary verification grades reconcile to the source total and ranges display once', () => {
+  const salaryStart = html.indexOf('<h3>المرتبات:');
+  const salaryEnd = html.indexOf('</section>', salaryStart);
+  const salary = html.slice(salaryStart, salaryEnd);
+  assert.ok(/غير متحقق/.test(salary), 'source-documented unverified salary bucket is missing');
+  assert.ok(salary.includes('~<span class="num">5</span>'), 'derived fifth tier count is missing');
+  assert.equal((salary.match(/نطاقات مرتبات منشورة/g) || []).length, 1, 'zero published salary ranges are repeated');
+  assert.ok(sourceData.includes("'unverified_single': 5"), 'salary source does not record the unverified single-mention bucket');
 });
 
 check('percentage bases are captions, not repeated disclosure headings', () => {
